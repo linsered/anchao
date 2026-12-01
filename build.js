@@ -35,6 +35,10 @@ const bundle = parts.join("\n;\n").replace(/<\/script/gi, "<\\/script");
 
 /* 4. 去掉所有外链标签，把整段插到 </body> 前 */
 let single = html.replace(/<script src="[^"]*"><\/script>\s*/g, "");
+
+/* 5. 单文件版没有外链脚本，进度条总数归零（否则会干等到 260） */
+single = single.replace(/var TOTAL = \d+; \/\* boot-total \*\//, "var TOTAL = 0; /* boot-total */");
+
 single = single.replace("</body>", "<script>\n" + bundle + "\n</script>\n</body>");
 
 fs.writeFileSync(path.join(root, "play.html"), single, "utf8");
