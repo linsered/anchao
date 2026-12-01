@@ -1057,10 +1057,16 @@ body{ font-size: 15.5px; }
   function paint() {
     var pct = TOTAL > 0 ? Math.min(100, (done / TOTAL) * 100) : 100;
     fill.style.width = pct.toFixed(1) + "%";
-    cnt.textContent = done + " / " + TOTAL;
-    var sec = (Date.now() - t0) / 1000;
-    var left = (done > 2 && TOTAL > done) ? (sec / done) * (TOTAL - done) : 0;
-    eta.textContent = fmt(sec) + (left > 1 ? " · 约剩 " + fmt(left) : "");
+    if (TOTAL > 0) {
+      cnt.textContent = Math.min(done, TOTAL) + " / " + TOTAL;
+      var sec = (Date.now() - t0) / 1000;
+      var left = (done > 2 && TOTAL > done) ? (sec / done) * (TOTAL - done) : 0;
+      eta.textContent = fmt(sec) + (left > 1 ? " · 约剩 " + fmt(left) : "");
+    } else {
+      /* 单文件版：脚本内联，没有可计数的文件 */
+      cnt.textContent = "就绪";
+      eta.textContent = fmt((Date.now() - t0) / 1000);
+    }
   }
   function finish() {
     if (ended) return;
