@@ -4,7 +4,10 @@
 
 纯静态，无构建、无依赖、无联网。打开 `index.html` 就能玩。
 
-- **在线试玩**：https://linsered.github.io/anchao/
+- **在线试玩（推荐）**：https://linsered.github.io/anchao/play.html
+  —— 单文件版，全部脚本内联，**一次请求就加载完**，网络慢也能开；右键「另存为」就是一个可以离线玩的 HTML。
+- **分文件版**：https://linsered.github.io/anchao/
+  —— 260 个脚本分开加载，便于调试，但首次打开需要下载全部文件，网络差时可能很慢。
 - **镜像**：https://anchao.app.workbuddy.host/?sharecode=XN5YSRHA6J
 
 > 内容提示：故事涉及失踪、暴力、疾病、囚禁、死亡与宗教隐喻，均为虚构。没有露骨性描写。
@@ -37,13 +40,18 @@
 
 ## 一、怎么玩
 
-**直接双击 `index.html`** 就能开始。想更稳（部分浏览器对 `file://` 的存档有限制），用一条命令起本地服务：
+**最快的办法**：打开 [play.html](https://linsered.github.io/anchao/play.html)，或把它另存到本地双击。
+
+**在本仓库里玩**：直接双击 `index.html`。想更稳（部分浏览器对 `file://` 的存档有限制），用一条命令起本地服务：
 
 ```
 python3 -m http.server 8000
 ```
 
 然后访问 http://localhost:8000 。
+
+> `index.html` 是**分文件入口**（按顺序加载 260 个脚本，方便改代码）；
+> `play.html` 是**打包产物**（同样内容内联成一个文件）。两者玩法完全一致，改代码后跑一次 `node build_web.js` 重新生成。
 
 **操作全靠点。** 左侧是场景与状态，中间是正文与选项，右侧是人物、地点、行动按钮。所有行动都标了耗时（如「看书 2 小时」），点下去时间就走。
 
