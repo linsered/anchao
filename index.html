@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>暗潮 · 港城</title>
+<style>
+/* ============ 莫奈配色 · 磨砂玻璃 ============ */
+:root{
+  --ink:#2b2540;            /* 深暮紫，主文字 */
+  --ink-soft:#5b5478;
+  --ink-faint:#8b83a6;
+  /* 莫奈色板：雾蓝 / 丁香 / 玫瑰 / 鼠尾草 / 暖金 */
+  --haze-blue:#a9c9e6;
+  --lilac:#c3b1e6;
+  --rose:#e8b4cf;
+  --sage:#a9d6c0;
+  --gold:#ecd9a8;
+  --glass:rgba(255,255,255,0.10);
+  --glass-2:rgba(255,255,255,0.16);
+  --glass-line:rgba(255,255,255,0.22);
+  --shadow:0 10px 40px rgba(40,30,70,0.25);
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  color:var(--ink);
+  line-height:1.75;font-size:15px;
+  background:
+    radial-gradient(900px 600px at 12% -5%, rgba(195,177,230,.55), transparent 60%),
+    radial-gradient(800px 600px at 95% 8%, rgba(232,180,207,.45), transparent 55%),
+    radial-gradient(1000px 700px at 80% 100%, rgba(169,201,230,.50), transparent 60%),
+    radial-gradient(700px 500px at 5% 95%, rgba(169,214,192,.40), transparent 60%),
+    linear-gradient(160deg,#efe9f7 0%,#e7eef6 45%,#f3ecf3 100%);
+  background-attachment:fixed;
+  min-height:100vh;
+}
+/* 标题屏 */
+#app{max-width:1180px;margin:0 auto;padding:18px clamp(12px,3vw,28px) 40px}
+.title-screen{text-align:center;padding:16vh 16px 0;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.title-logo{
+  font-size:clamp(64px,16vw,128px);font-weight:800;letter-spacing:.22em;margin-left:.22em;
+  background:linear-gradient(120deg,var(--lilac),var(--rose) 45%,var(--haze-blue));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 24px rgba(150,120,200,.45));
+}
+.title-sub{color:var(--ink-soft);letter-spacing:.18em;margin-top:8px;font-size:clamp(13px,2.4vw,16px)}
+.title-desc{color:var(--ink-faint);max-width:520px;margin:28px auto 0}
+.title-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+
+/* 玻璃通用 */
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid var(--glass-line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.btn{
+  border:1px solid var(--glass-line);
+  background:var(--glass-2);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--ink);padding:12px 26px;border-radius:14px;font-size:15px;cursor:pointer;
+  transition:.18s ease;font-weight:600;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(150,120,200,.30);border-color:var(--lilac)}
+.btn.primary{background:linear-gradient(120deg,var(--lilac),var(--rose));color:#fff;border:none}
+.btn.ghost{background:transparent}
+.ng-input{width:100%;box-sizing:border-box;margin-top:8px;padding:11px 14px;border-radius:12px;
+  border:1px solid var(--glass-line);background:rgba(255,255,255,.30);color:var(--ink);font-size:15px;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);outline:none}
+.ng-input:focus{border-color:var(--lilac);box-shadow:0 0 0 3px rgba(195,177,230,.35)}
+.ng-input::placeholder{color:var(--ink-faint)}
+
+/* 顶栏 */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:10px 16px;margin-bottom:16px}
+.tb-name{font-weight:800;font-size:17px;color:var(--ink)}
+.tb-meta{color:var(--ink-soft);font-size:12.5px;margin-left:8px}
+.tb-mid{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:20px;
+  padding:3px 12px;font-size:12px;color:var(--ink-soft)}
+.tb-clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:20px;color:var(--ink);
+  letter-spacing:.02em;background:rgba(255,255,255,.55);border:1px solid var(--glass-line);
+  border-radius:12px;padding:3px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.tb-right{display:flex;gap:7px;flex-wrap:wrap}
+.mini{background:var(--glass-2);border:1px solid var(--glass-line);color:var(--ink-soft);
+  border-radius:10px;padding:6px 12px;cursor:pointer;font-size:12.5px;transition:.15s}
+.mini:hover{color:var(--ink);border-color:var(--lilac);background:rgba(195,177,230,.25)}
+
+/* 布局：左侧固定侧边栏 + 右侧主区（地图/地点）
+   注意：侧栏用 sticky 独立滚动时，必须保证它与主区不重叠。
+   做法：给 .side 一个明确的层级（z-index 低于主区），并让主区自己形成层叠上下文，
+   同时让 .main 占满列宽、不设透明背景穿透。 */
+.layout{display:grid;grid-template-columns:314px minmax(0,1fr);gap:16px;align-items:start;
+  position:relative}
+@media(max-width:1080px){.layout{grid-template-columns:270px minmax(0,1fr);gap:13px}}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.main{min-height:520px;padding:20px;position:relative;z-index:2;min-width:0;
+  isolation:isolate}
+.side{display:flex;flex-direction:column;gap:14px;position:sticky;top:14px;z-index:1;
+  max-height:calc(100vh - 28px);overflow-y:auto;overflow-x:hidden;
+  padding-right:4px;scrollbar-gutter:stable}
+.side::-webkit-scrollbar{width:7px}
+.side::-webkit-scrollbar-thumb{background:rgba(150,130,190,.3);border-radius:4px}
+@media(max-width:920px){.side{position:static;max-height:none;overflow:visible}}
+
+.panel{padding:15px}
+.panel-h{font-size:12.5px;letter-spacing:.12em;color:var(--ink-soft);margin-bottom:10px;
+  border-bottom:1px solid var(--glass-line);padding-bottom:7px;text-transform:uppercase}
+.kv{font-size:13px;color:var(--ink-soft);margin:5px 0;line-height:1.7;word-break:break-word}
+.kv b{color:var(--ink)}
+.dim{color:var(--ink-faint)}
+.muted{color:var(--ink-faint);font-size:13px}
+/* 需要横排对齐的行（左侧标签 + 右侧数值）才用 .kv.row；.kv 默认是普通文字流，
+   避免在窄侧栏里被 flex 折成"一个字一行"的竖条 */
+.kv.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kv.row > .spacer{flex:1}
+
+/* 状态条 */
+.bar{display:inline-block;vertical-align:middle;width:88px;height:7px;background:rgba(120,110,150,.18);border-radius:6px;overflow:hidden;min-width:54px;margin:0 2px}
+.bar i{display:block;height:100%;border-radius:6px}
+.fav-row{font-size:13px;display:flex;align-items:center;gap:7px;margin:6px 0}
+.fav-bar{flex:1;height:6px;background:rgba(120,110,150,.18);border-radius:5px;overflow:hidden}
+.fav-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose),var(--lilac))}
+.fav-lab{font-size:11px;color:var(--ink-faint);width:32px;text-align:right}
+
+/* 场景 */
+.scene-title{font-size:22px;font-weight:800;margin-bottom:12px;color:var(--ink)}
+.loc-district{font-size:13px;color:var(--ink-faint);font-weight:500}
+.scene-text{background:rgba(255,255,255,.42);border:1px solid var(--glass-line);
+  border-left:4px solid var(--lilac);border-radius:12px;padding:16px 18px;
+  color:var(--ink);white-space:normal;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.scene-text.dim{color:var(--ink-faint);border-left-color:var(--haze-blue);background:rgba(255,255,255,.30)}
+/* 页面顶部的一次性回音：告诉玩家"刚才那一下到底发生了什么" */
+.fb-bar{background:rgba(255,255,255,.52);border:1px solid var(--glass-line);
+  border-left:4px solid var(--haze-blue);border-radius:12px;padding:12px 15px;margin-bottom:14px;
+  color:var(--ink);font-size:14px;line-height:1.75;white-space:pre-wrap}
+
+/* 存档页：自动存档一行 + 六个手动槽 */
+.slot-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.slot-card{background:rgba(255,255,255,.46);border:1px solid var(--glass-line);
+  border-radius:12px;padding:12px 14px}
+.slot-card.empty{opacity:.7}
+.slot-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.slot-head b{font-size:14px}
+.slot-when{font-size:12px;color:var(--ink-faint)}
+.slot-main{display:flex;flex-direction:column;gap:3px;margin-bottom:9px}
+.slot-name{font-size:15px;font-weight:700;color:var(--ink)}
+.slot-meta{font-size:12.5px;color:var(--ink-faint)}
+.slot-acts{display:flex;gap:8px;flex-wrap:wrap}
+.slot-note{font-size:12.5px;color:var(--ink);margin:-4px 0 8px;padding-left:2px;border-left:2px solid var(--lilac);padding-left:7px}
+.slot-note-edit{display:flex;gap:6px;margin:0 0 9px}
+.slot-note-edit input{flex:1;min-width:0;border:1px solid var(--glass-line);border-radius:8px;background:rgba(255,255,255,.6);padding:4px 8px;font-size:12.5px;color:var(--ink);outline:none;font-family:inherit}
+/* 留宿的客人在家 */
+/* 人物关系：搜索 + 翻页 + 折叠 */
+.rel-head{display:flex;align-items:center;gap:8px}
+.rel-count{font-size:11.5px;color:var(--ink-faint);font-weight:500;background:rgba(150,130,190,.16);border-radius:8px;padding:1px 7px}
+.rel-toggle{margin-left:auto;font-size:11.5px!important;padding:2px 8px!important}
+.rel-search{margin:8px 0 6px;display:flex;gap:6px}
+.rel-search input{flex:1;min-width:0;border:1px solid var(--glass-line);border-radius:8px;background:rgba(255,255,255,.5);padding:5px 9px;font-size:12.5px;color:var(--ink);outline:none;font-family:inherit}
+.rel-search input:focus{border-color:var(--lilac);background:rgba(255,255,255,.72)}
+.rel-pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;font-size:12px}
+/* 侧栏的场景描写：小一号字，行距放宽，读起来不挤 */
+.read-tag{font-size:11px;font-weight:500;color:var(--ink-faint);background:rgba(150,130,190,.16);border-radius:7px;padding:1px 7px;margin-left:8px;vertical-align:middle}
+.side-scene{font-size:12.5px;line-height:1.9;color:var(--ink-faint);white-space:pre-wrap;letter-spacing:.2px}
+.guest-box{margin:12px 0;padding:14px 16px;border-radius:14px}
+.guest-sub{font-size:12.5px;margin:-4px 0 8px}
+.clash-box{border-left:4px solid #c98a8a}
+@media(max-width:640px){.slot-grid{grid-template-columns:1fr}}
+
+.here-npcs{margin:14px 0 2px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.npc-chip{background:var(--glass-2);border:1px solid var(--glass-line);color:var(--ink);
+  border-radius:22px;padding:6px 14px;cursor:pointer;font-size:13px;transition:.15s}
+.npc-chip:hover{background:rgba(195,177,230,.35);transform:translateY(-1px)}
+
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.actions.generic{margin-top:12px;padding-top:14px;border-top:1px dashed var(--glass-line)}
+/* 行动分组：把 NPC 页的长按钮列表切成"日常 / 感情 / 剧情 / 其他"几块，
+   避免重要操作（闲聊、送礼、看穿着）被长页面挤到最下面或被侧栏压住 */
+.act-group{margin-top:16px}
+.act-group:first-of-type{margin-top:18px}
+.act-group-h{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin-bottom:9px;
+  display:flex;align-items:center;gap:9px;text-transform:uppercase}
+.act-group-h::after{content:"";flex:1;height:1px;background:var(--glass-line)}
+.act-group .actions{margin-top:0}
+.act{background:var(--glass-2);border:1px solid var(--glass-line);color:var(--ink);
+  border-radius:12px;padding:10px 17px;cursor:pointer;font-size:14px;transition:.16s;font-weight:500}
+.act:hover{background:linear-gradient(120deg,rgba(195,177,230,.4),rgba(232,180,207,.4));
+  border-color:var(--lilac);transform:translateY(-1px)}
+.act.hl{border-color:var(--gold);color:#7a5a2a;background:rgba(236,217,168,.35)}
+.act.ghost{background:transparent;color:var(--ink-soft)}
+.act-cost{display:inline-block;margin-left:6px;font-size:11px;color:var(--ink-faint);font-weight:400}
+
+/* 近况 · 实时动态（大字号 / 高不透明度，确保清晰可读） */
+.current-status{margin-top:22px;border-top:1px solid var(--glass-line);padding-top:18px}
+.cs-head{font-size:13px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:12px;
+  border-bottom:1px solid var(--glass-line);padding-bottom:8px;text-transform:uppercase}
+.cs-loc{font-size:19px;font-weight:800;color:var(--ink);margin-bottom:12px;line-height:1.5}
+.cs-loc b{color:var(--ink)}
+.cs-atmo{font-size:16.5px;line-height:1.9;color:rgba(43,37,64,.95);
+  background:rgba(255,255,255,.50);border:1px solid var(--glass-line);border-left:4px solid var(--haze-blue);
+  border-radius:12px;padding:15px 18px;white-space:normal;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.cs-meta{font-size:14px;color:var(--ink-soft);margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cs-clock{font-size:20px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.cs-meta .chip{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:20px;padding:3px 12px;font-size:13px;color:var(--ink-soft)}
+.cs-here{margin-top:12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.cs-chip{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:20px;padding:5px 14px;font-size:13.5px;color:var(--ink)}
+.cs-now{margin-top:12px;font-size:15px;line-height:1.8;color:rgba(43,37,64,.92);padding-left:13px;border-left:3px solid var(--lilac)}
+
+/* NPC 互动反馈气泡 */
+.npc-line{background:rgba(255,255,255,.52);border:1px solid var(--glass-line);border-left:4px solid var(--rose);
+  border-radius:12px;padding:15px 17px;margin:14px 0;font-size:15.5px;line-height:1.85;color:rgba(43,37,64,.96);white-space:normal}
+
+/* 观察线（随好感解锁的细致描写） */
+.observe-line{margin:12px 0;padding:12px 16px;border-radius:12px;background:rgba(169,201,230,.22);
+  border:1px dashed rgba(120,110,150,.35);font-size:14.5px;line-height:1.85;color:rgba(43,37,64,.92)}
+.observe-tag{display:inline-block;margin-right:8px;padding:1px 10px;border-radius:12px;font-size:12px;
+  background:rgba(169,201,230,.5);color:#2f4a63;font-weight:700}
+
+/* 档案 / 幕次 文本块 */
+.arc-block{background:rgba(255,255,255,.42);border:1px solid var(--glass-line);border-radius:12px;
+  padding:14px 16px;margin:11px 0;font-size:14.5px;line-height:1.9;color:rgba(43,37,64,.95);white-space:normal}
+.arc-block-h{font-size:13px;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:8px;font-weight:700;
+  border-bottom:1px dashed var(--glass-line);padding-bottom:6px}
+.arc-block.lore{border-left:4px solid var(--rose);background:rgba(232,180,207,.16)}
+.arc-block.hook{border-left:4px solid var(--gold);background:rgba(236,217,168,.20)}
+.arc-block.locked{color:var(--ink-faint);background:rgba(255,255,255,.24);border-style:dashed}
+.arc-block.cur-arc{border-left:4px solid var(--lilac);background:rgba(195,177,230,.16);font-size:15px}
+
+/* 人物复杂度层：声音 / 私心 / 阴暗面 / 摩擦 / 谎言 / 关系网 */
+.arc-block.voice{border-left:4px solid var(--haze-blue);background:rgba(168,196,224,.16)}
+.arc-block.agenda{border-left:4px solid #d99a3f;background:rgba(236,196,120,.18)}
+.arc-block.shadow{border-left:4px solid #6b5b7b;background:rgba(120,104,140,.16);color:rgba(48,40,64,.96)}
+.arc-block.friction{border-left:4px solid #c2554f;background:rgba(214,110,104,.15)}
+.arc-block.lie{border-left:4px solid #8a6fb0;background:rgba(170,140,210,.18);border-style:dashed}
+.arc-block.rel{border-left:4px solid var(--sage);background:rgba(169,214,192,.16)}
+.voice-habit{font-size:14.5px;line-height:1.85;color:rgba(43,37,64,.96)}
+.voice-tics{margin-top:8px;font-size:13.5px;color:var(--ink-soft)}
+.voice-taboo{margin-top:5px;font-size:13px;color:#a05a5a}
+.rel-line{font-size:14px;line-height:1.85;margin:7px 0;padding-left:10px;border-left:2px solid var(--glass-line)}
+.rel-card{background:rgba(255,255,255,.44);border:1px solid var(--glass-line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.rel-card.partial{opacity:.7;border-style:dashed}
+.rel-head{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px;flex-wrap:wrap}
+.rel-type{font-size:12px;padding:2px 9px;border-radius:10px;background:var(--glass-2);color:var(--ink-soft);border:1px solid var(--glass-line)}
+.rel-text{margin-top:7px;font-size:14px;line-height:1.85;color:rgba(43,37,64,.92)}
+.fs-payoff{margin-top:8px;padding:9px 12px;border-radius:10px;background:rgba(236,217,168,.24);
+  border-left:3px solid var(--gold);font-size:14px;line-height:1.85;color:rgba(43,37,64,.96)}
+.gray-title{color:#8a5a2b}
+
+/* 幕次进度条 */
+.arc-track{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:14px 0 16px}
+.arc-dot{font-size:12.5px;padding:4px 12px;border-radius:14px;background:var(--glass-2);
+  border:1px solid var(--glass-line);color:var(--ink-faint)}
+.arc-dot.cur{background:linear-gradient(120deg,var(--lilac),var(--rose));color:#fff;border:none;font-weight:700}
+.arc-dot.done{background:rgba(169,214,192,.45);color:#2f5a47;border-color:transparent}
+.arc-link{width:14px;height:2px;background:var(--glass-line);display:inline-block}
+
+/* 侧栏警示与结局状态 */
+.warn-box{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(224,90,90,.14);
+  border:1px solid rgba(224,90,90,.35);color:#a33;font-size:12.5px;line-height:1.6}
+.end-box{margin-top:10px;padding:9px 12px;border-radius:10px;background:rgba(195,177,230,.20);
+  border:1px solid rgba(150,120,200,.35);font-size:13px;color:var(--ink)}
+
+/* 地图（DoL 风格：五个街区网格 + 地点卡片） */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px}
+.district{background:var(--glass-2);border:1px solid var(--glass-line);border-radius:12px;padding:13px;cursor:pointer;transition:.15s}
+.district:hover,.district.active{border-color:var(--lilac);background:rgba(195,177,230,.28)}
+.district.active{box-shadow:0 4px 14px rgba(150,120,200,.18)}
+.dist-name{font-weight:800;color:var(--ink)}
+.dist-tone{font-size:12px;color:var(--ink-faint);margin-top:5px}
+.dist-count{font-size:11px;color:var(--ink-faint);margin-top:6px}
+
+/* 地点大卡片：主界面核心，点击进入 */
+.loc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:16px}
+.loc-card{background:rgba(255,255,255,.46);border:1px solid var(--glass-line);border-radius:14px;
+  padding:14px 15px;cursor:pointer;transition:.16s;text-align:left;position:relative;overflow:hidden}
+.loc-card:hover{border-color:var(--rose);background:rgba(232,180,207,.24);transform:translateY(-2px);
+  box-shadow:0 6px 18px rgba(150,120,200,.16)}
+.loc-card.cur{border-color:var(--lilac);background:rgba(195,177,230,.26)}
+.loc-card.cur::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--lilac),var(--rose))}
+.loc-name{font-weight:800;font-size:15px;color:var(--ink);display:flex;align-items:center;gap:7px}
+.loc-here-badge{font-size:10.5px;padding:1px 8px;border-radius:9px;background:var(--lilac);color:#fff;font-weight:700}
+.loc-npc{font-size:12px;margin-top:7px;color:var(--ink-soft);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.loc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:2px;vertical-align:middle}
+.loc-hint{font-size:11.5px;color:var(--ink-faint);margin-top:6px}
+.map-empty{color:var(--ink-faint);font-size:13px;margin-top:14px}
+
+/* 地图页返回/穿梭条 */
+.loc-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.loc-nav .mini{font-size:12.5px}
+
+/* 侧栏：时钟 + 地点 + 关系 */
+.side-clock{text-align:center;padding:10px 0 4px}
+.side-clock .sc-time{font-size:34px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.side-clock .sc-day{font-size:12.5px;color:var(--ink-soft);margin-top:3px}
+.side-here{font-size:12.5px;color:var(--ink-soft);margin-top:8px}
+.side-here b{color:var(--ink)}
+.rel-row{display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer;padding:5px 7px;border-radius:9px;transition:.13s}
+.rel-row:hover{background:rgba(195,177,230,.20)}
+.rel-ava{width:26px;height:26px;border-radius:50%;flex:0 0 26px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#fff}
+.rel-name{font-size:13px;color:var(--ink);flex:0 0 60px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rel-meta{font-size:11px;color:var(--ink-faint);flex:0 0 auto;margin-left:auto}
+
+/* 任务 / 标签 */
+.tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}
+.tab{background:var(--glass-2);border:1px solid var(--glass-line);color:var(--ink-soft);
+  border-radius:10px;padding:7px 15px;cursor:pointer;font-size:13px;transition:.15s}
+.tab.on{background:linear-gradient(120deg,var(--lilac),var(--rose));color:#fff;border:none;font-weight:700}
+.quest-body{background:rgba(255,255,255,.34);border:1px solid var(--glass-line);border-radius:12px;padding:14px}
+.q-item{background:rgba(255,255,255,.40);border:1px solid var(--glass-line);border-radius:10px;
+  padding:11px 13px;margin:9px 0;font-size:13.5px;color:var(--ink)}
+.q-item.cur{border-color:var(--lilac)}
+.q-item.done{opacity:.62}
+.q-act{margin-top:12px}
+
+/* 打工 */
+.job-card{background:rgba(255,255,255,.40);border:1px solid var(--glass-line);border-radius:11px;padding:13px;margin:11px 0}
+.job-name{font-weight:800;color:var(--ink)}
+.job-meta{font-size:12.5px;color:var(--ink-faint);margin:7px 0 11px}
+.job-type{font-size:11px;padding:1px 9px;border-radius:10px;margin-left:7px}
+.type-白{background:rgba(169,214,192,.5);color:#2f5a47}
+.type-灰{background:rgba(236,217,168,.55);color:#6e5523}
+.type-黑{background:rgba(195,177,230,.5);color:#4a3a70}
+
+/* 滚动条 */
+*{scrollbar-width:thin;scrollbar-color:rgba(150,120,200,.4) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:rgba(150,120,200,.4);border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+a{color:var(--lilac)}
+
+/* ================= 大修新增：偶遇 / 穿搭 / 商店 / 衣橱 ================= */
+
+/* —— 侧栏：此刻就在你身边的人 —— */
+.rel-here{background:linear-gradient(90deg,rgba(195,177,230,.22),transparent);border-radius:12px}
+.rel-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#6fc48f;margin-left:6px;
+  box-shadow:0 0 0 3px rgba(111,196,143,.22);vertical-align:middle}
+
+/* —— 地点：在场人物芯片 —— */
+.here-npcs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.npc-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:14px;
+  border:1.5px solid var(--glass-line);background:var(--glass-2);color:var(--ink);font-size:13.5px;
+  cursor:pointer;font-family:inherit;backdrop-filter:blur(6px);transition:.16s}
+.npc-chip:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(40,30,70,.16)}
+.npc-chip.npc-stranger{border-style:dashed;opacity:.86}
+.chip-do{font-size:11.5px;color:var(--ink-soft);background:rgba(255,255,255,.5);
+  padding:1px 7px;border-radius:9px;white-space:nowrap}
+.here-tag{color:#2f7a55;background:rgba(111,196,143,.22);padding:1px 8px;border-radius:9px;font-size:12px}
+
+/* —— 商店 —— */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.shop-card{padding:14px 14px 12px;border-radius:16px;border:1px solid var(--glass-line);
+  display:flex;flex-direction:column;gap:6px;transition:.18s}
+.shop-card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(40,30,70,.16)}
+.shop-card.owned{opacity:.82}
+.sc-name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sc-slot{font-size:11.5px;font-weight:400;color:var(--ink-soft);background:var(--glass-2);
+  padding:1px 8px;border-radius:9px;white-space:nowrap}
+.sc-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.6;min-height:2.6em}
+.sc-meta{font-size:12px;color:var(--ink-faint)}
+.sc-buy{margin-top:auto;padding-top:6px}
+.sc-owned{font-size:12.5px;color:#2f7a55;background:rgba(111,196,143,.2);padding:4px 12px;border-radius:11px;display:inline-block}
+.mini-buy{border:none;border-radius:11px;padding:7px 14px;font-size:13px;cursor:pointer;font-family:inherit;
+  color:#fff;background:linear-gradient(135deg,#9b7ede,#c3a9e8);transition:.16s}
+.mini-buy:hover:not([disabled]){filter:brightness(1.06);transform:translateY(-1px)}
+.mini-buy[disabled]{background:rgba(150,140,180,.35);cursor:not-allowed}
+
+/* —— 恋爱 / 礼物 / 约会 —— */
+.romance-badge{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 14px;border-radius:14px;margin:8px 0}
+.rb-kind{font-size:13.5px;font-weight:600;color:#9b5fb8}
+.rb-state{font-size:12.5px;color:#c2508a;background:rgba(226,109,156,.16);padding:2px 10px;border-radius:10px}
+.rb-fav{font-size:12px;color:var(--ink-soft);margin-left:auto}
+.romance-look{font-size:13px;line-height:1.72;color:var(--ink);background:rgba(255,255,255,.42);
+  padding:10px 13px;border-radius:13px;border-left:2.5px solid #d98cb3;margin:6px 0}
+.romance-clue{font-size:12.5px;line-height:1.7;font-style:italic;padding:2px 4px}
+.romance-voice{font-size:12.5px;color:var(--ink-soft);padding:4px 12px;border-radius:11px;background:rgba(226,109,156,.09);margin-top:4px}
+.gift-hint{font-size:12.5px;line-height:1.65;padding:9px 13px;border-radius:12px;background:rgba(255,232,240,.5);margin:8px 0}
+.shop-card.liked{border-color:#e26d9c;box-shadow:0 0 0 1.5px rgba(226,109,156,.35) inset}
+.sc-slot.liked{color:#c2508a;background:rgba(226,109,156,.18)}
+.confess-ask{font-size:13.5px;line-height:1.86;padding:14px 16px;border-radius:15px;
+  background:linear-gradient(135deg,rgba(255,240,246,.72),rgba(244,238,255,.62));margin:10px 0}
+.confess-voice{font-size:12.5px;font-style:italic;padding:6px 12px;border-left:2px solid #d98cb3;margin-top:8px}
+.ok-tag{color:#2f7a55;background:rgba(111,196,143,.2);padding:3px 11px;border-radius:10px}
+.warn-tag{color:#a8541f;background:rgba(230,183,74,.22);padding:3px 11px;border-radius:10px}
+.spot-grid,.lover-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:12px}
+.spot-card,.lover-card{padding:13px 14px;border-radius:15px;border:1px solid var(--glass-line);display:flex;flex-direction:column;gap:6px}
+.spot-card.locked{opacity:.62}
+.lover-card.can{border-width:1.5px;border-style:solid}
+.lover-card.dim{opacity:.78}
+.sp-name,.lc-name{font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sp-meta,.lc-meta{font-size:12px;color:var(--ink-faint)}
+.lc-kind{font-size:11.5px;font-weight:400;color:var(--ink-soft);background:var(--glass-2);padding:1px 8px;border-radius:9px}
+.lc-prog{height:5px;border-radius:4px;background:rgba(150,140,180,.2);overflow:hidden;margin-top:3px}
+.lc-prog i{display:block;height:100%;background:linear-gradient(90deg,#d98cb3,#9b7ede)}
+.date-note{font-size:12.5px;color:var(--ink-soft);padding:6px 12px;border-radius:11px;background:var(--glass-2);display:inline-block;margin-bottom:4px}
+.sec-h{font-size:13.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 2px;letter-spacing:.5px}
+
+/* 今日课表 · 按节上课 */
+.period-list{margin:10px 0 4px;display:flex;flex-direction:column;gap:8px}
+.period-row{display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:14px;
+  background:var(--glass-2);border:1px solid var(--glass-line);transition:.16s}
+.period-row:hover{border-color:rgba(150,140,215,.5)}
+.period-row.done{opacity:.62;background:rgba(160,196,232,.14)}
+.period-row.missed{opacity:.5;background:rgba(224,90,90,.08);border-color:rgba(224,90,90,.24)}
+.period-row.live{background:rgba(236,217,168,.28);border-color:rgba(180,150,90,.55);
+  box-shadow:0 0 0 1px rgba(180,150,90,.18)}
+.period-row.live .pr-time{color:#8a6a2a;font-weight:600}
+.pr-time{font-size:12.5px;color:var(--ink-faint);flex:0 0 84px;font-variant-numeric:tabular-nums}
+.pr-subj{font-size:14px;font-weight:600;color:var(--ink);flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pr-subj .pr-t{font-size:11.5px;font-weight:400;color:var(--ink-faint)}
+.pr-badge{font-size:10.5px;padding:2px 7px;border-radius:99px;font-weight:500}
+.pr-badge.club{background:rgba(160,196,232,.42);color:#3d6a8f}
+.pr-badge.self{background:rgba(200,190,220,.4);color:#6b5f8a}
+.pr-badge.meet{background:rgba(232,196,150,.42);color:#8a6430}
+.pr-acts{display:flex;gap:7px;flex:0 0 auto}
+.pr-acts .act{padding:6px 13px;font-size:13px}
+.pr-state.ok{font-size:12.5px;color:#4f8f68;flex:0 0 auto}
+.pr-state.miss{font-size:12.5px;color:#c06565;flex:0 0 auto}
+.pr-state.wait{font-size:12.5px;color:var(--ink-faint);flex:0 0 auto}
+.pr-note{font-size:12px;line-height:1.6;margin:-3px 0 2px 97px}
+/* 不可点的行动（课未开始 / 已错过） */
+.act.disabled{opacity:.5;cursor:default;pointer-events:none;color:var(--ink-faint);
+  background:rgba(120,110,150,.08);border-style:dashed}
+.act.disabled .act-cost{color:var(--ink-faint)}
+@media(max-width:520px){
+  .period-row{flex-wrap:wrap}
+  .pr-time{flex-basis:100%}
+  .pr-note{margin-left:0}
+  .pr-acts .act{padding:6px 10px;font-size:12.5px}
+}
+.favstory-note{font-size:12.5px;font-style:italic;padding:8px 13px;border-left:2px solid #c3a9e8;margin-top:8px}
+.rel-heart{color:#e2557f;font-size:12px;margin-left:4px}
+.rel-heart.dimh{color:#d98cb3;opacity:.7}
+/* 剧情羁绊标记：好感里有多少是"一起扛过事"换来的 */
+.rel-bond{font-style:normal;margin-left:5px;letter-spacing:1px;font-size:10px;cursor:help}
+.rel-bond.t1{color:#b9a06a}
+.rel-bond.t2{color:#c9922f}
+.rel-bond.t3{color:#d4713a;text-shadow:0 0 6px rgba(212,113,58,.35)}
+/* NPC 双轨制：背景人物（工具性 NPC）标记 */
+.rel-ambient{font-style:normal;margin-left:5px;padding:0 5px;border-radius:7px;font-size:9.5px;cursor:help;
+  color:#7d7288;background:rgba(125,114,136,.14);border:1px solid rgba(125,114,136,.24);vertical-align:1px}
+.npc-tier-badge{margin-left:8px;padding:1px 7px;border-radius:8px;font-size:11px;font-weight:400;
+  color:#7d7288;background:rgba(125,114,136,.13);border:1px solid rgba(125,114,136,.26);vertical-align:2px}
+/* 剧情羁绊说明 */
+.plot-note{margin-top:10px;padding:8px 10px;border-radius:10px;font-size:11.5px;line-height:1.65;
+  color:#6b5b78;background:linear-gradient(135deg,rgba(214,190,232,.20),rgba(255,240,225,.22));
+  border:1px solid rgba(180,150,200,.22)}
+/* 约会地点"偏爱"标记 */
+.spot-card.liked{border-color:rgba(226,85,127,.42);background:linear-gradient(135deg,rgba(255,235,243,.55),rgba(255,248,238,.5))}
+.spot-pref{margin-left:6px;font-size:10px;color:#e2557f;border:1px solid rgba(226,85,127,.4);
+  border-radius:6px;padding:0 4px;vertical-align:middle}
+.tabbtn{border:1px solid var(--glass-line);background:var(--glass-2);color:var(--ink-soft);font-family:inherit;
+  font-size:13px;padding:6px 15px;border-radius:12px;cursor:pointer;transition:.15s;margin-right:8px}
+.tabbtn.on{background:linear-gradient(135deg,#9b7ede,#c3a9e8);color:#fff;border-color:transparent}
+
+/* —— 衣橱 —— */
+.wardrobe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(226px,1fr));gap:12px;margin-top:12px}
+.wd-slot{padding:13px 14px;border-radius:16px;border:1px solid var(--glass-line)}
+.wd-slot-h{font-weight:600;font-size:14px;margin-bottom:8px}
+.wd-item{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.3);margin-bottom:7px;
+  border:1px solid transparent;transition:.16s}
+.wd-item.on{background:rgba(195,177,230,.28);border-color:rgba(155,126,222,.5)}
+.wd-name{font-size:13.5px;font-weight:600}
+.wd-desc{font-size:12px;line-height:1.55;margin-top:2px}
+.mini-wear{border:none;border-radius:10px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;
+  color:#fff;background:linear-gradient(135deg,#8fb8dd,#a9c9e6);margin-top:6px;transition:.16s}
+.mini-wear:hover{filter:brightness(1.06)}
+.mini{border:1px solid var(--glass-line);background:var(--glass-2);color:var(--ink);
+  border-radius:11px;padding:6px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:.16s}
+.mini:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(40,30,70,.14)}
+
+/* —— 偶遇事件：加一点戏 —— */
+@media (max-width:760px){
+  .shop-grid,.wardrobe-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .shop-grid,.wardrobe-grid{grid-template-columns:1fr}
+}
+
+/* ============ 学务中心 ============ */
+.tabbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tab-btn{border:1px solid var(--glass-line);background:var(--glass-2);color:var(--ink);
+  border-radius:12px;padding:7px 15px;font-size:13px;cursor:pointer;font-family:inherit;transition:.16s}
+.tab-btn:hover{transform:translateY(-1px)}
+.tab-btn.on{background:linear-gradient(135deg,rgba(160,196,232,.5),rgba(196,178,232,.45));
+  border-color:rgba(150,140,215,.55);font-weight:600;box-shadow:0 4px 14px rgba(120,110,190,.2)}
+
+.school-status{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.ss-row{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:14px;background:var(--glass-2);border:1px solid var(--glass-line);font-size:13.5px}
+.ss-row .k{opacity:.72;font-size:12.5px;letter-spacing:.4px}
+.ss-row .v{font-weight:600}
+.ss-bad .v{color:#c0685f}
+.ss-good .v{color:#5f8f6d}
+.school-bar{display:flex;align-items:center;gap:9px;margin:8px 0 10px}
+.sb-label{font-size:12.5px;opacity:.82;white-space:nowrap;flex:0 0 auto}
+.school-bar .sb-track{flex:1 1 auto;min-width:0}
+.school-bar > b{font-size:12.5px;flex:0 0 auto;min-width:26px;text-align:right}
+.sb-track{height:10px;border-radius:99px;background:rgba(255,255,255,.42);overflow:hidden;
+  border:1px solid var(--glass-line)}
+.sb-fill{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.sb-fill.ok{background:linear-gradient(90deg,#9dc9a8,#7fb894)}
+.sb-fill.warn{background:linear-gradient(90deg,#e6c88a,#dbb35f)}
+.sb-fill.bad{background:linear-gradient(90deg,#e09a92,#cc7a70)}
+.sb-track i{display:block;height:100%;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(90deg,#9dc9a8,#7fb894)}
+.sb-track i.warning{background:linear-gradient(90deg,#e6c88a,#dbb35f)}
+.sb-track i.danger{background:linear-gradient(90deg,#e09a92,#cc7a70)}
+.sb-track.thin{height:6px;margin:5px 0 2px}
+.ss-row b{font-weight:600}
+.ss-row b.ss-bad{color:#c0685f}
+.ss-row b.ss-ok{color:#4f8f68}
+.act[disabled]{opacity:.5;cursor:not-allowed;filter:saturate(.6)}
+
+.sched-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.sched-col{border-radius:15px;padding:12px;background:var(--glass-2);border:1px solid var(--glass-line)}
+.sched-col.today{border-color:rgba(150,140,215,.6);background:rgba(196,178,232,.2)}
+.sched-h{font-size:13.5px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.sched-h .tag{font-size:11px;padding:2px 7px;border-radius:99px;background:rgba(160,196,232,.4);font-weight:500}
+.sched-item{font-size:12.5px;line-height:1.6;padding:5px 0;border-bottom:1px dashed var(--glass-line)}
+.sched-item:last-child{border-bottom:none}
+.sched-item .tt{font-weight:600;opacity:.9}
+.sched-item .nn{opacity:.75}
+.sched-item.free .nn{opacity:.55;font-style:italic}
+.sched-note{font-size:12px;line-height:1.6;opacity:.7;margin:8px 0 14px;padding-left:2px}
+
+.contest-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.contest-card{border-radius:16px;padding:15px;background:var(--glass-2);border:1px solid var(--glass-line);
+  display:flex;flex-direction:column;gap:8px}
+.contest-card.won{border-color:rgba(140,190,155,.6);background:rgba(190,225,200,.22)}
+.contest-card.entered{border-color:rgba(150,140,215,.55);background:rgba(196,178,232,.16)}
+.cc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cc-name{font-size:14.5px;font-weight:650;line-height:1.4}
+.cc-badge{font-size:11px;padding:3px 9px;border-radius:99px;white-space:nowrap;
+  background:rgba(160,196,232,.42);font-weight:600}
+.cc-badge.win{background:rgba(140,190,155,.5)}
+.cc-badge.lose{background:rgba(200,150,140,.4)}
+.cc-desc{font-size:12.5px;line-height:1.65;opacity:.85}
+.cc-meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;opacity:.75}
+.cc-prep{margin-top:2px}
+.cc-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+
+.exempt-list{display:flex;flex-direction:column;gap:12px}
+.exempt-card{border-radius:16px;padding:15px;background:var(--glass-2);border:1px solid var(--glass-line)}
+.exempt-card.done{border-color:rgba(140,190,155,.55);background:rgba(190,225,200,.2)}
+.exempt-card.locked{opacity:.72}
+.ex-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}
+.ex-name{font-size:14.5px;font-weight:650}
+.ex-state{font-size:11.5px;padding:3px 10px;border-radius:99px;font-weight:600;
+  background:rgba(160,196,232,.4)}
+.ex-state.done{background:rgba(140,190,155,.5)}
+.ex-state.lock{background:rgba(190,180,190,.4)}
+.ex-way{font-size:12.5px;line-height:1.65;opacity:.85;margin-bottom:8px}
+.ex-prog{font-size:12px;opacity:.72;margin-bottom:8px}
+
+.ask-list{display:flex;flex-direction:column;gap:12px}
+.ask-card{border-radius:16px;padding:15px;background:var(--glass-2);border:1px solid var(--glass-line);
+  display:flex;flex-direction:column;gap:8px}
+.ask-card.ready{border-color:rgba(150,140,215,.55);background:rgba(196,178,232,.16)}
+.ask-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ask-name{font-size:14.5px;font-weight:650}
+.ask-badge{font-size:11px;padding:3px 10px;border-radius:99px;font-weight:600;
+  background:rgba(160,196,232,.4)}
+.ask-badge.ready{background:rgba(150,140,215,.45)}
+.ask-desc{font-size:12.5px;line-height:1.65;opacity:.85}
+.ask-thr{font-size:12px;opacity:.72}
+.ask-actions{margin-top:2px}
+
+@media (max-width:760px){
+  .contest-list{grid-template-columns:1fr}
+  .sched-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  .sched-grid{grid-template-columns:1fr}
+}
+
+/* ===== 支线抉择 ===== */
+.sq-wrap{display:flex;flex-direction:column;gap:12px}
+.sq-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  border-bottom:1px solid var(--glass-line);padding-bottom:8px}
+.sq-head .scene-title{margin:0}
+.sq-prog{font-size:12px;color:var(--ink-faint);font-variant-numeric:tabular-nums;white-space:nowrap;
+  background:rgba(255,255,255,.45);border:1px solid var(--glass-line);border-radius:99px;padding:2px 10px}
+.act.locked{opacity:.55;cursor:not-allowed}
+
+/* ===== 衣橱 ===== */
+.wd-top{display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+  background:rgba(255,255,255,.42);border:1px solid var(--glass-line);border-radius:16px;padding:12px 16px}
+.wd-ava{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#fff;letter-spacing:.05em;flex:none}
+.wd-meta{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.wd-meta b{color:var(--ink)}
+.wd-style{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:99px;font-weight:600;
+  background:rgba(195,177,230,.34);color:#5b4a86;margin-right:6px}
+.wd-group-h{margin:14px 0 6px;font-size:11.5px;letter-spacing:2px;color:#8a7f74;border-bottom:0.5px solid rgba(150,135,120,.25);padding-bottom:4px}
+.wd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:14px}
+.wd-slot{background:rgba(255,255,255,.4);border:1px solid var(--glass-line);border-radius:16px;padding:12px 14px}
+.wd-slot-h{font-size:13px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;
+  align-items:center;gap:8px;margin-bottom:9px}
+.wd-slot-h .wd-off{font-size:11px;padding:3px 9px;border-radius:8px;cursor:pointer;
+  background:rgba(255,255,255,.6);border:1px solid var(--glass-line);color:var(--ink-faint)}
+.wd-item{border-radius:12px;padding:9px 11px;margin-bottom:7px;
+  background:rgba(255,255,255,.34);border:1px solid transparent;transition:.15s}
+.wd-item:hover{background:rgba(255,255,255,.52)}
+.wd-item.on{background:rgba(160,196,232,.28);border-color:rgba(140,170,210,.6)}
+.wd-name{font-size:12.8px;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;
+  align-items:center;gap:8px}
+.wd-gift-tag{font-size:10.5px;font-weight:500;color:#8a6bb0;white-space:nowrap}
+.wd-desc{font-size:11.5px;color:var(--ink-faint);line-height:1.55;margin-top:3px}
+.wd-fit{color:#8a6f9e;border-color:rgba(138,111,158,.4)}
+.wd-attrs{display:flex;gap:8px;font-size:11px;color:var(--ink-faint);margin-top:5px;flex-wrap:wrap}
+.wd-attrs i{font-style:normal;background:rgba(255,255,255,.5);border-radius:6px;padding:1px 6px}
+.wd-wear{font-size:11.5px;padding:4px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(135deg,rgba(195,177,230,.55),rgba(160,196,232,.55));
+  border:1px solid rgba(140,150,200,.5);color:#4a3f6b}
+.wd-empty{font-size:12px;color:var(--ink-faint);padding:6px 0}
+.wd-react{font-size:11.8px;color:#6b5a8f;background:rgba(195,177,230,.16);border-left:2px solid rgba(160,140,205,.55);
+  padding:6px 10px;border-radius:0 8px 8px 0;margin-top:6px;line-height:1.6}
+
+/* ===== 要钱 ===== */
+.ask-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(278px,1fr));gap:12px}
+.ask-card{border-radius:16px;padding:13px 15px;border:1px solid var(--glass-line);
+  background:rgba(255,255,255,.42);display:flex;flex-direction:column;gap:7px;transition:.16s}
+.ask-card.locked{opacity:.62}
+.ask-card.ready{border-color:rgba(160,140,205,.6);background:rgba(255,255,255,.55)}
+.ask-name{font-size:14px;font-weight:750;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ask-tier{font-size:11px;font-weight:500;color:var(--ink-faint)}
+.ask-need{font-size:12px;line-height:1.6}
+.ask-need b{color:var(--ink)}
+.ask-why{font-size:11.6px;line-height:1.6;color:var(--ink-faint);font-style:italic}
+.ask-wallet{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--ink-soft);
+  background:rgba(255,255,255,.4);border-radius:10px;padding:8px 10px}
+.ask-bar{height:5px;border-radius:99px;background:rgba(150,150,180,.22);overflow:hidden;margin-top:2px}
+.ask-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#9ec4e0,#c3b1e6)}
+.ask-bar i.low{background:linear-gradient(90deg,#d9a58a,#c98a7a)}
+.ask-give{font-size:12px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ask-give b{font-size:13.5px;color:#4a3f6b}
+.ask-req{font-size:11.5px;color:#9a6a5a}
+.ask-cta{align-self:flex-start;margin-top:2px;font-size:12.5px;padding:6px 16px;border-radius:10px;
+  cursor:pointer;border:1px solid rgba(150,140,200,.55);
+  background:linear-gradient(135deg,rgba(195,177,230,.62),rgba(160,196,232,.62));color:#443a63;font-weight:600}
+.ask-cta:disabled{opacity:.5;cursor:not-allowed;background:rgba(255,255,255,.4)}
+.ask-cta.cool{background:rgba(255,255,255,.45);color:var(--ink-faint);border-color:var(--glass-line)}
+.ec-note{font-size:12px;line-height:1.7;color:var(--ink-soft);background:rgba(255,255,255,.34);
+  border-left:2px solid rgba(160,140,205,.5);border-radius:0 10px 10px 0;padding:9px 13px;margin-top:12px}
+
+/* —— 城里：势力与政治 —— */
+.pol-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;
+  border-radius:var(--radius);padding:14px 16px;margin:8px 0 18px}
+.po-item{display:flex;flex-direction:column;gap:2px}
+.po-k{font-size:11px;letter-spacing:.12em;color:var(--ink-faint)}
+.po-v{font-size:15px;font-weight:750;color:var(--ink);line-height:1.35}
+.po-item .dim{font-size:11px}
+.po-fest{grid-column:1/-1;font-size:12.5px;color:#7a6a9a;background:rgba(195,177,230,.22);
+  border-radius:10px;padding:6px 12px;margin-top:2px}
+.tone-ok{color:#5f9a6f}
+.tone-warn{color:#b08040}
+.tone-bad{color:#b85a5a}
+.tone-warm{color:#5f8f6f}
+.tone-mild{color:#6f7f9a}
+.tone-cold{color:var(--ink-faint)}
+.pol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px}
+.pol-card{border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pc-name{font-size:15px;font-weight:750;letter-spacing:.04em}
+.pc-power{font-size:11px;color:var(--ink-faint);white-space:nowrap}
+.pc-core{font-size:11.5px;line-height:1.5}
+.pc-rep{display:flex;align-items:center;gap:8px;font-size:12px}
+.pc-rank{font-size:11.5px;font-weight:650;white-space:nowrap}
+.pc-bar{flex:1 1 auto;height:5px;border-radius:99px;background:rgba(150,150,180,.2);overflow:hidden}
+.pc-bar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.pc-rep b{font-size:11.5px;min-width:30px;text-align:right;color:var(--ink-soft)}
+.pc-line{font-size:12px;line-height:1.7;color:var(--ink-soft);font-style:italic;
+  border-left:2px solid rgba(160,140,205,.4);padding-left:9px}
+.pc-meta{font-size:11px;line-height:1.55}
+@media (max-width:560px){
+  .pol-grid{grid-template-columns:1fr}
+  .pol-overview{grid-template-columns:repeat(2,1fr);gap:10px}
+}
+
+/* —— 信息层级徽章 —— */
+.lv-badge{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;font-size:10px;font-weight:600;vertical-align:middle;background:rgba(140,140,150,.18);color:var(--ink-2)}
+.lv-badge.lv0{background:rgba(150,150,150,.16)}
+.lv-badge.lv1{background:rgba(120,150,190,.20)}
+.lv-badge.lv2{background:rgba(190,160,110,.24)}
+.lv-badge.lv3{background:rgba(190,120,110,.26)}
+.lv-badge.lv4{background:rgba(160,90,90,.32)}
+
+/* —— 关系节点 —— */
+.relnode-box{margin:18px 0;padding:18px 20px;border-radius:10px;background:rgba(140,120,160,.07);border-left:2px solid rgba(140,120,160,.4);font-size:13px;line-height:2;color:var(--ink);font-style:normal}
+
+/* —— 陈列墙 —— */
+.wall-set-note{font-size:11.5px;line-height:1.9;color:#8a7f70;margin:4px 0 8px;white-space:pre-line}
+.wi{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;font-size:12.5px;border-bottom:0.5px dotted rgba(150,145,130,.28)}
+.wi.on .wi-name{color:#5a5148}
+.wi.got .wi-name{color:var(--ink)}
+.wi .wi-tag{font-size:11px}
+
+/* —— 宗教痕迹 —— */
+.faith-trace{margin:10px 0 2px;padding:10px 14px;border-left:2px solid rgba(150,145,130,.4);font-size:12.5px;line-height:1.95;color:#6b6156;white-space:pre-line}
+
+/* —— 退相干世界 ——
+   基调要比港城更冷、更灰。不用暖色，不用阴影。 */
+.deco-anchor{margin:10px 0;padding:12px 14px;border-radius:10px;background:rgba(130,135,140,.06);border:0.5px solid rgba(130,135,140,.24)}
+.deco-anchor .da-name{font-size:13px;color:#5a5148;margin-bottom:3px}
+.deco-anchor .da-desc{font-size:11.5px;line-height:1.9;white-space:pre-line;margin-bottom:6px}
+.deco-res{margin:10px 0;padding:12px 14px;border-radius:10px;border-left:2px solid rgba(130,135,140,.38);background:rgba(130,135,140,.04)}
+.deco-res .dr-name{font-size:13px;color:#5a5148;margin-bottom:3px}
+.deco-res .dr-look{font-size:11.5px;line-height:1.9;white-space:pre-line;margin-bottom:6px}
+.deco-flash{margin:12px 0 2px;padding:11px 14px;border-left:2px solid rgba(150,145,130,.45);font-size:12.5px;line-height:1.95;color:#6b6156;white-space:pre-line;background:rgba(150,145,130,.05)}
+
+/* —— 处置链 —— */
+.disp-entry{margin:12px 0;padding:13px 15px;border-radius:10px;border:0.5px solid rgba(160,120,110,.28);background:rgba(160,120,110,.05)}
+.disp-entry .de-t{font-size:12.5px;color:#6b5a52;margin-bottom:3px}
+.disp-entry .de-d{font-size:11.5px;margin-bottom:7px}
+.disp-steps{display:flex;gap:6px;margin:8px 0 14px;flex-wrap:wrap}
+.disp-steps .ds{font-size:11px;padding:2px 8px;border-radius:20px;border:0.5px solid rgba(150,145,130,.3);color:#9a9088}
+.disp-steps .ds.done{color:#8a8078;border-color:rgba(150,145,130,.3);background:rgba(150,145,130,.08)}
+.disp-steps .ds.on{color:#5a5148;border-color:rgba(160,120,110,.6);background:rgba(160,120,110,.12)}
+
+/* —— 囚禁 —— */
+.kill-note{margin:2px 0 8px;padding:7px 12px;border-radius:8px;background:rgba(150,80,70,.09);border-left:2px solid rgba(150,80,70,.5);font-size:11.5px;color:#7a4a44}
+.ill-tag{margin:2px 0 8px;padding:6px 12px;border-radius:8px;background:rgba(170,120,110,.08);border-left:2px solid rgba(170,120,110,.45);font-size:11.5px;color:#7a5f56}
+.cap-line{margin:12px 0;padding:12px 15px;border-radius:10px;background:rgba(120,110,105,.06);border-left:2px solid rgba(140,120,110,.45);font-size:12.5px;line-height:1.95;white-space:pre-line;color:#5f564e}
+.org-line{margin:10px 0;padding:10px 13px;border-radius:9px;background:rgba(120,110,140,.05);border:0.5px solid rgba(120,110,140,.22)}
+.org-line .ol-name{font-size:12px;color:#5f5870;margin-bottom:3px}
+.org-line .ol-kpi{font-size:11.5px;margin-bottom:2px}
+.org-line .ol-why{font-size:11.5px;line-height:1.85}
+.price-note{margin:2px 0 8px;padding:7px 12px;border-radius:8px;background:rgba(170,150,120,.07);border-left:2px solid rgba(170,150,120,.4);font-size:11.5px;line-height:1.85;color:#6b6156;white-space:pre-line}
+.fr-key{margin:10px 0 2px;font-size:13px;color:#6b5a52;letter-spacing:.4px}
+
+/* —— 神殿执事 —— */
+.keeper-box{margin:12px 0;padding:14px 16px;border-radius:10px;background:rgba(150,145,130,.06);border:0.5px solid rgba(150,145,130,.22)}
+.kb-name{font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.kb-intro{font-size:12.5px;line-height:1.95;color:#5a5148}
+.kb-step{font-size:12px;color:#8a7f70;margin-top:9px}
+/* —— 死神支线 —— */
+.dc-input{display:flex;gap:8px;margin:14px 0;align-items:center}
+.dc-input input{flex:1;padding:8px 10px;border-radius:8px;border:0.5px solid rgba(120,110,100,.35);background:rgba(255,255,255,.5);font-size:13px;color:var(--ink);outline:none}
+/* —— 教堂 —— */
+.church-creed{margin:8px 0 4px;font-size:14px;letter-spacing:.14em;color:#8a8478;text-align:center}
+.church-stat{font-size:11.5px;text-align:center;margin-bottom:12px}
+.church-tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.church-tabs .mini.on{background:rgba(150,140,120,.28);color:var(--ink)}
+.church-creed-list{margin-top:14px}
+.cc-item{margin:9px 0;padding:10px 13px;border-radius:8px;background:rgba(140,135,120,.06)}
+.cc-t{font-size:13px;color:var(--ink);margin-bottom:4px;letter-spacing:.08em}
+.cc-r{font-size:12px;line-height:1.9;color:#5a5148}
+/* —— 灰色事业 —— */
+.biz-card{margin:12px 0;padding:13px 15px;border-radius:9px}
+.bz-row{display:flex;justify-content:space-between;font-size:12.5px;padding:4px 0;border-bottom:0.5px dashed rgba(120,110,100,.15)}
+.bz-row:last-child{border-bottom:none}
+.bz-ask{margin:12px 0;padding:13px 15px;border-radius:8px;background:rgba(160,140,120,.08);font-size:12.5px;line-height:2}
+/* —— 修复链 —— */
+.fix-card{margin:14px 0;padding:15px 17px;border-radius:10px;background:rgba(150,140,125,.07);border:0.5px solid rgba(150,140,125,.25)}
+.fc-name{font-size:14px;color:var(--ink);margin-bottom:8px;letter-spacing:.04em}
+.fc-steps{display:flex;gap:6px;margin-bottom:10px}
+.fc-dot{width:7px;height:7px;border-radius:50%;background:rgba(120,110,100,.22)}
+.fc-dot.on{background:#8a9a86}
+.fc-dot.now{background:#c0a878;box-shadow:0 0 0 3px rgba(192,168,120,.2)}
+.fc-stage{font-size:12.5px;color:var(--ink);margin-bottom:7px}
+.fc-text{font-size:12.5px;line-height:1.95;color:#5a5148}
+.fc-why{font-size:11.5px;color:#9a6f5a;margin-top:7px}
+/* —— 头衔 —— */
+.title-card{margin:12px 0;padding:14px 16px;border-radius:10px}
+.tc-name{font-size:16px;letter-spacing:.06em;color:var(--ink);margin-bottom:3px}
+.tc-days{font-size:11px;color:#8a7f70;margin-bottom:8px}
+.tc-desc{font-size:12.5px;line-height:1.9;color:var(--ink)}
+.tc-cost{font-size:12px;line-height:1.85;color:#9a6f5a;margin-top:7px}
+.tc-meta{font-size:11.5px;margin-top:8px}
+.tc-next{font-size:11.5px;margin-top:5px}
+/* —— 家：独处 / 来访 —— */
+.solo-box{margin:14px 0;padding:16px 18px;border-radius:10px;background:rgba(120,110,100,.06);border-left:2px solid rgba(150,130,110,.42)}
+.solo-tag{font-size:11px;letter-spacing:.16em;color:#8a7f70;margin-bottom:8px}
+.solo-text{font-size:13px;line-height:2;color:var(--ink);white-space:normal}
+.visit-box{margin:14px 0;padding:15px 17px;border-radius:10px;background:rgba(160,140,120,.08);border:0.5px solid rgba(160,140,120,.3)}
+.visit-ttl{font-size:12px;color:#8a7f70;margin-bottom:7px;letter-spacing:.06em}
+.visit-text{font-size:13px;line-height:2;color:var(--ink)}
+/* —— 社会福利窗口 —— */
+.welfare-form{margin:14px 0;padding:16px 18px;border-radius:8px;background:rgba(255,255,255,.5);border:0.5px solid rgba(120,110,100,.25);font-size:13px;line-height:2.1}
+.welfare-ask{margin:16px 0 8px;font-size:15px;line-height:2;color:var(--ink)}
+.welfare-tier{margin:5px 0;font-size:12px;line-height:1.9}
+.welfare-card{margin:14px 0;padding:14px 16px;border-radius:8px}
+.wc-row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;border-bottom:0.5px dashed rgba(120,110,100,.18)}
+.wc-row:last-child{border-bottom:none}
+/* —— 一起待会儿 —— */
+.together-box{margin:12px 0;padding:14px 16px;border-radius:10px;background:rgba(190,160,110,.09);border:0.5px solid rgba(190,160,110,.28);font-size:12.5px;line-height:1.9;color:var(--ink)}
+.together-left{margin-top:4px;font-size:11px}
+
+/* —— 弧线：前因 / 后果 —— */
+.arc-before{margin:0 0 14px;padding:12px 14px;border-left:2px solid rgba(140,120,160,.35);background:rgba(140,120,160,.06);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.85;color:var(--ink-2)}
+.arc-after{margin:14px 0 0;padding:12px 14px;border-left:2px solid rgba(190,160,110,.4);background:rgba(190,160,110,.07);border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.85;color:var(--ink)}
+.arc-box{margin-top:12px;padding:10px 12px;border-radius:var(--radius);background:rgba(255,255,255,.28)}
+.arc-axis{font-size:12px;font-weight:600;color:var(--ink);margin-bottom:4px}
+.arc-cracks{font-size:11px;line-height:1.7}
+
+/* —— 城里的风声 —— */
+.relay-list{display:flex;flex-direction:column;gap:10px}
+.relay-item{border-radius:var(--radius);padding:12px 14px}
+.relay-text{font-size:12.5px;line-height:1.7;color:var(--ink)}
+.relay-meta{font-size:11px;margin-top:6px}
+
+/* —— 三条主线路线 —— */
+.route-list{display:flex;flex-direction:column;gap:12px}
+.route-card{border-radius:var(--radius);padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+.route-card.chosen{border-color:rgba(160,140,205,.65);background:rgba(255,255,255,.55)}
+.route-card.locked{opacity:.72}
+.rt-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rt-name{font-size:14px;font-weight:750;color:var(--ink)}
+.rt-tag{font-size:11px;color:#6a5a8a;background:rgba(195,177,230,.28);
+  border-radius:99px;padding:2px 9px;white-space:nowrap}
+.rt-desc{font-size:12px;line-height:1.6}
+.rt-hint{font-size:11.5px;line-height:1.6;color:var(--ink-faint);font-style:italic}
+.rt-steps{display:flex;flex-direction:column;gap:3px;margin-top:3px}
+.rt-step{font-size:12px;line-height:1.6;color:var(--ink-faint)}
+.rt-step.done{color:#5f9a6f}
+.rt-step.now{color:var(--ink);font-weight:500}
+.rt-why{font-size:11.5px;color:#9a6a5a;line-height:1.6}
+
+/* ==== 观感修正层（2026-10-29） ==================================
+   真开浏览器看过之后加的一层。只覆盖，不改上面的原始规则。
+   问题来自截图：
+     ① 390px 宽时顶部导航把页面撑宽，右边被裁；
+     ② 移动端侧栏排在正文前面，首屏全是时间和状态，看不到场景；
+     ③ 正文压在 42% 白底上，对比不够，长段落读起来发灰；
+     ④ 移动端按钮偏小，指头点不准。
+   ================================================================ */
+
+/* ① 谁都不许把页面撑宽 */
+html, body { max-width: 100%; overflow-x: hidden; }
+.layout, .layout > *, .main, .side { min-width: 0; }
+img, video, canvas, pre, table { max-width: 100%; }
+
+/* ③ 正文对比：把它从「糊在背景上」变成「放在纸上」 */
+.scene-text{
+  background: rgba(255,255,255,.62);
+  border-color: rgba(120,105,150,.16);
+}
+.scene-text.dim, .kv.dim, .dim { color: #6f6788; }
+.lore, .note, .ec-note { color: #6b6385; }
+
+/* 顶栏：不再硬撑一行 */
+.topbar{ gap: 8px; }
+.tb-right{ flex-wrap: wrap; }
+
+/* ② 移动端：正文优先 */
+@media (max-width: 920px){
+  .layout{ grid-template-columns: minmax(0,1fr); }
+  .layout > .main{ order: 1; }
+  .layout > .side{ order: 2; }
+  .side{ position: static; max-height: none; overflow: visible; }
+  /* 顶栏已经有时间了，侧栏那个大钟在手机上纯属占地 */
+  .side-clock{ display: none; }
+  .panel-h{ margin-bottom: 8px; }
+}
+
+@media (max-width: 560px){
+  #app{ padding: 10px 10px calc(28px + env(safe-area-inset-bottom)); }
+  .topbar{ padding: 10px 12px; }
+  .tb-meta{ display: none; }              /* 日期在侧栏和场景里都有，别挤顶栏 */
+  .tb-clock{ font-size: 17px; }
+  .tb-right{ gap: 6px; }
+  .tb-right .mini{
+    padding: 6px 10px; font-size: 12px;
+    min-height: 32px;                     /* 手指点得准 */
+  }
+  .scene-title{ font-size: 17px; }
+  .scene-text{ font-size: 15px; line-height: 1.9; padding: 12px 14px; }
+  .main{ padding: 14px; }
+  /* 动作按钮：整行好点，别做成一排小胶囊挤在一起 */
+  .act-group .actions .act, .actions .act{
+    min-height: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; width: 100%;
+  }
+  .actions{ display: flex; flex-direction: column; gap: 8px; }
+  .wardrobe-grid, .shop-grid, .loc-grid, .spot-grid, .lover-grid{ grid-template-columns: 1fr; }
+}
+
+/* ④ 衣橱：空槽位不该占满一整屏的高度 */
+.wd-grid{ align-items: start; }
+.wd-slot:has(.wd-empty){ min-height: 0; }
+.wd-empty{ padding: 6px 0; }
+
+
+/* ==== 观感精修（第二轮）========================================
+   看过截图之后的第二遍：不是修 bug，是修「读起来累」。
+   ① 正文字号偏小、行距偏紧——长段落读久了眼睛发涩；
+   ② 顶栏时钟和侧栏大钟重复，两个都在抢注意力；
+   ③ 分组标题太轻，动作区一多就分不清哪块是哪块；
+   ④ 桌面端按钮没有 hover 反馈，鼠标划过去不知道能不能点。
+   ================================================================ */
+
+body{ font-size: 15.5px; }
+
+/* ① 正文：给多一点呼吸 */
+.scene-text{
+  line-height: 1.88;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.scene-text + .scene-text{ margin-top: 10px; }
+
+/* ② 两处时钟：顶栏那个是主，侧栏那个降一档 */
+.side .sc-time{ font-size: 38px; letter-spacing: .01em; }
+.tb-clock{ font-size: 19px; }
+
+/* ③ 分组标题：让它真的像个标题 */
+.act-group{ margin-top: 16px; }
+.act-group-h{
+  font-size: 11.5px;
+  letter-spacing: .16em;
+  color: #6f6788;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(120,105,150,.12);
+}
+.scene-title{ margin: 4px 0 10px; }
+
+/* ④ 按钮：告诉鼠标「我能点」 */
+@media (hover:hover){
+  .act:hover, .mini:hover, .loc-card:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(80,60,120,.14);
+  }
+  .act:active, .mini:active{ transform: translateY(0); }
+}
+.act, .mini, .loc-card{ transition: transform .14s ease, box-shadow .14s ease; }
+
+/* 小屏：导航按钮不要和时钟挤在一行 */
+@media (max-width: 620px){
+  .tb-mid{ order: 3; width: 100%; }
+  .tb-right{ order: 2; margin-left: auto; }
+  .topbar{ row-gap: 8px; }
+}
+
+
+/* ==== 观感精修（第三轮）：行宽与按钮排列 ==== */
+.actions{ justify-content: flex-start; }
+.scene-text{ max-width: 46em; }
+.act-group .actions{ gap: 8px; }
+.act-group .actions .act{ flex: 0 1 auto; }
+@media (min-width: 921px){ .scene-text{ max-width: 48em; } }
+
+/* ==== 观感精修（第四轮）：整列收窄，保住一条右边缘 ==== */
+.scene-text{ max-width: none; }
+@media (min-width: 921px){
+  #app{ max-width: 1180px; }
+  .layout{ grid-template-columns: 314px minmax(0, 760px); justify-content: center; }
+}
+
+/* ==== 观感精修（第五轮）：提示条别贴着卡片 ==== */
+.scene-text + .kill-note,
+.scene-text + .ill-tag,
+.scene-text + .kv{ margin-top: 10px; }
+.kv.dim:empty{ display:none; }
+
+/* ==== 观感精修（第六轮）：衣橱改瀑布流，空槽位不再留长空白 ==== */
+.wd-grid{ display:block; column-count:2; column-gap:12px; }
+.wd-slot{ break-inside:avoid; -webkit-column-break-inside:avoid; margin:0 0 12px; }
+@media (max-width:700px){ .wd-grid{ column-count:1; } }
+
+/* 在押时人物列表不可点 */
+.rel-row.rel-locked{ opacity:.42; cursor:not-allowed; }
+.rel-row.rel-locked .rel-dot{ display:none; }
+
+/* ==== 图：两种，三个位置 ====
+   ① 场景像素图 = pixel-scene.js 代码生成，侧栏「场景」面板，随天气/时段变
+   ②③ 人物 CG / 剧情 CG = agnes 静态图，登记在 manifest.js 才出现
+   没配图时各自返回空串，以下样式完全不生效。见 design/art-bible.md */
+.scene-pixel{ position:relative; margin:0 0 10px; border-radius:10px; overflow:hidden;
+  border:1px solid var(--glass-line); background:#20203c; }
+.scene-pixel svg{ display:block; width:100%; height:auto; aspect-ratio:16/9;
+  image-rendering:pixelated; }
+.sp-tag{ position:absolute; right:6px; bottom:5px; padding:1px 6px;
+  font-size:10px; color:#f2eef7; background:rgba(24,22,44,.55); border-radius:6px; }
+
+/* 人物页：简介在左半侧，人物 CG 在右半侧 */
+.npc-head{ display:block; }
+.npc-head.with-art{ display:grid; grid-template-columns:minmax(0,1fr) 34%; gap:14px; align-items:start; }
+.npc-head-txt{ min-width:0; }
+.npc-head-art{ min-width:0; }
+.npc-head-art .art-frame{ margin:0; }
+
+/* 静态 CG 通用容器 */
+.art-frame{ margin:0 0 14px; border-radius:var(--radius); overflow:hidden;
+  border:1px solid var(--glass-line); box-shadow:var(--shadow); background:var(--glass); }
+.art-frame img{ display:block; width:100%; height:auto; object-fit:cover; }
+.art-frame.art-portraits img{ aspect-ratio:2/3; object-fit:cover; }
+.art-frame.art-cg img{ aspect-ratio:3/2; max-height:320px; }
+.art-cap{ padding:6px 12px; font-size:12px; color:var(--ink-faint); background:var(--glass-2); }
+@media (max-width:700px){
+  .npc-head.with-art{ grid-template-columns:minmax(0,1fr) 38%; gap:10px; }
+  .art-frame.art-cg img{ max-height:200px; }
+}
+</style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="data.js?v=rlzfl"></script>
+  <script src="data_jobs_hours.js?v=rlzfl"></script>
+  <script src="data_extra.js?v=rlzfl"></script>
+  <script src="data_deep.js?v=rlzfl"></script>
+  <script src="data_moral.js?v=rlzfl"></script>
+  <script src="data_arcs2.js?v=rlzfl"></script>
+  <script src="data_world.js?v=rlzfl"></script>
+  <script src="data_econ.js?v=rlzfl"></script>
+  <script src="data_wear.js?v=rlzfl"></script>
+  <script src="data_polity.js?v=rlzfl"></script>
+  <script src="data_school.js?v=rlzfl"></script>
+<script src="data_school2.js?v=rlzfl"></script>
+<script src="data_school2b.js?v=rlzfl"></script>
+<script src="data_school2c.js?v=rlzfl"></script>
+<script src="data_ambient.js?v=rlzfl"></script>
+<script src="data_romance.js?v=rlzfl"></script>
+<script src="data_deep2.js?v=rlzfl"></script>
+<script src="data_world2.js?v=rlzfl"></script>
+<script src="data_story2.js?v=rlzfl"></script>
+<script src="data_romance2.js?v=rlzfl"></script>
+  <script src="data_main3.js?v=rlzfl"></script>
+  <script src="data_romance3.js?v=rlzfl"></script>
+  <script src="data_sidequest2.js?v=rlzfl"></script>
+  <script src="data_polity3.js?v=rlzfl"></script>
+  <script src="data_voice2.js?v=rlzfl"></script>
+  <script src="data_event2.js?v=rlzfl"></script>
+  <script src="data_school_event2.js?v=rlzfl"></script>
+  <script src="data_voice_ambient.js?v=rlzfl"></script>
+  <script src="data_event3.js?v=rlzfl"></script>
+  <script src="data_chance2.js?v=rlzfl"></script>
+  <script src="data_chance3.js?v=rlzfl"></script>
+  <script src="data_scene2.js?v=rlzfl"></script>
+  <script src="data_ending2.js?v=rlzfl"></script>
+  <script src="data_interlude2.js?v=rlzfl"></script>
+  <script src="data_relay.js?v=rlzfl"></script>
+  <script src="data_relay2.js?v=rlzfl"></script>
+  <script src="data_infolayer.js?v=rlzfl"></script>
+  <script src="data_doc.js?v=rlzfl"></script>
+  <script src="data_npc_arc.js?v=rlzfl"></script>
+  <script src="data_together.js?v=rlzfl"></script>
+  <script src="data_relation.js?v=rlzfl"></script>
+  <script src="data_echo.js?v=rlzfl"></script>
+  <script src="data_others.js?v=rlzfl"></script>
+  <script src="data_quest2.js?v=rlzfl"></script>
+  <script src="data_festival.js?v=rlzfl"></script>
+  <!-- 任何写 D.interludes 的文件，加载顺序必须在本文件【之前】 -->
+  <script src="data_history.js?v=rlzfl"></script>
+  <script src="data_worldview.js?v=rlzfl"></script>
+  <script src="data_welfare.js?v=rlzfl"></script>
+  <script src="data_camp.js?v=rlzfl"></script>
+  <script src="data_visit.js?v=rlzfl"></script>
+  <script src="data_visit2.js?v=rlzfl"></script>
+  <script src="data_visit3.js?v=rlzfl"></script>
+  <script src="data_visit4.js?v=rlzfl"></script>
+  <script src="data_visit5.js?v=rlzfl"></script>
+  <script src="data_welfare2.js?v=rlzfl"></script>
+  <script src="data_welfare3.js?v=rlzfl"></script>
+  <script src="data_welfare4.js?v=rlzfl"></script>
+  <script src="data_camp4.js?v=rlzfl"></script>
+  <script src="data_welfare5.js?v=rlzfl"></script>
+  <script src="data_final1.js?v=rlzfl"></script>
+  <script src="data_final2.js?v=rlzfl"></script>
+  <script src="data_clash_rewrite.js?v=rlzfl"></script>
+  <script src="data_title.js?v=rlzfl"></script>
+  <script src="data_title2.js?v=rlzfl"></script>
+  <script src="data_fix.js?v=rlzfl"></script>
+  <script src="data_biz.js?v=rlzfl"></script>
+  <script src="data_biz2.js?v=rlzfl"></script>
+  <script src="data_pantheon.js?v=rlzfl"></script>
+  <script src="data_pantheon2.js?v=rlzfl"></script>
+  <script src="data_death1.js?v=rlzfl"></script>
+  <script src="data_temple1.js?v=rlzfl"></script>
+  <script src="data_temple2.js?v=rlzfl"></script>
+  <script src="data_pantheon3.js?v=rlzfl"></script>
+  <script src="data_death2.js?v=rlzfl"></script>
+  <script src="data_side_church.js?v=rlzfl"></script>
+  <script src="data_side_church2.js?v=rlzfl"></script>
+  <script src="data_death3.js?v=rlzfl"></script>
+  <script src="data_death4.js?v=rlzfl"></script>
+  <script src="data_keeper_idle.js?v=rlzfl"></script>
+  <script src="data_death5.js?v=rlzfl"></script>
+  <script src="data_death_npc.js?v=rlzfl"></script>
+  <script src="data_faith_world.js?v=rlzfl"></script>
+  <script src="data_church_hap.js?v=rlzfl"></script>
+  <script src="data_collect.js?v=rlzfl"></script>
+  <script src="data_decoherence.js?v=rlzfl"></script>
+  <script src="data_deco_hint.js?v=rlzfl"></script>
+  <script src="data_live_events.js?v=rlzfl"></script>
+  <script src="data_price_season.js?v=rlzfl"></script>
+  <script src="data_org.js?v=rlzfl"></script>
+  <script src="data_illness.js?v=rlzfl"></script>
+  <script src="data_inst.js?v=rlzfl"></script>
+  <script src="data_inst_locs.js?v=rlzfl"></script>
+  <script src="data_inst_hospital.js?v=rlzfl"></script>
+  <script src="data_inst_asylum_prison.js?v=rlzfl"></script>
+  <script src="data_inst_escape.js?v=rlzfl"></script>
+  <script src="data_jailbreak.js?v=rlzfl"></script>
+  <script src="data_prison_life.js?v=rlzfl"></script>
+  <script src="data_wanted.js?v=rlzfl"></script>
+  <script src="data_clue_secular.js?v=rlzfl"></script>
+  <script src="data_visit_gift.js?v=rlzfl"></script>
+  <script src="data_home_stay.js?v=rlzfl"></script>
+  <script src="data_home_clash.js?v=rlzfl"></script>
+  <script src="data_home_note.js?v=rlzfl"></script>
+  <script src="data_prison_more.js?v=rlzfl"></script>
+  <script src="data_asylum_life.js?v=rlzfl"></script>
+  <script src="data_inst_illness_alt.js?v=rlzfl"></script>
+  <script src="data_wear_more.js?v=rlzfl"></script>
+  <script src="data_wear_extra.js?v=rlzfl"></script>
+  <script src="data_wear_style.js?v=rlzfl"></script>
+  <script src="data_wear_byitem.js?v=rlzfl"></script>
+  <script src="data_disposal.js?v=rlzfl"></script>
+  <script src="data_breakup.js?v=rlzfl"></script>
+  <script src="data_captivity.js?v=rlzfl"></script>
+  <script src="data_captivity_meal.js?v=rlzfl"></script>
+  <script src="data_captivity_acts.js?v=rlzfl"></script>
+  <script src="data_captivity_more.js?v=rlzfl"></script>
+  <script src="data_captivity_more2.js?v=rlzfl"></script>
+  <script src="data_rewrite_campus.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch2.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch3.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch4.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch5.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch6.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch7.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch8.js?v=rlzfl"></script>
+  <script src="data_rewrite_batch9.js?v=rlzfl"></script>
+  <script src="data_chance_rewrite1.js?v=rlzfl"></script>
+  <script src="data_chance_rewrite2.js?v=rlzfl"></script>
+  <script src="data_chance_rewrite3.js?v=rlzfl"></script>
+  <script src="data_chance_rewrite4.js?v=rlzfl"></script>
+  <script src="data_chance_rewrite5.js?v=rlzfl"></script>
+  <script src="data_chance_rewrite6.js?v=rlzfl"></script>
+  <script src="data_life.js?v=rlzfl"></script>
+  <script src="data_life2.js?v=rlzfl"></script>
+  <script src="data_life3.js?v=rlzfl"></script>
+  <script src="data_camp2.js?v=rlzfl"></script>
+  <script src="data_camp3.js?v=rlzfl"></script>
+  <script src="data_world3.js?v=rlzfl"></script>
+  <script src="data_places.js?v=rlzfl"></script>
+  <script src="data_bank.js?v=rlzfl"></script>
+  <script src="data_gray2.js?v=rlzfl"></script>
+  <script src="data_deal.js?v=rlzfl"></script>
+  <script src="data_sidequest4.js?v=rlzfl"></script>
+  <script src="data_loverdaily2.js?v=rlzfl"></script>
+  <script src="data_daily_thick1.js?v=rlzfl"></script>
+  <script src="data_daily_thick2.js?v=rlzfl"></script>
+  <script src="data_daily_thick3.js?v=rlzfl"></script>
+  <script src="data_daily_thick4.js?v=rlzfl"></script>
+  <script src="data_daily_thick5.js?v=rlzfl"></script>
+  <script src="data_favstory_thick1.js?v=rlzfl"></script>
+  <script src="data_favstory_thick2.js?v=rlzfl"></script>
+  <script src="data_favstory_thick3.js?v=rlzfl"></script>
+  <script src="data_chat_thick1.js?v=rlzfl"></script>
+  <script src="data_chat_thick2.js?v=rlzfl"></script>
+  <script src="data_chat_thick3.js?v=rlzfl"></script>
+  <script src="data_chat_thick4.js?v=rlzfl"></script>
+  <script src="data_chat_thick5.js?v=rlzfl"></script>
+  <script src="data_chat_thick6.js?v=rlzfl"></script>
+  <script src="data_chat_thick7.js?v=rlzfl"></script>
+  <script src="data_chat_thick8.js?v=rlzfl"></script>
+  <script src="storage.js?v=rlzfl"></script>
+  <script src="engine.js?v=rlzfl"></script>
+  <script src="data_vivid_campus1.js?v=rlzfl"></script>
+  <script src="data_vivid_campus2.js?v=rlzfl"></script>
+  <script src="data_vivid_harbor.js?v=rlzfl"></script>
+  <script src="data_vivid_city1.js?v=rlzfl"></script>
+  <script src="data_vivid_append1.js?v=rlzfl"></script>
+  <script src="data_vivid_append2.js?v=rlzfl"></script>
+  <script src="data_vivid_append3.js?v=rlzfl"></script>
+  <script src="data_vivid_append4.js?v=rlzfl"></script>
+  <script src="data_vivid_append5.js?v=rlzfl"></script>
+  <script src="data_vivid_append6.js?v=rlzfl"></script>
+  <script src="data_vivid_append7.js?v=rlzfl"></script>
+  <script src="data_vivid_append8.js?v=rlzfl"></script>
+  <script src="data_vivid_chance1.js?v=rlzfl"></script>
+  <script src="data_vivid_chance2.js?v=rlzfl"></script>
+  <script src="data_vivid_chance3.js?v=rlzfl"></script>
+  <script src="data_vivid_fix2.js?v=rlzfl"></script>
+  <script src="data_vivid_daily.js?v=rlzfl"></script>
+  <script src="data_vivid_neg1.js?v=rlzfl"></script>
+  <script src="data_vivid_neg2.js?v=rlzfl"></script>
+  <script src="data_vivid_neg3.js?v=rlzfl"></script>
+  <script src="data_vivid_neg4.js?v=rlzfl"></script>
+  <script src="data_vivid_neg5.js?v=rlzfl"></script>
+  <script src="data_vivid_neg6.js?v=rlzfl"></script>
+  <script src="data_vivid_neg7.js?v=rlzfl"></script>
+  <script src="data_vivid_neg8.js?v=rlzfl"></script>
+  <script src="data_vivid_neg9.js?v=rlzfl"></script>
+  <script src="data_vivid_neg10.js?v=rlzfl"></script>
+  <script src="data_captivity_deep.js?v=rlzfl"></script>
+  <script src="data_captivity_trust.js?v=rlzfl"></script>
+  <script src="data_captivity_romance_only.js?v=rlzfl"></script>
+  <script src="data_captivity_romance1.js?v=rlzfl"></script>
+  <script src="data_captivity_romance1b.js?v=rlzfl"></script>
+  <script src="data_captivity_romance2.js?v=rlzfl"></script>
+  <script src="data_dark_home.js?v=rlzfl"></script>
+  <script src="data_dark_home2.js?v=rlzfl"></script>
+  <script src="data_dark_story.js?v=rlzfl"></script>
+  <script src="data_dark_story2.js?v=rlzfl"></script>
+  <script src="data_dark_story3.js?v=rlzfl"></script>
+  <script src="data_dark_story4.js?v=rlzfl"></script>
+  <script src="data_lover_cage.js?v=rlzfl"></script>
+  <script src="data_safehouse_loc.js?v=rlzfl"></script>
+  <script src="data_cage_after.js?v=rlzfl"></script>
+  <script src="data_cage_after2.js?v=rlzfl"></script>
+  <script src="data_punish_schedule.js?v=rlzfl"></script>
+  <script src="data_punish_visit.js?v=rlzfl"></script>
+  <script src="data_cap_acts1.js?v=rlzfl"></script>
+  <script src="data_cap_acts2.js?v=rlzfl"></script>
+  <script src="data_cap_chat.js?v=rlzfl"></script>
+  <script src="data_lover_cage2.js?v=rlzfl"></script>
+  <script src="data_nameless_deep.js?v=rlzfl"></script>
+  <script src="data_nameless_deep2.js?v=rlzfl"></script>
+  <script src="data_favstory_fix.js?v=rlzfl"></script>
+  <script src="data_favstory_fix_apply.js?v=rlzfl"></script>
+  <script src="data_merge_add.js?v=rlzfl"></script>
+  <script src="data_merge_fix.js?v=rlzfl"></script>
+  <script src="data_dedupe.js?v=rlzfl"></script>
+  <script src="data_dedupe2.js?v=rlzfl"></script>
+  <script src="data_dedupe3.js?v=rlzfl"></script>
+  <script src="data_favstory_fix2.js?v=rlzfl"></script>
+  <script src="data_merge_fix2.js?v=rlzfl"></script>
+  <script src="data_merge_fix3.js?v=rlzfl"></script>
+  <script src="data_re_campus.js?v=rlzfl"></script>
+  <script src="data_re_b2.js?v=rlzfl"></script>
+  <script src="data_re_b3.js?v=rlzfl"></script>
+  <script src="data_re_b4.js?v=rlzfl"></script>
+  <script src="data_re_b5.js?v=rlzfl"></script>
+  <script src="data_re_b6.js?v=rlzfl"></script>
+  <script src="data_re_b7.js?v=rlzfl"></script>
+  <script src="data_re_b8.js?v=rlzfl"></script>
+  <script src="data_re_b9.js?v=rlzfl"></script>
+  <script src="data_re_b10.js?v=rlzfl"></script>
+  <script src="data_ch_b1.js?v=rlzfl"></script>
+  <script src="data_ch_b2.js?v=rlzfl"></script>
+  <script src="data_ch_b3.js?v=rlzfl"></script>
+  <script src="data_sq_kerui.js?v=rlzfl"></script>
+  <script src="data_sq_zhou.js?v=rlzfl"></script>
+  <script src="data_sq_moer.js?v=rlzfl"></script>
+  <script src="data_sq_lu.js?v=rlzfl"></script>
+  <script src="data_sq_kelun.js?v=rlzfl"></script>
+  <script src="data_sq_sunzhi.js?v=rlzfl"></script>
+  <script src="data_sq_chair.js?v=rlzfl"></script>
+  <script src="data_sq_gudong.js?v=rlzfl"></script>
+  <script src="data_sq_baiyeyue.js?v=rlzfl"></script>
+  <script src="data_sq_xiaodie.js?v=rlzfl"></script>
+  <script src="data_timed_events.js?v=rlzfl"></script>
+  <script src="data_arc_cut.js?v=rlzfl"></script>
+  <script src="data_favstory_dedupe.js?v=rlzfl"></script>
+  <script src="data_before_cut.js?v=rlzfl"></script>
+  <script src="data_fav_merge.js?v=rlzfl"></script>
+  <script src="data_breakup_confront.js?v=rlzfl"></script>
+  <script src="data_breakup_reasons.js?v=rlzfl"></script>
+  <script src="data_home_dark.js?v=rlzfl"></script>
+  <script src="data_thin_npc.js?v=rlzfl"></script>
+  <script src="data_revamp.js?v=rlzfl"></script>
+  <!-- 配图层：静态 CG 映射 + 场景像素图生成器，都必须排在 ui.js 之前 -->
+  <script src="assets/art/manifest.js?v=rlzfl"></script>
+  <script src="art.js?v=rlzfl"></script>
+  <script src="pixel-scene.js?v=rlzfl"></script>
+  <script src="ui.js?v=rlzfl"></script>
+</body>
+</html>
