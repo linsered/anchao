@@ -684,7 +684,13 @@
     if (v === "npcprofile") return npcProfileHTML(E.ui.npc);
     if (v === "npcHome") return npcHomeHTML(E.ui.homeNpc);
     if (v === "safehouse") return safehouseHTML();
-    if (v === "event") return injectEventCG(eventHTML());
+    if (v === "event") {
+      /* 兜底：事件已经被清掉、视图还挂在 event 上时，不再渲染空白页，
+         直接落回当前地点。之前任何一条漏掉 returnFromEvent 的分支都会
+         让玩家对着一整页白屏，只能刷新读档。 */
+      if (!E.ui.event) { E.ui.view = "location"; return locationHTML(); }
+      return injectEventCG(eventHTML());
+    }
     if (v === "work") return workHTML();
     if (v === "map") return mapHTML();
     if (v === "quest") return questHTML();
@@ -2519,8 +2525,17 @@
     }
     h += '<div class="actions">';
     L.actions.forEach(function (a) {
-      var hrs = E.actionHours(a);
-      h += '<button class="act" data-act="' + esc(a) + '">' + esc(a) + ' <span class="act-cost">' + E.fmtSpan(hrs) + '</span></button>';
+      /* 动作表是死的，人是活的：找人只列在场的人，社团不在时段就写明原因。
+         以前这里一律照抄 D.locations[].actions，于是凌晨三点也能「找孙栀」。 */
+      var inf = E.actionInfo ? E.actionInfo(a) : { name: a, hours: E.actionHours(a) };
+      if (!inf) return;
+      if (inf.disabled) {
+        h += '<span class="act disabled">' + esc(inf.name) +
+          ' <span class="act-cost">' + esc(inf.why || "现在不行") + '</span></span>';
+        return;
+      }
+      h += '<button class="act" data-act="' + esc(a) + '">' + esc(inf.name) +
+        ' <span class="act-cost">' + E.fmtSpan(inf.hours) + '</span></button>';
     });
     /* 酒店房态进行中：大堂加「回房间」入口——否则离开房间视图后就回不去了，
        房态只能一直挂着，对方会永远「请了假，在酒店房间里」（殿下遇到的正是这个）。 */
@@ -2708,6 +2723,22 @@
       }
     }
 
+    /* —— 随身那本没有封面的书：一章一章读 ——
+       以前这本书只在数据里，玩家找不到地方读，仪式永远卡在「书还没读完」。 */
+    if (E.bookView) {
+      var bv = E.bookView();
+      if (bv && bv.found && !bv.discarded) {
+        h += '<div class="act-group"><div class="act-group-h">那本书</div><div class="actions">';
+        if (bv.readAll) {
+          h += '<span class="act disabled">已经读完 <span class="act-cost">最后一页是空的</span></span>';
+        } else {
+          h += '<button class="act" data-bookread="1">读下一章 <span class="act-cost">第 ' +
+            (bv.read + 1) + ' / ' + bv.total + ' 章 · 1 小时</span></button>';
+        }
+        h += '</div></div>';
+      }
+    }
+
     /* —— 死神支线：这里还有没被挖出来的东西 —— */
     if (E.relicHere) {
       var rh = E.relicHere();
@@ -2720,19 +2751,45 @@
     /* 第三幕：把六件东西摆开 */
     if (E.layNext && S.loc === "nameless_seat") {
       var nx = E.layNext();
-      if (nx && E.relicCount && E.relicCount() > (E.S.deathQ.laid || 0)) {
-        h += '<div class="act-group"><div class="act-group-h">六件东西还散着</div><div class="actions">' +
-          '<button class="act hl" data-lay="1">摆开下一件 <span class="act-cost">' +
-          ((E.S.deathQ.laid || 0) + 1) + ' / 6</span></button></div></div>';
+      if (nx) {
+        var _laid = (E.S.deathQ && E.S.deathQ.laid) || 0;
+        var _owned = E.hasRelic ? E.hasRelic(nx.relic) : false;
+        if (_owned) {
+          h += '<div class="act-group"><div class="act-group-h">六件东西还散着</div><div class="actions">' +
+            '<button class="act hl" data-lay="1">摆开下一件 <span class="act-cost">' +
+            (_laid + 1) + ' / 6</span></button></div></div>';
+        } else {
+          /* 缺的那件：把「去哪儿找」写出来，而不是让玩家对着一句
+             「这一件你还没找到」满城乱转。 */
+          var rh = E.relicHint ? E.relicHint(nx.relic) : null;
+          if (rh) {
+            h += '<div class="act-group"><div class="act-group-h">下一件还差着 · ' + esc(rh.name) + '</div>' +
+              '<div class="scene-text">' + nl(rh.where) + '</div>' +
+              '<div class="kv dim">' + (rh.chainDone
+                ? (rh.loc === S.loc ? '就在这儿，找一找' : '去「' + esc(rh.locName) + '」，在堂里找一找')
+                : (rh.loc === S.loc
+                  ? '先把' + esc(rh.keeper) + '的话问完——话没问完，他不会让你动那件东西'
+                  : '先去「' + esc(rh.locName) + '」跟' + esc(rh.keeper) + '把话说完——话没问完，他不会让你动那件东西')) +
+              '</div></div>';
+          }
+        }
       }
     }
 
-    /* 仪式：六件齐了、夜里、人在空位 */
+    /* 仪式：六件齐了、夜里、人在空位。
+       没到条件也得说清楚差什么——以前只在「完全能做」时才出现，
+       玩家摆完东西回到这儿，看到的是一片空白，以为支线断了。 */
     if (E.ritualCanStart) {
       var rc = E.ritualCanStart();
+      var _layAll = !!(S.flags && S.flags.lay_all);
+      var _done = !!(E.S.deathQ && E.S.deathQ.ritualDone);
       if (rc.ok) {
         h += '<div class="act-group"><div class="act-group-h">六件东西都在这儿</div><div class="actions">' +
           '<button class="act hl" data-ritual="1">开始仪式</button></div></div>';
+      } else if (S.loc === "nameless_seat" && (_layAll || _done)) {
+        h += '<div class="act-group"><div class="act-group-h">六件东西都摆开了</div>' +
+          '<div class="fc-why">' + esc(rc.why) + '</div>' +
+          '<div class="actions"><span class="act disabled">开始仪式 <span class="act-cost">时候未到</span></span></div></div>';
       }
     }
 
@@ -2984,8 +3041,9 @@
     h += '<div class="kv">好感：<b>' + f + '</b> ｜ 关系：<b>' + label + '</b>' + (npc.age ? ' ｜ 年龄：<b>' + npc.age + '</b>' : '') + '</div>';
     // 此刻的行踪（作息表）
     var where = E.npcLoc(id);
-    if (where && D.locations[where]) {
-      h += '<div class="kv dim">此刻：' + esc(D.locations[where].name) + (E.npcDoing(id) ? '（' + esc(E.npcDoing(id)) + '）' : '') +
+    var whereName = where ? ((E.placeName && E.placeName(where)) || (D.locations[where] || {}).name || "") : "";
+    if (where && whereName) {
+      h += '<div class="kv dim">此刻：' + esc(whereName) + (E.npcDoing(id) ? '（' + esc(E.npcDoing(id)) + '）' : '') +
         (where === S.loc ? ' <b class="here-tag">就在这里</b>' : '') + '</div>';
     } else {
       /* 作息表没排到这一段时间 —— 深夜、清晨、或者他自己也不知道去哪儿的时候。
@@ -3259,7 +3317,7 @@
     if (!ev) return "";
     if (ev.type === "random" || ev.type === "chance" || ev.type === "season" || ev.type === "econev" || ev.type === "kphone") {
       var e = ev.ev;
-      var title = ev.type === "chance" ? "奇遇" : ev.type === "season" ? "时令" : ev.type === "econev" ? "生活" : ev.type === "kphone" ? "电话" : "事件";
+      var title = e.title || (ev.type === "chance" ? "奇遇" : ev.type === "season" ? "时令" : ev.type === "econev" ? "生活" : ev.type === "kphone" ? "电话" : "事件");
       var bodyTxt = E.diffText ? E.diffText(e) : e.text;
       /* 先判断「以前看过没有」，再记一笔——顺序反了会永远显示已读 */
       var seenAlready = E.isRead ? E.isRead(bodyTxt) : false;
@@ -3346,7 +3404,8 @@
       var where0 = E.npcLoc(ev.npc);
       var he2 = "";
       he2 += '<div class="scene-title" style="color:' + (np.color || "var(--ink)") + '">偶遇 · ' + esc(np.name) + '</div>';
-      he2 += '<div class="kv dim">' + (where0 && D.locations[where0] ? esc(D.locations[where0].name) + ' ｜ ' : '') +
+      var where0Name = where0 ? ((E.placeName && E.placeName(where0)) || (D.locations[where0] || {}).name || "") : "";
+      he2 += '<div class="kv dim">' + (where0Name ? esc(where0Name) + ' ｜ ' : '') +
         E.fmtTime(E.S.minute) + ' ｜ ' + E.WK[E.weekdayOf(E.S.day)] + '</div>';
       he2 += '<div class="scene-text">' + nl(ev.text) + '</div>';
       if (ev.first) he2 += '<div class="kv dim" style="margin-top:4px">（这是你在这个地方第一次遇见' + he + '。）</div>';
@@ -3500,7 +3559,11 @@
     h += '<div class="map">';
     D.districts.forEach(function (d) {
       var n = 0;
-      for (var k in D.locations) { if (D.locations[k].district === d.id) n++; }
+      for (var k in D.locations) {
+        if (D.locations[k].district !== d.id) continue;
+        if (E.locOpen && !E.locOpen(k)) continue;   // 没解锁的不算，也不显示
+        n++;
+      }
       h += '<div class="district ' + (curDist === d.id ? "active" : "") + '" data-dist="' + d.id + '">' +
         '<div class="dist-name">' + esc(d.name) + '</div><div class="dist-tone">' + esc(d.tone) + '</div>' +
         '<div class="dist-count">' + n + ' 处地点</div></div>';
@@ -3512,6 +3575,8 @@
       if (D.locations[k2].district !== curDist) continue;
       /* 安全屋没到手之前，地图上不该有这个地方 */
       if (k2 === "safehouse" && !(E.safehouseHas && E.safehouseHas())) continue;
+      /* 别人的办公室、公寓、铺面：认识那个人之后才出现在地图上 */
+      if (E.locOpen && !E.locOpen(k2)) continue;
       locs.push(k2);
     }
     if (!locs.length) { h += '<div class="map-empty">这个街区暂时没什么可去的地方。</div>'; }
@@ -3828,6 +3893,10 @@
     /* ---- 事件页：跳过已读的那段 ---- */
     document.querySelectorAll('[data-evskip]').forEach(function (b) {
       b.onclick = function () { E.skipEvent(); render(); };
+    });
+    /* ---- 那本书：读下一章 ---- */
+    document.querySelectorAll('[data-bookread]').forEach(function (b) {
+      b.onclick = function () { if (E.bookRead) E.bookRead(); render(); };
     });
     /* ---- 家里的客人：共同活动 / 修罗场选择 ---- */
     document.querySelectorAll('[data-homeact]').forEach(function (b) {

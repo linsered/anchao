@@ -1040,7 +1040,7 @@ body{ font-size: 15.5px; }
 /* 载入进度：监听每个 <script src> 的 load/error，算进度与预估剩余时间。
    TOTAL 由 build.js / build_web.js 在打包时校准，这里只管显示。 */
 (function () {
-  var TOTAL = 260; /* boot-total */
+  var TOTAL = 261; /* boot-total */
   var t0 = Date.now(), done = 0, failed = 0, ended = false;
   var box = document.getElementById("boot");
   var fill = document.getElementById("bootFill");
@@ -1355,6 +1355,7 @@ body{ font-size: 15.5px; }
   <script src="data_home_dark.js?v=rlzfl"></script>
   <script src="data_thin_npc.js?v=rlzfl"></script>
   <script src="data_revamp.js?v=rlzfl"></script>
+  <script src="data_flow_fix.js?v=rlzfl"></script>
   <!-- 配图层：静态 CG 映射 + 场景像素图生成器，都必须排在 ui.js 之前 -->
   <script src="assets/art/manifest.js?v=rlzfl"></script>
   <script src="art.js?v=rlzfl"></script>

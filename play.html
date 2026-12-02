@@ -1170,7 +1170,7 @@ var DATA = {
     },
     friedchicken: {
       id: "friedchicken", name: "炸鸡店“脆皮”", district: "oldharbor",
-      actions: ["打工（店员）", "吃饭", "听社区八卦", "和老板娘闲聊"],
+      actions: ["打工（店员）", "吃饭", "听社区八卦", "和常叔闲聊"],
       scene: {
         base: "“脆皮”炸鸡店是旧港区最有人气的地方。油锅嘶嘶响，香气糊住整条巷子。墙上贴着褪色的优惠券，电视放着听不懂的本地台。",
         time: { "清晨": "还没开门，卷帘门半拉着，老板娘在里头清点昨天的账目。", "中午": "中午排起长队，打工的学生和码头工人挤在柜台前。", "深夜": "深夜还亮着灯，几个喝多了的人在角落划拳。" },
@@ -22824,10 +22824,10 @@ if (typeof module !== "undefined") module.exports = DATA;
       latin: "Desmond",
       age: 34,
       role: "执事",
-      look: "高个子，晒得很黑，左眉上有一道旧疤。\n他穿执事的白袍，但袍子下面是一双旧皮靴——靴筒上还有盐渍。",
-      charm: "他说话像在开玩笑，但每一句都算数。\n这是渥的教会最看重的东西：**你答应过什么，就得是什么**。",
-      intro: "「你来得正好。」\n他正站在窗边，用一块布擦一件东西。\n「我缺一个见证人。」他转过头，「不是开玩笑。真的缺。」",
-      warm: "他对你的印象很好——因为你没有在门口犹豫。\n「大部分人进来先看有没有人。」他说，「你直接就进来了。」"
+      look: "他站在那里，像一根从海里捞上来的桅杆：高，瘦硬，晒成盐白色。左眉一道旧疤，疤把眉毛截成两段。\n白袍底下是一双旧皮靴，靴筒结着盐渍，走一步，盐就落一点在地上。他的手很稳，稳得像一辈子只做过一件需要手的事。",
+      charm: "他说话慢，一句是一句，像把字一个个按进木头里。\n渥的教会只认一件事：你说过的话，将来要拿肉去还。他不劝人，也不吓人，只把话摆在桌上，让你自己看清你签的是什么。",
+      intro: "「你来得正好。客套话我不说，我这儿缺一个人，缺了很久。」\n他站在窗边，手里一块布，擦着一支笔。窗外的潮一声一声，像有人在很远的地方数着数。\n「今日有人要在海面前立约，缺一个见证人。见证人不必说话，只要站在那儿，让立约的人知道：这屋里除他自己，还有一双眼睛。」\n他把布叠好，放在窗台上，转过身来：「你站得住，就留下。」",
+      warm: "第二次去，他没有寒暄。他把窗台上那块布递给你。\n「上回你站了两个钟头，没有挪脚。」他说，「这栋楼里记性最好的是石头，第二是纸，人排第三。人会忘。你那天没忘，所以我记你一笔。」\n他顿了顿，把笔搁在你面前：「往后你签什么，先想想那天站着的感觉。」"
     },
 
     steps: [
@@ -22835,22 +22835,22 @@ if (typeof module !== "undefined") module.exports = DATA;
         id: "wo1",
         name: "问他「契约有几款」",
         need: {},
-        text: "「契约有几款。」你问。\n他擦东西的手停了。\n「十二。」\n「可我听说十三。」\n他把布放下，看了你一会儿：「谁说的。」\n「书上。」\n「哪本书。」他往前一步，「这个很重要。哪本书。」",
-        done: "「……算了。」他退回去，靠窗站着。\n「十二款是现在用的。十三款是以前用的。」\n「为什么改了。」\n「因为第十三条，不好用。」他说得很慢，「它保护的是毁约的那一方。」\n他顿了顿：「你想想，这世上谁会想删掉一条保护弱者的条款。」"
+        text: "你问他契约有几款。他擦笔的手停在半空，布上的墨迹抹开一小道。\n灯在两人之间，火苗把影子按在墙上。他把布叠好，压住，才开口。",
+        done: "「十二款。」他说，「今日用的，是十二款。」\n你告诉他，书上写的是十三。\n他看了你很久，久到灯芯爆了一下：「那本书我知道。八十年前，商会提出删掉第十三款，理由是它不利于交易。删的那天没有人反对，因为反对的人那年都在海上。」\n他把笔搁下，笔尖朝外：「第十三款写的是：一方毁约，另一方可取其一物，不可取其命。删掉它，从此毁约只需赔钱，不必赔命。世上的强者，要的正是这个。」"
       },
       {
         id: "wo2",
         name: "陪他核对一批旧约（脑子 ≥3）",
         need: { skill: ["脑子", 3], hours: 2 },
-        text: "「帮我个忙。」他把一叠纸推过来，「八十年的旧约，按年份排，缺的标出来。」\n「为什么不用别人。」\n「因为别人的手会抖。」他说，「这不是怕，是——这批纸一碰就碎。」",
-        done: "你核了两个钟头。缺十一份，其中三份是同一年。\n「那年潮水大，」他说，「仓库进水。」\n他把你标的看完，点了点头：「你没排错。很多人会按日期排，但契约要按**签押**排。」\n「为什么。」\n「因为签押才是那一刻。」他说，「日期可以补，签押不能。」"
+        text: "他把一叠旧约推到你面前，纸黄得发脆，边角一碰就落渣。\n「八十年的旧约，按年份排，缺的标出来。」他说，「别人的手会抖。这批纸经不起抖。」",
+        done: "你核了两个钟头，缺十一份，其中三份在同一年。\n「那年潮水大，仓库进水。」他说。\n他把你标的页一张张看过，最后点头：「许多人按日期排。契约要按签押排，签押才是那一刻。日期能补，签押不能。人到了，才算数；人没到，写一百遍也是空。」"
       },
       {
         id: "wo3",
         name: "等到天黑，他一个人的时候",
         need: { time: "傍晚" },
-        text: "天黑以后，教堂里的人都走了。\n他一个人坐在最前排，没有点灯。\n你走过去，在他旁边坐下。\n「你还没走。」他说。\n「我在等。」\n「等什么。」\n「等你一个人。」",
-        done: "他笑了一下，笑得有点累。\n「我父亲是船长。」他说，「二十岁那年，他的船沉了。全船十一个人，我活下来。」\n「为什么。」\n「因为我会游泳。」他说，「就这么简单。不是神选的，不是命。就是我会游泳。」\n他沉默了一会儿：「后来我当了执事。你以为我信吗。」\n「你不信。」\n「我信。」他说，「我信的不是他救了我。是他从来没答应过救我。」"
+        text: "天黑以后，堂里的人都走了。他没有点灯，一个人坐在最前排。\n你在旁边坐下，木凳在石地上响了一声。",
+        done: "「我父亲是船长。」他说，「二十岁那年，他的船沉在港外。全船十一个人，只回来我一个。」\n你问他为什么是他。\n「因为我会游泳。」他说，「那一夜我游了四个钟头，海是黑的，浪把我按下去，我就往上游。神没有伸手，命也没有开口。」\n他停了很久：「后来我做了执事。你以为我信祂救了我。我信的是另一件事：祂从来没有答应过救我，却也没有拦着我游。」"
       }
     ],
 
@@ -22866,10 +22866,10 @@ if (typeof module !== "undefined") module.exports = DATA;
       latin: "",
       age: 31,
       role: "执事",
-      look: "个子不高，肩很宽，右脸从颧骨到下巴有一块烧伤。\n他不遮，也不解释。\n说话的时候眼睛会看着你，但身体总是微微侧着——拳手的站法。",
-      charm: "他话很少。但每一句都实在。\n他不安慰人，只是把该做的事做掉——**这种人最难遇到**。",
-      intro: "你推门进去，他正在添火。\n他回头看了你一眼，只说了一句：\n「进来吧。外面冷。」",
-      warm: "第二次来的时候，他已经记得你了。\n「你上次站的这个位置。」他指了指地上一块砖，「今天还站这儿。」"
+      look: "他蹲在炉边，像一块烧过又冷下来的石头。右脸从颧骨到下巴，皮肉收着，泛着旧蜡一样的白。\n那块疤他不遮，也不解释。他看你的时候不眨眼；说话时身子总微微侧着，那是拳手站了多年、随时准备挨一下的姿势。",
+      charm: "他话极少，一句顶一句，句句落地。\n赫兰的教义是「锻」：把软的东西变硬。所以他从不劝人别疼，只告诉你这块铁烧到哪一步该停。他给的是火候，不是安慰。",
+      intro: "门开着，风把炉灰吹到门槛上。他背对着门，正往炉里添炭，一块，又一块，添得极准。\n「进来。把门带上，外头冷。」\n他没有回头。火光在他背上起落，像有什么活的东西在他皮肉底下呼吸。\n「站在那边，别挡风。」他用下巴指了指炉子左侧的一小块地，「看一会儿。看火怎么从黑变成红。看久了，你就看见自己的手什么时候不再抖。」",
+      warm: "第二次去，他记得你站的位置。\n「上回你站这儿。」他指了指地上一块被踩得发亮的砖，「今日还站这儿。人站在同一个地方，想的事才会往下沉。」\n他递给你一块冷铁，边角还带着上一炉的灰：「拿着。凉了再还我。你要学的是知道什么时候该松手。」"
     },
 
     steps: [
@@ -22877,22 +22877,22 @@ if (typeof module !== "undefined") module.exports = DATA;
         id: "he1",
         name: "陪他守一夜火（体力 ≥40）",
         need: { hours: 6, stat: ["体力", 40] },
-        text: "「我守夜。」你说。\n他看了你一眼，没说好，也没说不好。\n他只是往旁边挪了挪，在火坛边上腾出一块地方。",
-        done: "半夜火矮下去过一次。\n他一下子醒了——你不知道他之前睡没睡。\n他添了三块炭，动作很熟，添完坐回去，闭着眼。\n「为什么从左边拿。」你问。\n「左边那堆，」他说，「不是炭。」\n他没有再解释。"
+        text: "「我守夜。」你说。\n他看了你一眼，既没点头，也没摇头，只往火坛边上挪了挪，腾出一块能坐的地。\n炉火压得低，红在灰底下走。",
+        done: "半夜火矮下去过一次。他一下子醒了，添了三块炭，动作很熟，添完坐回去，闭着眼。\n你问他为何从左边取。\n「左边那堆是木头。」他说，「师父留下的，一共十七块，如今剩十六。烧掉的那块，是去年火灭那夜我扔进炉子的。」\n他没有再解释。火光落在他脸上，把疤照得比白天浅。"
       },
       {
         id: "he2",
         name: "问他「左边那堆不是炭，是什么」",
         need: { flag: "chain_helan_he1" },
-        text: "「左边那堆不是炭，是什么。」\n他睁开眼。\n火光照着他的脸，那块烧伤在阴影里反而没那么明显。",
-        done: "「木头。」他说。\n「什么木头。」\n「不知道。」他伸手把一块拿起来，递给你，「我师父留下的。他说，等你哪天想明白了，就知道该怎么用。」\n那块木头很硬，一端烧黑了，另一端还能看出木纹。\n「你想明白了吗。」\n「没有。」他说，「我想了十一年。」"
+        text: "天快亮时，火稳了。他把左边那堆木头搬出来，一块块摆在地上，摆得很正。\n「你想问这个。」他说。这句话说得很平，像早知道你要来。",
+        done: "「师父说，这堆木头不能烧。」他拿起一块递给你，一端烧黑，一端还看得见木纹，「他说，等哪天想明白了，就知道该怎么用。」\n你问他明白了没有。\n「十一年，没有。」他把木头放回去，摆得比方才更正，「赫兰的教义讲锻。锻是把软的东西变硬。可这堆木头教的是另一件事：火烧过的东西，会留下一点什么。留的那一点，比火本身长久。」"
       },
       {
         id: "he3",
         name: "问他「火断过吗」",
         need: {},
-        text: "他没有马上答。\n他把那块木头放回去，摆得很正。\n「你问这个干什么。」\n「因为这火不该是从石头里打出来的。」你说，「铁与火的规矩，火要从上一把火里点。」\n他抬起头，第一次正眼看你。",
-        done: "「断过三次。」他说。\n「三次。」\n「第一次三百年前，饥荒。第二次是铁信那年，人死太多，没人顾得上添炭。」\n他停了很久。\n「第三次是去年。」\n「去年怎么了。」\n「去年没人守夜，火自己灭了。」他说，「我用打火石重新点的。点完，在门口站了一夜。」\n「然后呢。」\n「然后我告诉大家，没断。」"
+        text: "「这火断过。」你说。\n他没有立刻答。他把手里那块木头放回去，动作慢得像在称它的分量。\n「你凭什么这样说。」他终于开口。",
+        done: "「铁与火的规矩，火要从上一把火里点。这炉火是从石头里打出来的。」\n他抬起头，第一次正眼看你。\n「断过三次。」他说，「头一次在三百年前，饥荒，人饿得连炭都吃了。第二次在铁信那年，死人太多，没人顾得上添炭。第三次在去年，没有人守夜，火自己灭了。我用打火石重新点的，点完在门口站了一夜。」\n「后来呢。」\n「后来我告诉大家，火没有断。」他把炉门掩上，留一线红，「这一句谎，我替全堂的人背着。背到今日。」"
       }
     ],
 
@@ -22908,10 +22908,10 @@ if (typeof module !== "undefined") module.exports = DATA;
       latin: "Severin",
       age: 38,
       role: "执事",
-      look: "很高，很瘦，衣服永远一丝不苟，袖口扣到最上面一颗。\n五官生得极好，但很少笑，那种好看就显得有点冷。",
-      charm: "他做事的精确度近乎固执：名册要留一百年，所以他要求每个字都看得清。\n但那不是冷酷——**他是被这栋楼养大的**，他怕它出一点错。",
-      intro: "「登记请排队。」\n他没有抬头，笔尖在纸上走。\n「三个窗口，随便哪个。」\n过了一会儿，他补了一句：「第一次来的话，我这边也能办。」",
-      warm: "他记得你填表时的样子。\n「你写字很慢。」后来他说，「慢的人，一般不会填错。」"
+      look: "他很高，也很瘦，像一支削得过直的笔。袍子一丝不苟，袖口扣到最上面一颗，扣子擦得发亮。\n他的五官生得好，可他不笑。不笑的时候，那张脸像一扇关着的门，门后头有人在数着什么。",
+      charm: "他把名册看得比命重。名册要留一百年，每个字都得让一百年后的人认得出。\n外人看着冷。他是在这栋楼里长大的，他知道一道门松一寸，漏出去的是一整座城。",
+      intro: "「排队。三个窗口，哪个都行。」\n他没有抬头，笔尖在纸上一寸一寸地走，像在犁地。\n轮到你时，他抬眼看了你一下，只一下：「第一次来，我这边也办。」\n他把册子推正，笔帽朝外：「姓名、住处、信谁。第三项可以空着。空着不算撒谎，只是还没到时候。等你想清楚了，回来补。这栋楼别的都不急，只这一栏，等得起。」",
+      warm: "他记得你填表的样子。\n「你写字慢。」他把上回那页翻出来，指腹在墨上按了一下，「慢的人，落笔前先想。想清楚了才写，写下来就不改。」\n他把册子合上，声音低了一点：「这栋楼最怕的是随手写字的人。你慢，所以我记你。」"
     },
 
     steps: [
@@ -22919,22 +22919,22 @@ if (typeof module !== "undefined") module.exports = DATA;
         id: "vi1",
         name: "登记三次（每次都会被退）",
         need: { times: 3 },
-        text: "第一次，表被退回来：「住址写到门牌号。」\n第二次：「门牌号后面要有『号』字。」\n第三次：「你这个『号』字，写得不像。」",
-        done: "第四次你写得很慢，一笔一划。\n他看了三秒，收下了。\n「可以了。」\n「为什么这么严。」\n「因为名册要留一百年。」他说，「一百年以后有人来查，得看得懂。」\n他顿了一下：「……而且，写清楚了，就没人能说你不在这儿。」"
+        text: "第一次，表被退回来：住址要写到门牌。第二次，门牌后头要有一个「号」字。第三次，那个「号」字写得不像。\n你把第四张纸铺平，一笔一画，写到手腕发酸。",
+        done: "他看了三秒，收下了。\n你问他何必这样严。\n「名册要留一百年。」他把纸压进册子，手掌按平，「一百年后有人来查，得看得懂；看不懂的名字，等于没有这个人。」\n他顿了一下，声音低下去：「写清楚了，往后就没有人能说你不在这儿。」"
       },
       {
         id: "vi2",
         name: "旁听三次裁定",
         need: { times: 3 },
-        text: "三次裁定，三次都是同样的流程。\n念条文、问话、判、鞠躬、退出去。\n第三次你注意到一件事：\n他念条文的时候，会翻到那一卷的最后一页，看一眼，再翻回来。",
-        done: "「你为什么每次都要看最后一页。」\n他的手停在半空。\n「因为要确认。」\n「确认什么。」\n「确认那一页还在。」他把卷宗合上，「这一卷我看过很多次。每次都要看一眼才敢念。」"
+        text: "三次裁定，三次一样的流程：念条文、问话、判、鞠躬、退出去。\n第三次你看见一件事：他念条文之前，总要把卷宗翻到最后一页，看一眼，再翻回来。",
+        done: "「你每次都看最后一页。」你说。\n他的手停在半空，卷宗的纸边在他指下轻轻响。\n「要确认。」他说。\n「确认什么。」\n「确认那一页还在。」他把卷宗合上，压平，「这一卷我念过许多次。每次都要看一眼，才敢开口。有些字写在纸上，纸就重了；翻过去的时候，手会知道。」"
       },
       {
         id: "vi3",
         name: "问他「最后一页是什么」（脑子 ≥4）",
         need: { skill: ["脑子", 4] },
-        text: "他没有立刻回答。\n他把卷宗压在手上，指节有点白。\n「你问得太准了。」他说，「准到我不能不答。」",
-        done: "「最后一章的标题，两个字。」他说，「『除名』。」\n「我能看吗。」\n「不能。」\n但他站起来，走到门口，回头看了你一眼。\n「不过，我不能拦着你翻名册。」\n「名册的最后一页，」他说，「你自己去翻。翻到什么，跟我没关系。」\n他说完就走了，走得很快。"
+        text: "你把话问出口。他没有立刻答，把卷宗按在手下，指节泛白。\n堂里没有别人，高窗的光落在桌上，照见纸上的纤维。",
+        done: "「最后一章的标题，两个字。」他说，「除名。」\n你问他能不能看。\n「不能。」他站起来，走到门口，又回头，「不过，我不能拦着你翻名册。名册的最后一页，你自己去翻。翻到什么，与我无关。」\n他说完就走，脚步很快，袍角在门槛上扫了一下。"
       }
     ],
 
@@ -22963,10 +22963,10 @@ if (typeof module !== "undefined") module.exports = DATA;
       latin: "Wendy",
       age: 32,
       role: "执事",
-      look: "个头不高，围裙系得很紧，头发用一块布包着，露出来的地方有几根白的。\n她的手上没有一件首饰，但指甲修得很干净。",
-      charm: "她说话的语速很快，做事更快——那不是急，是**她一个人干三个人的活，练出来的**。\n她对谁都好，但那种好是有边界的：她知道谁能帮，谁不能。",
-      intro: "你推门进去，她正在摆面包。\n她头也没抬：「吃了吗。没吃先坐下。」\n你还没答，她已经把一块面包放在桌上了。",
-      warm: "第二次去，她记得你不吃某种东西。\n「上次那块你没动。」她说，「今天换了一种。」"
+      look: "她个子不高，围裙系得很紧，头发用一块洗得发白的布包着，鬓角漏出几根白。\n手上没有一件首饰，指甲剪得极短，指腹上一层薄茧，那是常年握勺、端锅、数面粉口袋磨出来的。",
+      charm: "她说话快，做事更快。一个人干三个人的活，久了就成了这样。\n她对谁都好，那种好有边界：她知道谁能扶，谁扶了会倒得更快。玛拉的神就住在锅里；锅里有东西，今日就有神。",
+      intro: "你推门进去，她正在摆面包。一篮一篮，摆得极整，间距一样。\n她头也没抬：「吃了吗。没吃先坐下。」\n你还没答，一块面包已经搁在桌沿，掰口朝你，热气还没散。\n「坐，别站着。」她终于抬头，「站着吃的人，心里都有事。有事也得先吃。饿着肚子想事，想出来的都是错的。」",
+      warm: "第二次去，她记得你不吃什么。\n「上回那块你没动。」她把另一块推过来，「今日换了一种，软些。」\n她给你倒了一碗热水，碗沿有个小缺口，转了个方向，把缺口朝自己：「吃吧。这城里一天饿死多少人，我不知道。我只知道，进了这扇门的，不能饿着出去。」"
     },
 
     steps: [
@@ -22974,22 +22974,23 @@ if (typeof module !== "undefined") module.exports = DATA;
         id: "ma1",
         name: "帮着做三次",
         need: { times: 3 },
-        text: "第一次让你搬面粉，第二次让你擦桌子，第三次让你洗陶罐。\n「罐子要洗三遍，」她说，「第一遍去渣，第二遍去味，第三遍——洗到你不想它装过什么。」",
-        done: "第三次洗完，她把罐子举起来对着光看了看。\n「行了。」\n她没夸你，但把一把钥匙放在你手里：「地窖的。以后你自己进去拿。」\n「为什么给我。」\n「因为你洗罐子洗得干净。」她说，「洗得干净的人，不会偷东西。」"
+        text: "第一回搬面粉，第二回擦桌子，第三回洗陶罐。\n「罐子要洗三遍。」她说，「头一遍去渣，第二遍去味，第三遍洗到你不再想它装过什么。」",
+        done: "第三遍洗完，她把罐子举到光下看了看，说了一声「行了」。\n她把一把钥匙放在你手里：「地窖的。往后你自己进去拿。」\n你问她为什么给你。\n「因为你洗得干净。」她把围裙上的水擦干，「洗得干净的人，不会偷东西。这间屋子看人，只看手，不看嘴。」"
       },
       {
         id: "ma2",
         name: "跟她送一次饭",
         need: { flag: "sent_food" },
-        text: "「跟着。」她提起篮子就走。\n她走得很快，路线很熟，敲了七家门。\n第三家没人应，她把面包放在门口，压了一块石头。\n「他会来拿的。」\n「你怎么知道。」\n「他一直都来拿。」",
-        done: "走完第七家，她坐在台阶上歇了一会儿。\n「温黛。」\n「嗯。」\n「每天第一份，你给谁。」\n她手里的篮子晃了一下。\n「你问这个干什么。」\n「随便问问。」\n她看了你一会儿：「不是随便问的。你眼睛里写着字。」"
+        hint: "还差一步：先在堂里选「送面包」，跟她走完那一趟",
+        text: "送完那一趟回来，她没有马上进门。篮子空了，蓝布叠成四方夹在腋下。她在台阶上坐下，把鞋尖对着鞋尖。\n「方才几家没应门。」她说。",
+        done: "你答三家。她嗯了一声，把蓝布又抚平一遍。\n「第三家那个人，」她说，「三年了，日日都来拿。他不肯进门，也不肯让人看见。人到了那一步，最要紧的是还有一件事，能自己走完。」\n她抬头看你，眼神很直：「你眼睛里写着字。你想问的那一句，我早晚要答。今日先坐着。」"
       },
       {
         id: "ma3",
         name: "问她「第一份给谁」",
         need: {},
-        text: "「第一份。」你说，「每天第一份面包，你给谁。」\n她没有立刻答。\n她把篮子放在地上，两手撑着膝盖，慢慢站起来。",
-        done: "「我丈夫，」她说，「死在海上。十二年前。」\n「那时候我怀着第三个。」\n她顿了顿：「头一年，我每天留一份，放在窗台上，凉了就收回来，第二天再留。」\n「后来呢。」\n「后来不的了。」她说，「饿死过人。那以后就不留了。」\n她转身往供台走，走了两步停下：\n「台上那只陶罐，」她说，「你拿去看看吧。我用了十二年，没细看过里面。」"
+        text: "「每天第一份面包，你给谁。」\n她把篮子放在地上，两手撑着膝盖，慢慢站起来。围裙上沾着面粉，白了一层。",
+        done: "「我丈夫。死在海上，十二年前。」\n「那时候我怀着第三个。」她顿了顿，「头一年，我每日留一份，放在窗台上；凉了就收回来，第二日再留。后来不的了。饿死过人。那以后，第一份给最早来的人。」\n她往供台走，走了两步停下：「台上那只陶罐，你拿去看看吧。我用了十二年，没细看过里面。」"
       }
     ],
 
@@ -23005,10 +23006,10 @@ if (typeof module !== "undefined") module.exports = DATA;
       latin: "",
       age: 35,
       role: "执事",
-      look: "中等身材，穿一件剪裁很合身的深色外套，袖口有一枚银扣。\n他笑起来眼角有纹，看着特别和气——那和气是真的，也是用来算账的。",
-      charm: "他从不催债。他说：「催债的人做不长久。」\n他记得每个人的数目，但从不主动提。**等你开口**。",
-      intro: "「哟。」\n他从椅子上站起来，绕过桌子：「稀客。」\n「你知道我。」\n「我不认识你。」他笑，「但我认识第一次来的人。他们的手不知道往哪儿放。」",
-      warm: "他给你倒了杯茶。\n「第一次来的人我不倒茶。」他说，「你不一样。你眼睛在看账，不是在看钱。」"
+      look: "中等身量，深色外套剪裁合身，袖口一枚银扣，扣得端端正正。\n他笑起来眼角有纹，和气是真的，也是算过的。看他的人先觉得暖，后才想起自己身上带着多少没还的账。",
+      charm: "他从不催债。催债的人做不长久。他记得每一个人的数目，却从不主动开口，等你先开口。\n索恩的教会只认一件事：这世上没有白给的东西。说不图回报的人，要么在骗你，要么在骗自己。",
+      intro: "「哟。」他从桌后站起来，绕过桌角，「稀客。」\n你问他怎么认得你。\n「我不认识你。」他笑，「可我认识第一次来的人。他们的手不知道往哪儿放。」\n他给你倒了茶，杯子干净，茶只七分满：「坐。先别说你想要什么。先说说，你拿什么来换。这话不好听，可这栋楼里，只有这句话是真的。」",
+      warm: "第二次去，他先倒了茶。\n「头一回来的人，我不倒茶。」他把杯子推到你手边，「你不一样。你上回坐在这儿，眼睛看的是账本。盯着钱的人手会快，看账的人能坐久。」\n他掀开账本一角，又合上：「记住一句：欠着不可怕，忘了才可怕。忘了的账，最后都要用别的东西还。」"
     },
 
     steps: [
@@ -23016,22 +23017,22 @@ if (typeof module !== "undefined") module.exports = DATA;
         id: "so1",
         name: "用自己的钱投一枚",
         need: { money: 1 },
-        text: "「必须自己挣的。」他说。\n「借的不行？」\n「借的不算你的。」\n「那怎么算。」\n「你自己知道。」他笑，「你要是犹豫了，那就不是。」",
-        done: "你投了一枚。\n硬币落进石台的缝里，「当」一声。\n「说一句你要什么。」\n你说了。\n他没有笑，也没有点评，只是点点头：「记下了。」\n「记在哪儿。」\n「我不记。」他说，「祂记。」"
+        text: "「必须自己挣的。」他说。\n你把一枚硬币捏在手里，铜的边缘磨得圆了。",
+        done: "硬币落进石台的缝里，「当」一声。\n「说一句你要什么。」\n你说了。他没有笑，也没有点评，只在账本上写了一行。\n你问他记在哪儿。\n「我不记。」他把笔搁下，「祂记。我的账本记的是钱，祂的账本记的是话。钱还得清，话还不清。」"
       },
       {
         id: "so2",
         name: "输三次，不还价",
         need: { times: 3 },
-        text: "输了三次。\n第一次你还想再来，第二次你坐着不动，第三次你把钱推过去，推得很干净。\n他每次都数一遍，数得很快。",
-        done: "第三次输完，他没赶你走。\n「你不还价。」他说。\n「还价有什么用。」\n「没什么用。」他把钱收进抽屉，「但十个里有九个会还。还价的人，我不借他钱。」\n他顿了顿，笑意收了：「你问吧。你想问的那个。」"
+        text: "第一回输了，你还想再来；第二回输了，你坐着不动；第三回你把钱推过去，推得很干净。\n他每次都数一遍，数得很快，数完不看你的脸。",
+        done: "第三回输完，他没有赶你走。\n「你不还价。」他说。\n你问他还价有什么用。\n「没什么用。」他把钱收进抽屉，「十个里有九个会还。还价的人，我不借他钱。肯认账的人，才有下一回。你问吧，你想问的那一句。」"
       },
       {
         id: "so3",
         name: "问他「为什么必须自己挣」",
         need: {},
-        text: "「为什么必须自己挣。」\n他没有马上答。\n他伸手，把石台上那两只铜碗中的一只掀开——里面是一枚硬币，很旧，边缘磨圆了。",
-        done: "「这一枚，」他说，「是这座教堂的第一枚。」\n「谁投的。」\n「不知道。」他把碗扣回去，「我师父传给我的时候说，第一枚不是给你的。」\n「那是给谁的。」\n他没答。\n他只是把另一只碗也掀开一点，让你看见底下压着一张纸。\n「那张纸，」他说，「我没读过。撕不开。」"
+        text: "「为什么必须自己挣。」\n他没有马上答。他伸手把石台上两只铜碗中的一只掀开，碗底是一枚硬币，很旧，边缘磨圆了。",
+        done: "「这一枚，是这座教堂的第一枚。」他说。\n你问是谁投的。\n「不知道。」他把碗扣回去，「师父传给我的时候说，第一枚是给死人的路费。人死了，口袋里要放一枚自己挣来的钱；借来的不算，因为那一段路，得自己走。」\n他把另一只碗也掀开一点，让你看见底下压着一张纸：「这张纸，我没读过。撕不开。」"
       }
     ],
 
@@ -23047,10 +23048,10 @@ if (typeof module !== "undefined") module.exports = DATA;
       latin: "Joseph",
       age: 71,
       role: "执事（最后一位）",
-      look: "很老了。背有点驼，走路要扶东西。\n但他眼睛很亮，亮得不像这个年纪的人。",
-      charm: "他说话像打谜语，但从不糊弄人——**他说的每一句都是真的，只是不全说**。\n他一个人守着一座不存在的教堂，守了五十年。",
-      intro: "他坐在那块空地的边上，手里拿着一块布，在擦一块石头。\n石头没什么可擦的。\n「你来了。」他说，没抬头，「等你好久了。」\n「等我？」\n「等愿意站在这儿的人。」",
-      warm: "他记得你来过。\n「上次你站了十七分钟。」他说，「我数了。」\n「你数这个干什么。」\n「因为很少有人站得住。」"
+      look: "很老了。背驼着，走路要扶东西，指节肿大，像老树的节。\n可他的眼睛亮，亮得不像这个年纪，像有人在一间空屋里点了一盏灯。",
+      charm: "他说话像打谜语，从不糊弄人。他说的每一句都是真的，只是不全说。\n他一个人守着一座不存在的教堂，守了五十年。守到后来，那座教堂只剩他一个人记得。",
+      intro: "他坐在那块空地的边上，手里一块布，擦着一块石头。石头没什么可擦的，他还是擦。\n「你来了。」他没有抬头，「等你好久了。」\n你问他等的是谁。\n「等愿意站在这儿的人。」他把布叠好，压在石头底下，「这地方没有门，没有墙，没有神像。风吹过来，什么也挡不住。肯站在这儿的人，一年也就一两个。」\n他抬起头，眼睛亮得吓人：「你要站，就站到天黑。站不到天黑，就当没来过。」",
+      warm: "他记得你来过。\n「上回你站了十七分钟。」他说，「我数了。」\n你问他数这个做什么。\n「因为很少有人站得住。」他把石头往旁边挪了挪，空出一小块地，「坐。这地方没有椅子，石头就是椅子。人坐下了，话才肯往下说。」"
     },
 
     steps: [
@@ -23471,7 +23472,7 @@ if (typeof module !== "undefined") module.exports = DATA;
           },
           {
             key: "refuse", t: "劝她拿回去",
-            r: "「拿回去吧。」你说，「你娘刚走，用得上。」\n她摇头，把袋子往桌里推了推，然后转身走了。\n走得很干脆，没有回头。\n德斯蒙看着那个袋子，一直没有动。\n后来他说：「她比我守约。」\n「什么。」\n「我在这栋楼里站了十七年。」他把袋子收进木匣，「都没有她守得干净。」\n他把木匣关上，锁好，钥匙放回原处。",
+            r: "「拿回去吧。」你说，「你娘刚走，用得上。」\n她摇头，把袋子往桌里推了推，然后转身走了。\n走得很干脆，没有回头。\n德斯蒙看着那个袋子，一直没有动。\n后来他说：「她比我守约。」\n你没有听明白。他没有解释，只接着说下去：「我在这栋楼里站了十七年，都没有她守得干净。」\n他把木匣关上，锁好，钥匙放回原处。",
             fx: { faith: 3 }
           }
         ]
@@ -23526,7 +23527,7 @@ if (typeof module !== "undefined") module.exports = DATA;
           },
           {
             key: "let", t: "退开，让他自己选",
-            r: "你退开一步。\n男孩深吸一口气，把手按上去。\n一。\n二。\n三。\n他的手抬起来的时候，掌心是白的，很快泛红。他没有叫，只是发抖，抖得整个人都在晃。\n霍岩把湿布递过去。\n「你受住了。」他说。\n男孩看着自己的手，看了很久，忽然说：「不疼。」\n「什么。」\n「我以为会很疼。」他说，「其实不疼。」\n他说这句话的时候，眼泪掉下来了。",
+            r: "你退开一步。\n男孩深吸一口气，把手按上去。\n一。\n二。\n三。\n他的手抬起来的时候，掌心是白的，很快泛红。他没有叫，只是发抖，抖得整个人都在晃。\n霍岩把湿布递过去。\n「你受住了。」他说。\n男孩看着自己的手，看了很久，忽然说：「我以为会很疼。其实不疼。」\n他说这句话的时候，眼泪掉下来了。",
             fx: { flag: "he_burned", faith: 2 }
           }
         ]
@@ -38839,7 +38840,7 @@ sunzhi: [
     "查看父母遗物": 1, "治伤": 1,
     "听社区八卦": 0.5, "听消息": 0.5, "打听消息": 0.5, "套情报": 0.5, "观察人": 0.5,
     "看人下棋": 0.5, "观察邻居": 0.5,
-    "和老板娘闲聊": 0.5, "找老板聊": 0.5, "找医生聊天": 0.5, "找老郑聊天": 0.5,
+    "和老板娘闲聊": 0.5, "和常叔闲聊": 0.5, "找老板聊": 0.5, "找医生聊天": 0.5, "找老郑聊天": 0.5,
 
     /* —— 顺手的事 —— */
     "买药": 0.25, "洗澡": 0.5, "整理仪容": 0.25, "洗把手": 0.25,
@@ -38867,6 +38868,122 @@ sunzhi: [
     if (hh && mm) return hh + " 小时 " + mm + " 分";
     if (hh) return hh + " 小时";
     return mm + " 分钟";
+  }
+
+  /* ============================================================
+     位置感：一个动作「此刻能不能做」
+     ------------------------------------------------------------
+     以前地点页的动作表是死的：凌晨三点也能「找孙栀」，周日上午也能「参加社团」，
+     点下去时间照走，人根本没来。「找孙栀/罗维尔」更糟——两个都不在时，
+     代码会落回第一个候选，于是永远只见到孙栀。
+     这里把判断集中到一处，ui.js 只管照着渲染：
+       · 找人类的动作：只看此刻真在场的人，谁都不在就不出现
+       · 有时段的活动（社团/认识同学）：不在时段就显灰，并写清楚为什么
+     ============================================================ */
+  var NPC_FIND = {
+    "找莫尔聊天": "moer", "找小蝶/白月夜": ["xiaodie", "baiyeyue"], "找周太太": "zhou",
+    "找孙栀/罗维尔": ["sunzhi", "luowei"], "找顾冬": "gudong", "找克瑞斯": "kerui",
+    "见老郑": "laozheng", "见守塔人": "shou_ta",
+    "找科伦/陆警官": ["kelun", "lu"], "找陆警官": "lu", "找科伦": "kelun",
+    "找白月夜": "baiyeyue", "找小蝶": "xiaodie",
+    "拜访周太太": "zhou", "找罗维尔": "luowei", "找孙栀": "sunzhi"
+  };
+
+  /* 店主/摊主这类没有作息表的人，默认守在自己的地方 */
+  function npcPresentAt(id, loc) {
+    if (!id) return false;
+    if (npcLoc(id) === loc) return true;
+    var tb = D.timetable && D.timetable[id];
+    if (!tb || !tb.length) return true;
+    return false;
+  }
+
+  var CHAT_BY_LOC = {
+    restaurant: "n_rest_boss", friedchicken: "n_friedchicken_boss", convenience: "n_conv_owner",
+    pawn: "fanglaoban", netbar: "n_netbar_boss", stalls: "n_stall_vendor",
+    snackstall: "n_snackstall_boss", repair: "n_repair_boss", dock: "laozheng", clinic: "xuyisheng"
+  };
+  function chatNpcFor(a) {
+    if (a === "找老郑聊天") return "laozheng";
+    if (S.loc && CHAT_BY_LOC[S.loc]) return CHAT_BY_LOC[S.loc];
+    return null;
+  }
+
+  function whereaboutsLine(ids) {
+    var names = [];
+    for (var i = 0; i < ids.length; i++) {
+      var n = (D.npcs || {})[ids[i]];
+      if (n && n.name) names.push(n.name);
+    }
+    var h = hourOf();
+    var when = (h >= 22 || h < 6) ? "这个点" : (h < 9 ? "这么早" : "这会儿");
+    return "（" + names.join("、") + when + "不在这儿。要找人，得按他的作息来——人不会为了等你，把自己的日子停在那儿。）";
+  }
+
+  /* 校园此刻有没有学生 */
+  function campusOpen() {
+    var wd = todayWeekday(), h = hourOf();
+    var t = (D.termOf ? D.termOf(S.day) : null);
+    if (t && t.holiday) return { ok: false, why: "放假，学校里没人" };
+    if (wd < 1 || wd > 5) return { ok: false, why: "周末，学校里没人" };
+    if (h < 7.5 || h >= 19) return { ok: false, why: "这个点学校里没人" };
+    return { ok: true };
+  }
+
+  /* 社团：周二下午两节（15:00-17:00）；活动室放学到晚上八点都有人 */
+  function clubWindow() {
+    var wd = todayWeekday(), h = hourOf();
+    var t = (D.termOf ? D.termOf(S.day) : null);
+    if (t && t.holiday) return { ok: false, why: "假期，社团不开" };
+    if (wd < 1 || wd > 5) return { ok: false, why: "周末没有社团活动" };
+    if (S.loc === "school") {
+      if (wd !== 2) return { ok: false, why: "社团在周二下午" };
+      if (h < 15 || h >= 17) return { ok: false, why: "社团 15:00 才开始" };
+      return { ok: true };
+    }
+    if (S.loc === "clubroom") {
+      if (h < 15 || h >= 20) return { ok: false, why: "活动室 15:00 后才有人" };
+      return { ok: true };
+    }
+    return { ok: false, why: "这儿没有社团" };
+  }
+
+  /* 给 UI：某个动作此刻该不该出现、叫什么名字、能不能点 */
+  function actionInfo(a) {
+    var hrs = actionHours(a);
+    if (NPC_FIND[a]) {
+      var cands = Array.isArray(NPC_FIND[a]) ? NPC_FIND[a] : [NPC_FIND[a]];
+      var here = [];
+      for (var i = 0; i < cands.length; i++) { if (npcPresentAt(cands[i], S.loc)) here.push(cands[i]); }
+      if (!here.length) return null;          // 人不在，就别摆这个按钮
+      var label = "找" + here.map(function (id) { return (D.npcs[id] || {}).name || id; }).join(" / ");
+      return { name: label, hours: hrs, disabled: false, why: "" };
+    }
+    if (a === "参加社团") {
+      var cw = clubWindow();
+      return { name: a, hours: hrs, disabled: !cw.ok, why: cw.why || "" };
+    }
+    if (a === "认识同学") {
+      if (!campusOpen().ok) return null;
+      return { name: a, hours: hrs, disabled: false, why: "" };
+    }
+    /* 找人闲聊类：人不在就别摆出来。
+       只有这四个动作要查在场——以前这里不分动作一律查，结果在炸鸡店
+       凌晨把「打工」「吃饭」也一起藏了（店主那个点不在店里）。 */
+    if (a === "和老板娘闲聊" || a === "和常叔闲聊" || a === "找老板聊" || a === "找医生聊天" || a === "找老郑聊天") {
+      var chatId = chatNpcFor(a);
+      if (chatId && !npcPresentAt(chatId, S.loc)) return null;
+    }
+    return { name: a, hours: hrs, disabled: false, why: "" };
+  }
+
+  /* 自学/写作业这一类，按地点给具体的一句，不再一律「你认真做了一阵」 */
+  function pickStudyFlavor(a, sk) {
+    var F = (D.studyFlavor || {});
+    var byLoc = F[S.loc] || {};
+    var pool = byLoc[a] || byLoc[sk] || F[a] || F[sk] || null;
+    if (pool && pool.length) return pick(pool) + "（" + sk + "经验+）";
+    return "你认真做了一阵。" + sk + "经验+。";
   }
 
 
@@ -39024,6 +39141,11 @@ sunzhi: [
     for (var i = 0; i < tb.length; i++) {
       var e = tb[i];
       if (e.days && e.days.indexOf(wk) < 0) continue;
+      /* 条件作息：有些行程不是「几点到几点」，而是「到哪一天才成立」。
+         小蝶的白天在校，是她还清债转学之后才有的事；
+         没有这一条，一个还没认识你的舞女会提前坐在你教室最后一排。 */
+      if (e.need && !timetableNeed(e.need)) continue;
+      if (e.notNeed && timetableNeed(e.notNeed)) continue;
       var from = e.from, to = e.to;
       // 支持跨午夜：from=21,to=24 表示 21:00-24:00；from=24,to=48 表示次日 00:00-24:00
       // 判定统一按"当日小时"做区间匹配，跨午夜时用 or。
@@ -39036,6 +39158,26 @@ sunzhi: [
   }
   // 兜底：极少数未写进 timetable 的 NPC 走旧逻辑（此处直接返回 null）
   function legacyWhere(id) { return null; }
+
+  /* 作息条目上的附加条件
+     need:    { quest: "小蝶的债", stage: 5 }  支线推进到第几段才算数
+              { questDone: "小蝶的债" }        支线走完才算数
+              { flag: "xxx" }                 有旗才算数
+     notNeed: 反过来，满足就不算（用来收掉旧行程） */
+  function timetableNeed(nd) {
+    if (!nd) return true;
+    if (nd.flag && !(S.flags && S.flags[nd.flag])) return false;
+    if (nd.quest || nd.questDone) {
+      var name = nd.quest || nd.questDone;
+      var q = (S.quests && S.quests[name]) || null;
+      var stage = q ? (q.stage || 0) : 0;
+      var done = !!(q && q.done);
+      if (nd.questDone && !done) return false;
+      if (nd.stage != null && stage < nd.stage) return false;
+      if (nd.notDone && done) return false;
+    }
+    return true;
+  }
 
   // 兼容旧调用：只取地点
   // 处置掉的人不再出现在任何地方
@@ -40162,8 +40304,8 @@ sunzhi: [
       advance(a === "吃顿好的" ? 1 : 0.5, { noDecay: true, noPressure: true });
       moneySafe(S.money - mealCost);
       if (a === "吃顿好的") { S.stats.饱食 = clamp(S.stats.饱食 + 60, 0, 100); S.stats.压力 = clamp(S.stats.压力 - 12, 0, 100); S.stats.体力 = clamp(S.stats.体力 + 10, 0, 100); log("你点了一桌硬菜，吃得心满意足。饱食+ 压力- 体力+。"); }
-      else if (a === "吃碗面") { S.stats.饱食 = clamp(S.stats.饱食 + 40, 0, 100); S.stats.压力 = clamp(S.stats.压力 - 4, 0, 100); log("一大碗热汤面下肚，胃里暖了。饱食+ 压力-。"); }
-      else { S.stats.饱食 = clamp(S.stats.饱食 + 25, 0, 100); log("你打包了两份炒饭带走，路上吃正好。饱食+。"); }
+      else if (a === "吃碗面") { S.stats.饱食 = clamp(S.stats.饱食 + 40, 0, 100); S.stats.压力 = clamp(S.stats.压力 - 4, 0, 100); S.stats.体力 = clamp(S.stats.体力 + 8, 0, 100); log("一大碗热汤面下肚，胃里暖了，腿也有劲了。饱食+ 压力- 体力+。"); }
+      else { S.stats.饱食 = clamp(S.stats.饱食 + 25, 0, 100); S.stats.体力 = clamp(S.stats.体力 + 5, 0, 100); log("你打包了两份炒饭带走，路上吃正好。饱食+ 体力+。"); }
       if (ui.view !== "event") maybeRandomEvent();
       save(); return;
     }
@@ -40193,8 +40335,11 @@ sunzhi: [
     if (a === "吃饭" || a === "吃夜宵" || a === "买吃的") {
       var _mp = (typeof mealPrice === "function") ? mealPrice() : 15;
       if (S.money < _mp) { log("你摸了摸口袋，钱不够。还差 ¥" + (_mp - Math.round(S.money)) + "。只能咽咽口水。"); save(); return; }
-      advance(0.5, { noDecay: true, noPressure: true }); moneySafe(S.money - _mp); S.stats.饱食 = clamp(S.stats.饱食 + 30, 0, 100);
-      log("你吃了点东西，胃里踏实了。饱食+。（这顿 ¥" + _mp + "）" +
+      advance(0.5, { noDecay: true, noPressure: true }); moneySafe(S.money - _mp);
+      S.stats.饱食 = clamp(S.stats.饱食 + 30, 0, 100);
+      /* 吃饱了身上就该有劲：以前只加饱食，吃了一顿照样半死不活 */
+      S.stats.体力 = clamp(S.stats.体力 + 8, 0, 100);
+      log("你吃了点东西，胃里踏实了。饱食+ 体力+。（这顿 ¥" + _mp + "）" +
         (_mp > 15 ? "\n比平时贵。老板娘说天冷，菜是从外头运进来的。" :
           (_mp < 15 ? "\n比平时便宜。这个季节东西多，卖不完。" : "")));
       if (ui.view !== "event") maybeRandomEvent();
@@ -40302,14 +40447,38 @@ sunzhi: [
       try { secularClue("street", 0.4); } catch (err) {}
       if (ui.view !== "event") maybeRandomEvent(); save(); return;
     }
-    if (a === "和老板娘闲聊" || a === "找老板聊" || a === "找医生聊天" || a === "找老郑聊天") {
-      advance(0.5); log("你跟对方闲聊了几句，听了几句旧港区的闲话。"); if (ui.view !== "event") maybeRandomEvent(); save(); return;
+    if (a === "和老板娘闲聊" || a === "和常叔闲聊" || a === "找老板聊" || a === "找医生聊天" || a === "找老郑聊天") {
+      /* 人不在，就没有这几句闲话。以前不论几点、人在不在，
+         点一下都给一句「你跟对方闲聊了几句」——时间照走，人根本没露面。 */
+      var chatId = chatNpcFor(a);
+      if (chatId && npcLoc(chatId) !== S.loc) {
+        log("（" + (D.npcs[chatId] || {}).name + "不在这儿。这个点，他大概在别处。）");
+        save(); return;
+      }
+      advance(0.5);
+      /* 人在，就把人请出来：只写一句「你跟对方闲聊了几句」，
+         等于把一整个 NPC 挡在一行字后面。 */
+      if (chatId) { tryMeet(chatId); return; }
+      log("你跟对方闲聊了几句，听了几句旧港区的闲话。");
+      if (ui.view !== "event") maybeRandomEvent(); save(); return;
+    }
+    if (a === "参加社团") {
+      /* 社团只在学校开着、且在社团时段才成立。误点也给一句解释，不白耗时间。 */
+      var cw0 = clubWindow();
+      if (!cw0.ok) { log("（" + cw0.why + "）"); save(); return; }
+      if (startScene(pickRotatingKey("club_activity_", "clubSceneN"))) return;
+    }
+    if (a === "认识同学") {
+      if (!campusOpen().ok) { log("（学校里这会儿没人。上课日再来。）"); save(); return; }
+      if (startScene(pickCampusMeetKey())) return;
     }
     if (a === "查资料" || a === "自学" || a === "写作业" || a === "补课" || a === "参加社团" || a === "练体格" || a === "跑步" || a === "体育课") {
       advance(2);
       var sk = (a === "练体格" || a === "跑步" || a === "体育课") ? "体格" : "脑子";
       growSkill(sk, 0.25);
-      log("你认真做了一阵。" + sk + "经验+。");
+      /* 以前所有地方、所有时段都是同一句「你认真做了一阵」。同一张桌子坐一下午，
+         总得有一两件具体的东西落进眼里。 */
+      log(pickStudyFlavor(a, sk));
       /* 旧报纸：在图书馆查资料时，偶尔从合订本里翻出一张 */
       if (a === "查资料" && D.newspaperOf && rnd() < 0.3) {
         var np = D.newspaperOf();
@@ -40319,18 +40488,17 @@ sunzhi: [
       save(); return;
     }
 
-    var findMap = {
-      "找莫尔聊天": "moer", "找小蝶/白月夜": ["xiaodie", "baiyeyue"], "找周太太": "zhou",
-      "找孙栀/罗维尔": ["sunzhi", "luowei"],
-      "找顾冬": "gudong", "找克瑞斯": "kerui", "见老郑": "laozheng", "见守塔人": "shou_ta",
-      "找科伦/陆警官": ["kelun", "lu"], "找陆警官": "lu", "找科伦": "kelun", "找白月夜": "baiyeyue", "找小蝶": "xiaodie",
-      "拜访周太太": "zhou", "找罗维尔": "luowei", "找孙栀": "sunzhi"
-    };
-    if (findMap[a]) {
-      // 多候选行动（如「找科伦/陆警官」）：优先见此刻真在场的那位，都不在场才落回第一候选
-      var cands = Array.isArray(findMap[a]) ? findMap[a] : [findMap[a]];
-      var who = cands[0];
+    if (NPC_FIND[a]) {
+      // 多候选行动（如「找科伦/陆警官」）：只见此刻真在场的那位。
+      // 谁都不在，就不该把人凭空叫出来——以前会落回第一候选，
+      // 于是「找孙栀/罗维尔」永远只见到孙栀，哪怕凌晨三点她在家睡觉。
+      var cands = Array.isArray(NPC_FIND[a]) ? NPC_FIND[a] : [NPC_FIND[a]];
+      var who = null;
       for (var ci = 0; ci < cands.length; ci++) { if (npcLoc(cands[ci]) === S.loc) { who = cands[ci]; break; } }
+      if (!who) {
+        log(whereaboutsLine(cands));
+        save(); return;
+      }
       tryMeet(who); return;
     }
 
@@ -41750,7 +41918,33 @@ sunzhi: [
      「状态 + 目标 + 下一步指引」的结构化条目，UI 直接渲染。
      原则：未认识的 NPC 的支线/奇遇不剧透（显示为？？？）。
      ============================================================ */
-  function locName(locId) { return (D.locations[locId] || {}).name || locId || "？"; }
+  /* 地点显示名：正式地点 → 私宅（她家/他家） → 原样回 id */
+  function placeName(id) {
+    if (!id) return "";
+    var L = D.locations && D.locations[id];
+    if (L && L.name) return L.name;
+    var P = D.privateLocs && D.privateLocs[id];
+    if (P && P.name) return P.name;
+    return "";
+  }
+  function locName(locId) { return placeName(locId) || locId || "？"; }
+
+  /* 有些地方不是「城市公共设施」，是别人的门。
+     没见过那个人，它就不该出现在你的地图上——更不该让你推门进去。 */
+  function locOpen(locId) {
+    var L = D.locations && D.locations[locId];
+    if (!L) return false;
+    var nd = L.need;
+    if (!nd) return true;
+    if (nd.flag && !(S.flags && S.flags[nd.flag])) return false;
+    if (nd.met && !S.met[nd.met]) return false;
+    if (nd.metAny) {
+      var any = false;
+      for (var i = 0; i < nd.metAny.length; i++) if (S.met[nd.metAny[i]]) { any = true; break; }
+      if (!any) return false;
+    }
+    return true;
+  }
   function questTracker() {
     var out = { main: [], sides: [], chances: [], chanceDone: 0, chanceTotal: 0 };
     // —— 主线 ——
@@ -42534,6 +42728,12 @@ sunzhi: [
       else if (_lk.kind === "deco") ui.view = "deco";
       save(); return;
     }
+    /* 没门路的地方：别让人站在门口才发现进不去 */
+    if (!locOpen(locId) && locId !== S.loc) {
+      log("（那扇门不是给你开的。你连里面是谁都不知道。）");
+      save();
+      return;
+    }
     S.loc = locId; ui.view = "location";
     try { decoFogAche(); } catch (e) {}
     /* 这些是「刚刚发生的一件事」的反馈，只属于当时那个地方。
@@ -42943,6 +43143,8 @@ sunzhi: [
     var ev = ui.event;
     if (!ev) return;
     if (ev.type === "patrol") { patrolChoose(idx); return; }
+    /* 场景脚本（教堂/校园）挂在普通事件页上，推进由 sceneChoose 负责 */
+    if (ev.sceneKey) { sceneChoose(idx); return; }
     if (ev.type === "random" || ev.type === "chance" || ev.type === "season" || ev.type === "econev" || ev.type === "kphone") {
       var c = ev.ev.choices[idx];
       if (c) {
@@ -43066,7 +43268,7 @@ sunzhi: [
       /* 「看完就关」的三种。以前它们没有分支，会落到末尾按默认逻辑处理，
          虽然也能关掉，但「从哪来的」这条信息丢了 —— 在人物页表白完被扔回地点页。 */
       ui.event = null;
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
+      if (hasFavStory() && popFavStoryToEvent()) return;
       returnFromEvent();
       return;
     } else if (ev.type === "schoolfinal") {
@@ -43077,21 +43279,19 @@ sunzhi: [
       returnFromEvent();
       return;
     } else if (ev.type === "favstory") {
-      // 好感剧情看完：若有排队中的下一段，继续；没有了就回到来的那一页
+      /* 好感剧情看完：能接着放下一段就接着放，放不出来就回到来的那一页。
+         ⚠️ 这里以前写的是 hasFavStory() 就 pop 然后 return，可 popFavStoryToEvent
+         会撞上「一天最多一段」的限流（takeFavStory 同日返回 null），
+         结果 ui.event 已经清空、ui.view 还停在 event —— 玩家看到的是一整页空白。
+         孙栀连跨两档时必现。现在 pop 不成功就落回 returnFromEvent。 */
       ui.event = null;
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
-      if (hasRelNode()) { popRelToEvent(); return; }
-      if (hasEcho()) { popEchoToEvent(); return; }
-      if (hasCrack()) { popCrackToEvent(); return; }
+      if (continueStoryQueue()) return;
       returnFromEvent();
       return;
     }
     if (ev.type === "relnode" || ev.type === "echo" || ev.type === "together") {
       ui.event = null;
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
-      if (hasRelNode()) { popRelToEvent(); return; }
-      if (hasEcho()) { popEchoToEvent(); return; }
-      if (hasCrack()) { popCrackToEvent(); return; }
+      if (continueStoryQueue()) return;
       returnFromEvent();
       return;
     }
@@ -43099,11 +43299,8 @@ sunzhi: [
       var crackNpc = ev.npc;
       ui.event = null;
       // 裂缝之后：这个 NPC 若有和解节点，紧接着出（吵完怎么重新站到一起）
-      try { if (crackNpc && maybeReconcileNode(crackNpc)) { popRelToEvent(); return; } } catch (err) {}
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
-      if (hasRelNode()) { popRelToEvent(); return; }
-      if (hasEcho()) { popEchoToEvent(); return; }
-      if (hasCrack()) { popCrackToEvent(); return; }
+      try { if (crackNpc && maybeReconcileNode(crackNpc)) { if (popRelToEvent()) return; } } catch (err) {}
+      if (continueStoryQueue()) return;
       returnFromEvent();
       return;
     }
@@ -43183,6 +43380,156 @@ sunzhi: [
   }
 
   // 把下一段好感剧情推成事件
+  /* 一段剧情结束后，按优先级续播：好感 → 关系 → 呼应 → 裂缝。
+     每个 pop 只有真的抢到屏幕才返回 true。返回 false 说明队列空了、
+     或被「一天一段」的限流挡住——这时候不能就此收手，否则 ui.view 停在
+     event、ui.event 已清空，玩家看到的是一整页空白。 */
+  function continueStoryQueue() {
+    if (hasFavStory() && popFavStoryToEvent()) return true;
+    if (hasRelNode() && popRelToEvent()) return true;
+    if (hasEcho() && popEchoToEvent()) return true;
+    if (hasCrack() && popCrackToEvent()) return true;
+    return false;
+  }
+
+  /* ============================================================
+     场景脚本（D.sceneScripts）
+     ------------------------------------------------------------
+     教堂那几件事、校园里的社团和同学，原来都是一段静态文本：
+     点一次，读一段，时间走了，没有下一句。玩家能做的只有「再点一次」。
+     这里给它们一个小的分拍结构：
+        beat[0] 叙述+对话 → 两个选项 → 结果 → beat[1] → … → 收束
+     选项写在对话里，按下去才会往下走，而不是在外面点「多问一句」。
+     ============================================================ */
+  function sceneScript(key) {
+    return (D.sceneScripts || {})[key] || null;
+  }
+
+  function applySceneFx(fx, god) {
+    if (!fx) return;
+    if (fx.flag) S.flags[fx.flag] = true;
+    if (fx.faith && god) { try { faithGain(god, fx.faith); } catch (e) {} }
+    if (fx.money) S.money = clamp(S.money + fx.money, 0, 999999);
+    if (fx.rep) { try { addRep("street", fx.rep); } catch (e) {} }
+    if (fx.stats) for (var k in fx.stats) S.stats[k] = clamp((S.stats[k] || 0) + fx.stats[k], 0, 100);
+    if (fx.skill) { try { growSkill(fx.skill[0], fx.skill[1]); } catch (e) {} }
+    if (fx.fav) for (var id in fx.fav) { try { addFav(id, fx.fav[id]); } catch (e) {} }
+    if (fx.decency) { try { addDecency(fx.decency); } catch (e) {} }
+  }
+
+  /* 校园「认识同学」「社团」：轮着来，不连着同一段 */
+  function pickRotatingKey(prefix, flagName) {
+    var keys = [];
+    for (var k in (D.sceneScripts || {})) { if (k.indexOf(prefix) === 0) keys.push(k); }
+    if (!keys.length) return null;
+    keys.sort();
+    var n = S.flags[flagName] || 0;
+    S.flags[flagName] = n + 1;
+    return keys[n % keys.length];
+  }
+  /* 先从「这个点最可能发生的地方」开始，再往后轮：
+     中午先撞食堂，下午先撞走廊——但不会永远是同一段。 */
+  function pickCampusMeetKey() {
+    var keys = ["campus_meet_1", "campus_meet_2", "campus_meet_3"]; // 教室 / 走廊 / 食堂
+    var h = hourOf();
+    var start = h < 11 ? 0 : (h < 14 ? 2 : 1);
+    var n = S.flags.campusMeetN || 0;
+    S.flags.campusMeetN = n + 1;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[(start + n + i) % keys.length];
+      if (sceneScript(k)) return k;
+    }
+    return null;
+  }
+
+  /* 场景脚本走的是现成的事件页（type:"random" 那一套），
+     不另做界面：标题、正文、选项、结算，全是玩家已经见过的那一页。
+     一拍一拍往下走的方式是——选完把结果接在下一拍前面，继续同一个事件。 */
+  function beatText(b) {
+    var t = b.text || "";
+    (b.dialogs || []).forEach(function (d) {
+      var line = d.t || "";
+      if (!line) return;
+      t += "\n" + (d.who ? d.who + "：" : "") + line;
+    });
+    return t;
+  }
+
+  function startScene(key) {
+    var sc = sceneScript(key);
+    if (!sc || !sc.beats || !sc.beats.length) return false;
+    if (ui.event) return false;
+    /* 同一天同一段看第二遍时，不再把整段重播一遍：
+       教堂那几件事写的是「某一天来的某个人」，重播会显得人不长记性。
+       给一句重访的短句 + 一点信仰，就够了。 */
+    var seen = S.flags["sc_" + key] || 0;
+    S.flags["sc_" + key] = seen + 1;
+    /* 有些场景本身就给一个事实（比如「跟他送过一次饭」）。
+       第二遍走短句时也要给——否则第一遍没记上的存档永远卡在「还差一步」。 */
+    if (sc.alwaysFlags) sc.alwaysFlags.forEach(function (f) { S.flags[f] = true; });
+    if (seen > 0 && sc.re) {
+      advance(sc.hours == null ? 1 : sc.hours);
+      log(sc.re, "scene");
+      if (sc.god) { try { faithGain(sc.god, 1); } catch (e) {} }
+      save();
+      return true;
+    }
+    advance(sc.hours == null ? 1 : sc.hours);
+    /* 到场本身算一份诚意：旧版单段文本里也是 act 一按就涨。
+       选项里的 faith 是在此之上再加的。 */
+    if (sc.god) { try { faithGain(sc.god, 2); } catch (e) {} }
+    var b0 = sc.beats[0];
+    enterEvent({
+      type: "random", sceneKey: key, beat: 0,
+      ev: { id: "scene_" + key, title: sc.title || "", text: beatText(b0), choices: b0.choices || [] }
+    });
+    save();
+    return true;
+  }
+
+  function sceneChoose(idx) {
+    var ev = ui.event;
+    if (!ev || !ev.sceneKey) return false;
+    /* 收束页上那一下「好」：关掉，回到来的那一页 */
+    if (ev.sceneDone) {
+      ui.event = null;
+      if (continueStoryQueue()) return true;
+      returnFromEvent();
+      return true;
+    }
+    var sc = sceneScript(ev.sceneKey);
+    if (!sc) { ui.event = null; returnFromEvent(); return false; }
+    var b = (sc.beats || [])[ev.beat];
+    var c = b && (b.choices || [])[idx];
+    if (!c) return false;
+
+    /* 要花钱的选项：钱不够就停在原处，不硬扣成 0 还把话说满 */
+    if (c.fx && c.fx.money < 0 && (S.money || 0) < -c.fx.money) {
+      log("（你身上的钱不够。先想办法凑一凑。）", "warn");
+      save();
+      return true;
+    }
+
+    applySceneFx(c.fx, sc.god);
+    if (c.t || c.r) log("（" + c.t + "）" + (c.r || ""), "npc");
+
+    var nb = (sc.beats || [])[ev.beat + 1];
+    if (nb) {
+      ev.beat++;
+      ev.ev.text = (c.r || "") + "\n\n" + beatText(nb);
+      ev.ev.choices = nb.choices || [];
+    } else {
+      var tail = c.r || "";
+      if (sc.end) { tail += (tail ? "\n\n" : "") + sc.end; log(sc.end, "scene"); }
+      ev.sceneDone = true;
+      ev.ev.text = tail;
+      ev.ev.choices = [{ t: "好", r: "" }];
+    }
+    ui.event = ev;
+    save();
+    return true;
+  }
+
   function popFavStoryToEvent() {
     var fs = takeFavStory();
     if (!fs) return false;
@@ -45010,6 +45357,23 @@ sunzhi: [
           }
         }
         break;
+      case "metAny":
+        /* 认识其中一个就算数（会所这种「有人带你进去」的地方） */
+        var anyMet = false;
+        for (var mi = 0; mi < (v || []).length; mi++) if (S.met[v[mi]]) { anyMet = true; break; }
+        if (!anyMet) return { ok: false, why: "你还没有能带你进去的人" };
+        break;
+      case "questDone":
+        var qD = (S.quests || {})[v];
+        if (!(qD && qD.done)) return { ok: false, why: "「" + v + "」还没走完" };
+        break;
+      case "questStage":
+        /* { 支线名: 段数 } —— 推进到第几段才算数 */
+        for (kk in v) {
+          var qS = (S.quests || {})[kk];
+          if (!qS || (qS.stage || 0) < v[kk]) return { ok: false, why: "「" + kk + "」还没到那一步" };
+        }
+        break;
       default:
         // 未知键不拦，避免旧数据被误锁
         break;
@@ -45754,6 +46118,8 @@ sunzhi: [
     var hunger = item === "goodDish" ? (rule.goodEatHunger || 50) : (rule.cookEatHunger || 30);
     S.stats.饱食 = clamp(S.stats.饱食 + hunger, 0, 100);
     S.stats.压力 = clamp(S.stats.压力 - (item === "goodDish" ? 10 : 5), 0, 100);
+    /* 自己做的热菜下肚，体力要回来一点，不然「吃饭」只是填数字 */
+    S.stats.体力 = clamp(S.stats.体力 + (item === "goodDish" ? 15 : 8), 0, 100);
     var line = (D.life.cook.eatLines || {})[item] || "你吃完了。";
     log("（吃）" + line, "scene");
     save();
@@ -46206,7 +46572,7 @@ sunzhi: [
       var isEvening = (hh >= 18 || hh < 5);   /* 「他一个人的时候」：天黑了就算 */
       if (need.time === "傍晚" && !isEvening) return { ok: false, why: "得等到天黑——他一个人的时候" };
     }
-    if (need.flag && !S.flags[need.flag]) return { ok: false, why: "还差一步" };
+    if (need.flag && !S.flags[need.flag]) return { ok: false, why: st.hint || "还差一步" };
     return { ok: true };
   }
 
@@ -46468,6 +46834,22 @@ sunzhi: [
      ------------------------------------------------------------
      摆到第六件，玩家会自己发现：这不是材料，是六句话。
      ============================================================ */
+  function hasRelic(id) { return !!(ensureDeathQ().relics[id]); }
+
+  /* 给 UI：下一件缺的那件，去哪儿找、找谁问
+     —— 以前只回一句「这一件你还没找到」，玩家只能满城乱转。 */
+  function relicHint(id) {
+    var it = null;
+    (D.lostThings || []).forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return null;
+    var c = (D.templeChain || {})[it.god] || {};
+    var keeper = (c.keeper && c.keeper.name) || "执事";
+    return {
+      id: it.id, name: it.name, where: it.where || "", loc: it.loc,
+      locName: locName(it.loc), keeper: keeper, chainDone: chainReady(it.god)
+    };
+  }
+
   function layNext() {
     var d = ensureDeathQ();
     var L = D.ritualLay || {};
@@ -46484,7 +46866,12 @@ sunzhi: [
     if (S.loc !== "nameless_seat") { log("（得在教堂遗址那儿摆。）"); save(); return false; }
     var st = layNext();
     if (!st) { log("（已经摆完了。）"); save(); return false; }
-    if (!d.relics[st.relic]) { log("（这一件你还没找到。）"); save(); return false; }
+    if (!d.relics[st.relic]) {
+      var _rh = relicHint(st.relic);
+      log("（这一件你还没找到。线索：" + (_rh ? _rh.where : "") + ("" + (_rh ? "\n去「" + _rh.locName + "」找一找。" : "")) + "）");
+      save();
+      return false;
+    }
 
     /* 摆放不耗时：这是同一口气里做完的事，不该摆完天就亮了 */
     log("（摆开 · " + (D.lostThings.filter(function (x) { return x.id === st.relic; })[0] || {}).name + "）" + st.text, "npc");
@@ -46507,6 +46894,8 @@ sunzhi: [
       S.stats.压力 = clamp(S.stats.压力 - 10, 0, 100);
       try { addMainClue("【真相】六位神各自留了一个位置"); } catch (err) {}
       try { faithGain("nameless", 12); } catch (err) {}
+      /* 摆完不等于做完。以前到这儿就断了，玩家不知道还要等天黑再回来。 */
+      log("（六件都摆开了。剩下的一步不在白天做——等天黑，回到这块空地，把仪式做完。）", "hint");
     }
     save();
     return true;
@@ -46517,12 +46906,19 @@ sunzhi: [
     var b = bookEnsure();
     if (d.ritualDone) return { ok: false, why: "已经做过了" };
     if (!b.found || b.discarded) return { ok: false, why: "你手里没有那本书" };
-    if (!S.flags.book_read_all) return { ok: false, why: "书还没读完" };
+    if (!S.flags.book_read_all) {
+      var bv = bookView();
+      var left = Math.max(0, bv.total - bv.read);
+      return { ok: false, why: "书还没读完。随身那本书还剩 " + left + " 章——在地点页「那本书」里一章一章读下去" };
+    }
     if (relicCount() < 6) return { ok: false, why: "还差 " + (6 - relicCount()) + " 件东西（" + relicCount() + " / 6）" };
     if (!S.flags.lay_all) return { ok: false, why: "六件齐了，但它们还散着——先在空位摆开" };
     var hh = Math.floor(S.minute / 60) % 24;
     if (S.loc !== "nameless_seat") return { ok: false, why: "得在空位那儿做" };
-    if (hh >= 5 && hh < 20) return { ok: false, why: "得等天黑——白天每一段都有人管" };
+    if (hh >= 5 && hh < 20) {
+      var wait = 20 - hh;
+      return { ok: false, why: "得等天黑。还有 " + wait + " 个钟头——去别处走走，天黑了再回来" };
+    }
     return { ok: true };
   }
 
@@ -46584,6 +46980,8 @@ sunzhi: [
     } catch (err) {}
     d.ritualDone = true;
     var R = D.ritual || {};
+    /* 复活不是终点，是这条线换了个玩法：祂有自己的作息，会在城里出现。 */
+    log("（祂现在有去的地方了。城里某些地方，你会遇见祂——不是每次都在海边等。）", "hint");
     log("（" + nm + "）\n" + (R.ask2 || ""), "npc");
     log((R.done || "").split("{name}").join(S.name || "你"), "npc");
     /* 好感：直接 100（殿下定的） */
@@ -46885,7 +47283,7 @@ sunzhi: [
       found: b.found,
       read: b.read,
       total: (bk.chapters || []).length,
-      discarded: b.discarded,
+      discarded: !!b.discarded,
       readAll: !!S.flags.book_read_all
     };
   }
@@ -46894,8 +47292,10 @@ sunzhi: [
     ensureFaith();
     var god = TEMPLE_MAP[S.loc];
     if (!god) return false;
+    /* 有场景脚本的，走「叙述 → 对话 → 选项 → 后续」那一套；
+       没有的再落到下面这些单段文本。 */
+    if (startScene("temple_" + god + "_" + actName)) return true;
     var def = (D.pantheon || {})[god] || {};
-    var dg = def.dogma || {};
     var gain = 2;
     var clue = false;
     var txt = "";
@@ -49362,6 +49762,17 @@ window.Engine = {
     npcLoc: npcLoc,
     npcDoing: npcDoing,
     npcWhere: npcWhere,
+    placeName: placeName,
+    locName: locName,
+    locOpen: locOpen,
+    // 动作此刻是否成立（地点页按它渲染：找不到人的不出现，时段外的显灰）
+    actionInfo: actionInfo,
+    clubWindow: clubWindow,
+    campusOpen: campusOpen,
+    // 场景脚本（教堂／校园）
+    startScene: startScene,
+    sceneChoose: sceneChoose,
+    sceneScript: sceneScript,
     // 属性联动（供 UI 说明与测试）
     skillLv: skillLv,
     skillFactor: skillFactor,
@@ -49371,8 +49782,7 @@ window.Engine = {
     // 该 NPC 此刻的即时位置描述（供地图/侧栏提示）
     positionOf: function (id) {
       var w = npcWhere(id); if (!w) return "";
-      var loc = D.locations[w.loc]; var locName = loc ? loc.name : w.loc;
-      return locName + (w.act ? "（" + w.act + "）" : "");
+      return (placeName(w.loc) || w.loc) + (w.act ? "（" + w.act + "）" : "");
     },
     // 作息表一览（供 UI 展示某 NPC 今天/全局作息）
     timetableOf: function (id) { return (D.timetable && D.timetable[id]) || null; },
@@ -49484,6 +49894,7 @@ window.Engine = {
     relicHere: relicHere, relicTake: relicTake, watchHint: watchHint,
     ritualCanStart: ritualCanStart,
     ritualLay: ritualLay, layNext: layNext, ritualStart: ritualStart,
+    hasRelic: hasRelic, relicHint: relicHint,
     ritualSetGender: ritualSetGender, ritualSetName: ritualSetName, ensureDeathQ: ensureDeathQ, bookFind: bookFind, bookRead: bookRead,
     bookDiscard: bookDiscard, bookView: bookView, bookEnsure: bookEnsure, faithGain: faithGain, faithOf: faithOf,
     faithTier: faithTier, mainFaith: mainFaith, isFaithless: isFaithless, ensureFaith: ensureFaith,
@@ -67052,6 +67463,964 @@ window.Engine = {
   if (typeof window !== "undefined") window.REVAMP_CLEAN_HITS = hits;
 })();
 ;
+/* ==== data_flow_fix.js ==== */
+/* ============================================================
+   《暗潮》流程修补 · 时序 + 场景
+   ------------------------------------------------------------
+   ① 作息：人按自己的日子走
+      · 孙栀周末不该坐在教室里（原来的作息七天全排了在校）
+      · 小蝶是还清债、辞了金雀之后才转学来的——
+        没走完这条线，她不该提前出现在你教室最后一排
+   ② 教堂：五座堂各四件事，从「点一下、读一段」改成
+      叙述 → 执事/当事人开口 → 对话里出选项 → 结果 → 下一拍
+   ③ 校园：社团与同学，有自己的时段和具体的事
+   ④ studyFlavor：自学类不再一律「你认真做了一阵」
+   ------------------------------------------------------------ */
+(function () {
+  var D = window.DATA = window.DATA || {};
+
+  D.timetable = D.timetable || {};
+
+  /* ============================================================
+     一、作息
+     ============================================================ */
+  /* 孙栀：上课日按课表，周末在甜品店和家。
+     原来的条目 days 写成了 0-6，于是周日上午八点她也坐在教室里做题，
+     操场、图书馆、食堂全部照常——一座没有周末的学校。 */
+  D.timetable.sunzhi = [
+    { days: [1, 2, 3, 4, 5], from: 7, to: 8, loc: "snackstreet", act: "在上学路上买早饭，边走边背单词" },
+    { days: [1, 2, 3, 4, 5], from: 8, to: 12, loc: "school", act: "上课，桌角摆着当天换的发卡，做题时草稿纸背面写你的名字" },
+    { days: [1, 2, 3, 4, 5], from: 12, to: 13, loc: "cafeteria", act: "在食堂占靠窗的位子，两只浅蓝便当盒并排摆，多打一份菜等你" },
+    { days: [1, 2, 3, 4, 5], from: 13, to: 16, loc: "school", act: "在教室做题，把解开的步骤抄进错题本，写歪的字用涂改液盖掉" },
+    { days: [1, 2, 3, 4, 5], from: 16, to: 17, loc: "library", act: "借封面好看的书，在本子上画裙子款式，顺手把信纸挑好" },
+    { days: [1, 2, 3, 4, 5], from: 17, to: 18, loc: "playground", act: "放学绕操场走一段，在车棚边等你一起出校门" },
+    { days: [1, 2, 3, 4, 5], from: 18, to: 19, loc: "snackstreet", act: "在小吃街吃一碗面，书包抱在怀里，怕油溅上" },
+    { days: [6, 7], from: 10, to: 15, loc: "cafe", act: "周末在甜品店挑信纸和贴纸，给你带一块蛋糕，顺便把下周的穿搭记进本子" },
+    { days: [6, 7], from: 15, to: 18, loc: "mall", act: "在商场试开衫，试完不买，记下尺码就走" },
+    { days: [1, 2, 3, 4, 5, 6, 7], from: 19, to: 21, loc: "home", act: "把第二天的裙子、开衫、发卡在床尾摊成一排比过两遍" },
+    { days: [1, 2, 3, 4, 5, 6, 7], from: 21, to: 22, loc: "home", act: "趴在桌上写没寄出去的信，信纸挑印小星星的那种，信角画只猫" }
+  ];
+
+  /* 小蝶：两条日程，一条是还债时，一条是还清后。
+     用 need / notNeed 挂在条目上，由 engine 的 npcWhere 判定——
+     没走完「小蝶的债」以前，她在金雀上班、跑银行、淘旧课本；
+     走完之后才辞工转学，白天坐在教室里。 */
+  var XD_PRE = { notNeed: { questDone: "小蝶的债" } };
+  var XD_POST = { need: { questDone: "小蝶的债" } };
+  D.timetable.xiaodie = [
+    /* —— 还在还债 —— */
+    { days: [1, 2, 3, 4, 5, 6, 7], from: 10, to: 12, loc: "bank", act: "把当月攒的钱存进还债账户，回执折成小条夹进旧课本", notNeed: XD_PRE.notNeed },
+    { days: [1, 2, 3, 4, 5, 6, 7], from: 13, to: 16, loc: "library", act: "在旧书店或图书馆淘落下的教材，把折价书页捋平，笔别在书脊上", notNeed: XD_PRE.notNeed },
+    { days: [1, 2, 3, 4, 5, 6, 7], from: 18, to: 22, loc: "club", act: "在金雀上班，穿统一黑裙陪酒跳舞，守着不卖身的底线，对不规矩的客人伸爪", notNeed: XD_PRE.notNeed },
+    { days: [1, 2, 3, 4, 5, 6, 7], from: 22, to: 24, loc: "snackstreet", act: "下班换平底鞋，拐去小吃街吃碗炒饭，跟相熟的姐妹说两句今天的事", notNeed: XD_PRE.notNeed },
+
+    /* —— 还清之后：白天在教室最后一排 —— */
+    { days: [1, 2, 3, 4, 5], from: 7, to: 8, loc: "snackstreet", act: "上学路上买两个包子，一个当场吃，一个塞进书包留给课间", need: XD_POST.need },
+    { days: [1, 2, 3, 4, 5], from: 8, to: 12, loc: "school", act: "坐在最后一排上课，课本摊得很开，笔别在书脊上，跟不上就低头抄前排的板书", need: XD_POST.need },
+    { days: [1, 2, 3, 4, 5], from: 12, to: 13, loc: "cafeteria", act: "在食堂打最便宜的那份，端到角落吃，吃完把餐盘擦干净才走", need: XD_POST.need },
+    { days: [1, 2, 3, 4, 5], from: 13, to: 16, loc: "school", act: "在教室补落下的课，不会的题攒成一小摞，等你下课一起问", need: XD_POST.need },
+    { days: [1, 2, 3, 4, 5], from: 16, to: 18, loc: "library", act: "在图书馆借课本，把落下的章节按页码抄在纸上，抄得手酸", need: XD_POST.need },
+    { days: [1, 2, 3, 4, 5], from: 19, to: 22, loc: "home", act: "在家做题，桌子是从旧货市场搬的，台灯照出一小块圆", need: XD_POST.need },
+    { days: [6, 7], from: 10, to: 15, loc: "seawalk", act: "周末不用上班，在海边步道走很久，走累了坐在堤上晃脚", need: XD_POST.need },
+    { days: [6, 7], from: 15, to: 19, loc: "mall", act: "在商场看文具，把喜欢的本子翻两遍再放回去", need: XD_POST.need },
+    { days: [6, 7], from: 19, to: 22, loc: "snackstreet", act: "在小吃街吃碗炒饭，说现在吃得起加蛋的了", need: XD_POST.need }
+  ];
+
+  /* 莫尔 9-12 那条作息，文案写的是「在赌场看场子」，地点却挂在金雀。
+     赌场那边的「找莫尔聊天」因此永远见不到人（页面按在场渲染，人不出现就不摆按钮）。
+     按文案改回赌场。 */
+  (D.timetable.moer || []).forEach(function (e) {
+    if (e.from === 9 && e.to === 12 && e.act && e.act.indexOf("赌场") >= 0) e.loc = "casino";
+  });
+
+  /* 几处「人不在自己该在的地方」：文案写的是拳场/货仓/食堂，地点却挂在别处。
+     玩家照着地图找过去，永远扑空。 */
+  (D.timetable.moer || []).forEach(function (e) {
+    if (e.loc === "playground" && e.act && e.act.indexOf("拳场") >= 0) e.loc = "ring";
+  });
+  (D.timetable.kerui || []).forEach(function (e) {
+    if (e.loc === "warehouse" && e.act && e.act.indexOf("货仓") >= 0) e.loc = "cargo";
+  });
+
+  /* 克瑞斯 9-12 那条写的是「在会所二楼办公室处理事」，地点却挂在金雀。
+     会所二楼那间办公室因此永远没人——地点白开了。按文案改回办公室。 */
+  (D.timetable.kerui || []).forEach(function (e) {
+    if (e.from === 9 && e.to === 12 && e.act && e.act.indexOf("会所二楼") >= 0) e.loc = "kerui_office";
+  });
+
+  /* ------------------------------------------------------------
+     地点名要说清是谁的地方
+     ------------------------------------------------------------
+     「会所二楼 · 他的办公室」「她的小公寓」「她的铺面」——
+     玩家第一次上地图，不知道「他」是谁。名字里直接写人。
+     顺便把「别人的门」上锁：没见过这个人，地点不出现在地图上。
+     ------------------------------------------------------------ */
+  if (D.locations.kerui_office) D.locations.kerui_office.name = "会所二楼 · 克瑞斯的办公室";
+  if (D.locations.smallApartment) D.locations.smallApartment.name = "周太太的小公寓";
+  if (D.locations.shopFront) D.locations.shopFront.name = "周太太的铺面";
+
+  /* 门禁：need 由 engine 的 locOpen 判定，地图与 go() 都认 */
+  if (D.locations.clubhouse) D.locations.clubhouse.need = { metAny: ["kerui", "baiyeyue", "zhou"] };
+  if (D.locations.kerui_office) D.locations.kerui_office.need = { met: "kerui" };
+  if (D.locations.greenhouse) D.locations.greenhouse.need = { met: "zhou" };
+  /* 小公寓与铺面是她离婚之后才有的地方，不是「认识就能进」 */
+  if (D.locations.smallApartment) D.locations.smallApartment.need = { flag: "ie_zhou" };
+  if (D.locations.shopFront) D.locations.shopFront.need = { flag: "ie_zhou" };
+  if (D.locations.auction) D.locations.auction.need = { flag: "ie_zhou" };
+
+  /* 周太太的作息也要按「离婚前 / 离婚后」分开：
+     原来两套混在一张表里，结果婚前上午九点她就站在还没盘下来的铺面里。 */
+  (function () {
+    var PRE = { notNeed: { flag: "ie_zhou" } };
+    var POST = { need: { flag: "ie_zhou" } };
+    D.timetable.zhou = [
+      { days: [0, 1, 2, 3, 4, 5, 6], from: 10, to: 12, loc: "apartment", act: "离婚前在高档公寓客厅见客，描眉盘发，背不靠椅背，茶只斟七分", notNeed: PRE.notNeed },
+      { days: [0, 1, 2, 3, 4, 5, 6], from: 14, to: 17, loc: "cafe", act: "离婚前在咖啡馆靠窗第二桌喝下午茶，点心架叠两层，自己不动，看人吃", notNeed: PRE.notNeed },
+      { days: [0, 1, 2, 3, 4, 5, 6], from: 17, to: 19, loc: "greenhouse", act: "公寓楼下花房浇花、修枝、跟铺面供应商通电话，电话挂了才见人", notNeed: PRE.notNeed },
+      { days: [0, 1, 2, 3, 4, 5, 6], from: 20, to: 23, loc: "club", act: "陪丈夫在金雀应酬，隔桌掂量克瑞斯、白月夜一类人，话里有话", notNeed: PRE.notNeed },
+
+      { days: [0, 1, 2, 3, 4, 5, 6], from: 9, to: 12, loc: "smallApartment", act: "离婚后在小公寓拆纸箱、誊她父亲那份人脉名单，门口门牌已换新", need: POST.need },
+      { days: [6, 7], from: 15, to: 17, loc: "auction", act: "去拍卖行预展看娘家旧藏，记编号与买家姓名，不举牌", need: POST.need },
+      { days: [6, 7], from: 13, to: 17, loc: "cafe", act: "周末铺面不开，她在咖啡馆靠窗第二桌坐着，账单摊在桌上，一支笔压着", need: POST.need },
+      { days: [1, 2, 3, 4, 5], from: 13, to: 18, loc: "shopFront", act: "守着小铺面，自己收刨花、算账，来人改口叫周老板", need: POST.need },
+      { days: [0, 1, 2, 3, 4, 5, 6], from: 19, to: 21, loc: "smallApartment", act: "收了铺面回小公寓，把当天票子摊平压进铁盒，留一只杯子给会来的人", need: POST.need }
+    ];
+  })();
+
+  /* ------------------------------------------------------------
+     个人住处
+     ------------------------------------------------------------
+     作息里 loc:"home" 指的是「主角家」。孙栀、江雪她们晚上也写 home，
+     于是你推门进屋，看见她俩坐在你家床边摊发卡。
+     这里给每位有固定住处的人一个自己的地点：不进地图、不可前往，
+     只在「此刻在哪」里出现。玩家要找她们，得按作息去别处碰。
+     ------------------------------------------------------------ */
+  var OWN_HOME = {
+    sunzhi: ["孙栀家", "老城区一栋居民楼，五层，没有电梯。门口堆着两双鞋，一双是她的，一双是她母亲的。"],
+    chair: ["江雪家", "城南的公寓，客厅很大，沙发上搭着一条毯子。茶几上摊着没批完的表格，笔横在上面。"],
+    lu: ["陆警官的住处", "警局后面的旧宿舍楼，一间半，窗对着一堵墙。门口常年放着一双擦得很干净的皮鞋。"],
+    kelun: ["科伦的住处", "码头边租的一间小屋，屋里只有床、桌子和一只旧铁皮箱。窗玻璃用胶带粘过。"],
+    gudong: ["顾冬家", "修车铺后头的小院，院里停着两辆拆到一半的车。屋里的灯总是很晚才关。"],
+    xiaodie: ["小蝶的住处", "和两个舞女合租的老楼，走廊里一直有一股烫头发的味道。她的床铺收得很整齐。"]
+  };
+  /* 不进 D.locations：那儿的地点是「玩家能去的地方」，地图要列、要有事可做。
+     这些住处只是「她在哪儿」，玩家推门进不去——挂在 D.privateLocs 上，只供显示名字。 */
+  D.privateLocs = D.privateLocs || {};
+  Object.keys(OWN_HOME).forEach(function (id) {
+    var locId = id + "_home";
+    D.privateLocs[locId] = { name: OWN_HOME[id][0], base: OWN_HOME[id][1] };
+    (D.timetable[id] || []).forEach(function (e) { if (e.loc === "home") e.loc = locId; });
+  });
+
+  /* ============================================================
+     二、自学/做事的具体文本
+     ------------------------------------------------------------
+     原来所有地点、所有时段都是同一句「你认真做了一阵」。同一个座
+     位坐一下午，总得有一两件具体的东西落进眼里。
+     ============================================================ */
+  D.studyFlavor = {
+    library: {
+      "查资料": [
+        "你把三本合订本摊在桌上，纸边一翻就掉渣。中间有一页被人撕走了，留下的毛边很齐，是用尺子比着撕的。",
+        "你查到一半，管理员过来把台灯挪近了一点。灯罩有点歪，光因此偏在书页左边，右边得歪着头看。",
+        "翻到一本旧年鉴，港城那年只有一句话：码头封了四十天。后面几页是空白的，空白得很干净，不像没人写，像被人抽走。"
+      ],
+      "自学": [
+        "你在靠窗的位置坐了整整两个小时。窗玻璃上有一道旧裂纹，光从裂纹里进来，在书页上分成两半。",
+        "邻座的人一直在抖腿，抖得整张桌子都在响。你换了个位子，换过去才发现那边有人在很小声地背单词。",
+        "你把不懂的地方抄在纸上，抄到第三遍才明白自己不懂的是哪一句。"
+      ],
+      "写作业": [
+        "笔尖有点劈了，写出来的字带毛边。写到一半你停下来，用指甲把笔尖挑正，纸上留下一个墨点。",
+        "作业本翻到最后一页，背面有人用铅笔写过一道算式，擦过，没擦干净。你看了两眼，居然是对的。",
+        "你把写好的那页对着窗举起来，纸薄，能看见背面透过来的字，一行一行像影子。"
+      ]
+    },
+    cram: {
+      "补课": [
+        "白板上的公式写满了又擦，擦不干净的地方积成一层灰白的底。老师讲到第三遍，前排有人趴下了。",
+        "教室后排的窗对着一棵行道树，叶子被路灯照得发亮。你走神了一分钟，回来时黑板已经换了一面。",
+        "补习班的椅子比学校的矮一截，坐久了腰酸。你换了个姿势，把本子垫高一指。"
+      ]
+    },
+    playground: {
+      "体育课": [
+        "跑道上的白线已经磨得看不清了。你跑第三圈的时候，鞋底踩到一颗小石子，差点崴脚。",
+        "体育老师哨子吹得很响，吹完自己先笑了，说这哨子是新买的。你们跑完两圈，汗把校服后背洇出一片深色。",
+        "单杠的漆掉了一半，露出底下的锈。有人挂在上面晃，杠子发出很轻的一声响。"
+      ],
+      "练体格": [
+        "你做了三组，最后一组手臂发抖，数到八就撑不住了。地上的沙被汗滴出几个深色的小点。",
+        "操场边有人在压腿，压得很低。你学着他的样子，压到一半就疼得直起身。",
+        "单杠很凉，握上去手一激灵。你吊了三十秒，掌心被磨出一道红印。"
+      ],
+      "跑步": [
+        "你沿着跑道跑，跑到第四圈的时候肺开始发烫。风从操场那头过来，带着割过的草味。",
+        "傍晚的操场只剩几个人。你跑过看台的时候，看见有个人坐在最高一排，腿垂着，没动。",
+        "鞋带松了一次，你蹲下来系，看见跑道上有一道很深的车辙印，不知道是什么车压的。"
+      ]
+    },
+    netbar: {
+      "查资料": [
+        "你在论坛里翻了两年前的旧帖。有一楼的回复只有两个字：「别问。」后面再没有人接。",
+        "网吧的键盘缺了一个键，打字得用力按。你查完抬头，屏幕上落了一层灰，被屏幕光照得很清楚。",
+        "你翻到一份本地的港区地图，标注停在五年前。有一块地方被涂成灰色，没有名字。"
+      ],
+      "自学": [
+        "你借了个角落的机位，把教程看了两遍。旁边的人在打游戏，耳机漏音，一直有枪声。",
+        "网管过来收钱，顺手把你屏幕上的窗口最小化了，说这条街不让看这个。"
+      ]
+    },
+    home: {
+      "自学": [
+        "你把台灯挪到桌角，灯罩有点歪，光落在纸上是一块不规则的亮。楼下有人在说话，听不清说什么。",
+        "桌上的旧课本是从柜底翻出来的，扉页上有父母的名字，钢笔写的，墨已经发褐。",
+        "你学到半夜，窗外的树影贴在玻璃上，风一吹就动。"
+      ],
+      "写作业": [
+        "笔没水了，你在抽屉里翻了半天，找到半支旧的，笔帽裂了，还能写。",
+        "写到一半停电，你摸黑找到蜡烛。烛光下字写得歪，纸边被蜡油烫出一个小坑。",
+        "窗台那碗水还在。你写完一页抬头看它，水面很平，什么也没有。"
+      ]
+    },
+    school: {
+      "自学": [
+        "早读前教室里只来了几个人。你把书摊在桌上，窗外的天一点点亮起来。",
+        "课间十分钟，教室里吵得像集市。你把书立在桌上，挡着对面的粉笔灰。"
+      ],
+      "写作业": [
+        "课桌的桌面上刻满了字，有的是名字，有的是一句没头没尾的话。你写字的时候，笔尖总卡在刻痕里。",
+        "作业本摊开，前排的人回头借橡皮，借完没还，你也没要。"
+      ]
+    }
+  };
+
+  /* ============================================================
+     三、教堂 · 五座堂，各四件事
+     ------------------------------------------------------------
+     文体：经文与史诗。长句，宣告，排比；用盐、灰、火、墨、铜、麻绳
+     这些实的东西承重，不靠短促的反问推进。
+     每一件仍是「叙述 → 有人开口 → 对话里出选项 → 结果 → 下一拍」。
+     第二遍来同一件事，走 re 的短句，不重播。
+     ============================================================ */
+  D.sceneScripts = D.sceneScripts || {};
+
+  /* ---------- 海与契约 · 渥 ---------- */
+  D.sceneScripts["temple_wo_立约"] = {
+    title: "海与契约 · 立约", god: "wo", hours: 1,
+    beats: [
+      {
+        text: "长桌上摊着两份契书，墨未干，纸角压着两枚铜镇。船行的伙计立在桌尾，帽子捏在手里，捏得指节发白。窗外的潮一声一声，像有人在很远的地方数着数。\n德斯蒙把笔递过来。笔杆是温的，他握了很久。他不催——在这间堂里，催是一种失礼：话没说完就落笔，等于替别人把命签了。",
+        dialogs: [
+          { who: "德斯蒙", t: "「念。一个字一个字念。你念的是他往后半年的命，纸只是把这些字收着。凡写在纸上的，日后都要拿肉去还；念的人慢一点，听的人才能想清楚。」" },
+          { who: "伙计", t: "「我不识几个字。你念，我听着。哪一条我做不到，我会说——我娘教过我，做不到的事不要点头。点了头，就得拿一辈子去圆。」" }
+        ],
+        choices: [
+          { t: "逐字念，连最小的那行也念", r: "你从小字念起。念到「工具自备」四字时，伙计的呼吸停了一拍。他没有打断，等整份契书念完，堂里静得能听见灯芯爆开的声音，他才开口：「这一条我做不到。船上没有工具，我买不起。」\n德斯蒙把笔搁下，笔尖朝外。他看着纸：「那就划掉。划掉这一行，是为了让这份约立得住。立不住的约比不立更坏，它会把两个人的后半生一起拖进海里。」他重新抄了一遍，字比方才更慢。", fx: { faith: 3 } },
+          { t: "先问他哪几句听不明白", r: "「你先说，哪几句听不明白。」\n伙计愣了一下，低下头，像被这句话压了压：「你说慢些，我就懂。」\n你把条款拆成家常话，一句一句问回去：折算是什么，逾期是什么，工具自备是什么。他不识字，可每问一句，他都点头，或者摇头，摇得很实在。\n德斯蒙在旁边听着，一句没插。等你说完，他把纸推正了半寸：「这样念，比念十遍原文有用。原文是给神听的，人得听人话。」", fx: { faith: 2, rep: 1 } }
+        ]
+      },
+      {
+        text: "签完，伙计按了手印。红印压在名字旁边，压歪了一点。\n德斯蒙把纸对折，再对折，放进石座背后的木匣。匣子旧了，铜锁磨得发亮，开合时没有声音。",
+        dialogs: [{ who: "德斯蒙", t: "「方才最要紧的一下，不在笔上，也不在印上。」他把匣子合上，手掌在盖上按了一按，" }],
+        choices: [
+          { t: "「他听懂了。」", r: "「听懂了，这份约才算他亲手立的。」他点头，点得很慢，「你方才若念快一句，他也会按；按完回去，用半年想明白自己签了什么，然后恨自己。」他把铜锁扣上，「记着：能救人的是听懂。条款只是听懂以后写下来的那些字。」", fx: { faith: 3 } },
+          { t: "「他按了手印。」", r: "「手印谁都会按。」他摇头，「按下不算数，听明白才算。指尖沾了红泥，纸上就有一个人形；可形是死的，话是活的。你今日让他少听半句，他日就要多还半年。」他把匣子推回石座后面，锁舌落进槽里。", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "出门时海上起雾，契约石被雾打湿一层。德斯蒙把门关到只留一道缝：风大了，纸会翻页；翻了页的约，念起来就不算数了。",
+    re: "今日无约可立。德斯蒙在擦那排笔，一支一支擦，笔尖朝里。他说，没约的日子也要把笔备好——人不会挑你准备好了才来。"
+  };
+
+  D.sceneScripts["temple_wo_作证"] = {
+    title: "海与契约 · 作证", god: "wo", hours: 1,
+    beats: [
+      {
+        text: "两个人立在契约石前，一个卖船，一个买船。石头上的字被潮气蚀得只剩痕。中间空着一个位置，是留给见证人的。\n德斯蒙朝你抬了抬下巴，没有说话。",
+        dialogs: [
+          { who: "德斯蒙", t: "「见证是站在这儿，把每一句听完。今日你听见的话，往后要能原样说出来——一个字不添，一个字不减。添了是偏，减了是害。」" },
+          { who: "卖船的", t: "「船是老船，漏过一次，补过。这个要写进去。我不瞒——瞒了，这船往后会替我说话。」" }
+        ],
+        choices: [
+          { t: "「漏在哪一段，写清楚」", r: "买家蹲下去看那行小字，看了很久，问补的是哪块板。卖家说了位置，两个人就着石台把这一句改了三次：补的是船底第二块板，用的是旧料，接缝打了两道麻。改到没有第二种读法，才落笔。\n德斯蒙始终没插话，最后把纸举到窗光下吹干，吹得很慢，像怕把字吹散。", fx: { faith: 3 } },
+          { t: "照他们说的记，不插嘴", r: "你只记。签完卖家先走，买家在门口站了一会儿，回头问：「方才那句补过，补的是船底，还是船舷。」\n没人答得上来。他把纸折起来，折得很整齐，走了。海在门外响，像什么都没发生。", fx: { faith: 1 } }
+        ]
+      },
+      {
+        text: "人走了。德斯蒙把见证栏上你的名字看了一遍，指腹从字上抹过去，抹掉一点浮墨。",
+        dialogs: [{ who: "德斯蒙", t: "「方才那句，你没有问。」他把册子推正，推到桌子正中间。" }],
+        choices: [
+          { t: "「下次我问。」", r: "「记住这一句。」他把册子合上，手掌压在封面上，「见证人的用处，是替后来的人多问一句。你今日少问一句，他明日要多花一倍去补；补不上，就怨那张纸，怨纸上签字的每一个人，最后也怨你。」", fx: { faith: 3 } },
+          { t: "「我不是当事人。」", r: "「你不是。」他点头，随即又摇头，「可你的名字在纸上。名字签上去，就没有旁观这一说。站在旁边看的人，纸上有他的名字，他就得替这张纸作证到死。」他抬手把灯芯挑低，堂里暗了一分。", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "天暗下来，契约石上的字被灯照得发亮。你回头看了一眼，德斯蒙还站在原处，一只手搭在石头上，像在听石头说话。",
+    re: "今日无人立约，也无人作证。德斯蒙在整理存档架，抽出最旧的一摞，吹了吹灰，又放回去——旧的不能翻，翻了要碎。"
+  };
+
+  D.sceneScripts["temple_wo_听人念条款"] = {
+    title: "海与契约 · 听人念条款", god: "wo", hours: 1,
+    beats: [
+      {
+        text: "一个老人坐在桌边念条款，念得很慢。念错一个字，自己停下来，从头再念。念到第三遍，声音已经哑了，喉结一动一动。",
+        dialogs: [
+          { who: "老人", t: "「念错了要重念，规矩是这样。话出口就收不回；念错一句，等于替人许了一个他没许的愿。」" },
+          { who: "德斯蒙", t: "「他在念给四十年前那个按手印的人听。那人死了，耳朵还留在纸上。」" }
+        ],
+        choices: [
+          { t: "坐下来陪他念完", r: "你坐到对面，跟着他的节奏。念到一半他咳了一阵，你等他咳完才接着念。念完他把纸叠好，叠成四方，压在桌角，说了一句「谢谢」，声音很小，小到像是说给桌子听的。\n德斯蒙在窗边没有动，只把窗帘拉开了一点，让光落在老人手上。", fx: { faith: 3 } },
+          { t: "问他为什么不用抄的", r: "「抄的没有声音。」他说，「话要说出来才算说过。写在纸上的，是给以后的人看的；说出来的，是给自己听的。人这一辈子，听自己说话的机会不多。」\n他把纸往你这边推了推，让你看落款处两个手印：一个清楚，一个只剩半圈。", fx: { faith: 2 } }
+        ]
+      },
+      {
+        text: "老人走了，桌上留下一小片纸角，是他从条款边上撕下来的，毛边很齐。",
+        dialogs: [{ who: "德斯蒙", t: "「他每年来一次，念的都是同一份。三十年，没有换过。」" }],
+        choices: [
+          { t: "「同一份，为何念这么多年」", r: "「因为每年念，听见的东西不一样。」德斯蒙把纸角捡起来，放进匣子，「头一年他念的是钱。今年他念的是那句『三年不得离港』。念到那句，他停了很久——他儿子那年就在港外，没有回来。」", fx: { faith: 3 } },
+          { t: "什么也不问", r: "他把纸角收好，替你倒了一杯水。水是凉的，杯底有一点沉淀，晃了晃才散。他没有再说话，只把灯芯挑低了些，让屋子暗下来，好让人坐得住。", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "堂里只剩翻纸的声音。你走到门口回头，他还坐在那里，对着空桌子，像在等一个人回来签字。",
+    re: "老人今日没来。德斯蒙把那个位子空着，桌上放了一杯水，水面上浮着一点灯影。"
+  };
+
+  D.sceneScripts["temple_wo_看契约石"] = {
+    title: "海与契约 · 看契约石", god: "wo", hours: 1,
+    beats: [
+      {
+        text: "存档架从地板顶到屋顶，一层一层全是契书。最底下那摞纸黄透了，边角脆得一碰就掉。空气里有旧纸和海水混在一起的味道，闻久了发闷。",
+        dialogs: [{ who: "德斯蒙", t: "「八十年。这里最短的一份三个月，最长的一份终身。终身那份，签的人只活了两年。」" }],
+        choices: [
+          { t: "抽出最旧的一份看", r: "是两个人立的约，一个卖船，一个买船。字迹一个工整一个潦草。落款两个手印，一个清楚，一个只剩半圈。两个人都死了，船也沉了。纸还在，纸比人活得久。\n你把纸放回去，指腹沾了一层灰。", fx: { faith: 2 } },
+          { t: "问有没有毁约的", r: "「有。最里面那一格全是。」他指向阴影里，「毁约的也存着，一份不少，连撕成两半的都拼回去。存着，是为了让后来的人看见：毁一次约，纸还在；纸在，账就没完。」", fx: { faith: 3 } }
+        ]
+      },
+      {
+        text: "你把手在衣角上擦了擦，灰在布上留下一道。窗外的潮声比方才低了些。",
+        dialogs: [{ who: "德斯蒙", t: "「你方才摸到的那层灰，是八十年。」" }],
+        choices: [
+          { t: "「八十年就这么薄」", r: "他没接话。过了一会儿才说：「所以人才急着写。写下来，薄的东西才留得住。人记不住八十年，纸记得住；纸烂了，还有石头；石头烂了，还有念过它的人。」\n他伸手把架上一格推回原位，木头磨出一声很闷的响。", fx: { faith: 3 } },
+          { t: "拍了拍手，什么也没说", r: "他递给你一块湿布。擦完手，灰在布上是一条黑印。他把布折起来，放回柜子最下层，说：「下回还用它。灰擦不干净，人才知道自己碰过什么。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "门外的潮一阵一阵。你走出去时，身后的门被轻轻带上，锁舌落进槽里，很轻的一声。",
+    re: "架子今日没开。德斯蒙说潮气重，纸会返软，得等两个晴天——晴天的纸才肯让人翻。"
+  };
+
+  /* ---------- 铁与火 · 赫兰 ---------- */
+  D.sceneScripts["temple_helan_守火"] = {
+    title: "铁与火 · 守火", god: "helan", hours: 3,
+    beats: [
+      {
+        text: "炉子在后半夜矮下去，火舌缩成一圈暗红。厂房里冷，铁器上结着一层薄霜。霍岩把风箱的把手交到你手里，他的掌心粗得像砂纸。",
+        dialogs: [{ who: "霍岩", t: "「守到天亮。火不能灭，也不能旺。太旺了，明日那块铁一锤就裂——铁裂的时候没有声音，等你听见，已经晚了。」" }],
+        choices: [
+          { t: "隔一会儿添一小块炭", r: "你按他说的做，一次只添一块。火一直稳着，炉膛里的红是匀的，不跳。天亮时霍岩伸手在炉口上方试了试，点头：「守得住。守得住的人不多——多数人一见火小，就想一口气把它吹大。吹大的火烧不长久。」", fx: { faith: 3, stats: { 体力: -6 } } },
+          { t: "把风箱拉满，省事", r: "火窜起来，炉口铁皮被烤得发白，热浪扑到脸上。霍岩一言不发地过来，把风口压小，压到底。等火落回原样，他才说：「你方才烧掉的，是明日那块铁的命。火大了，铁里头就空了；烧得越旺，空得越快。」", fx: { faith: 1, stats: { 体力: -10 } } }
+        ]
+      },
+      {
+        text: "天蒙蒙亮，厂房里的冷气从门缝钻进来，后背一层汗立刻变凉，凉得人一抖。",
+        dialogs: [{ who: "霍岩", t: "「守火最难的一关，是没事干。困排在第二。」" }],
+        choices: [
+          { t: "「是什么。」", r: "「是没事干。」他把手伸到炉口上方，停在三寸，「一整夜什么都不发生。人受不了什么都不发生，就想找点事做。一找，火就乱了。你今夜什么也没做——这就是做过的事。」", fx: { faith: 3 } },
+          { t: "沉默着把风箱归位", r: "风箱归位时卡了一下，他伸手替你摆正，动作很轻，像怕碰坏什么。他没有再说话，只把炉门掩上，留一线红，让屋里有点亮。", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "你走出炉厅，天已经亮透。手上的炭灰洗不干净，指缝里一条条黑的，像在皮肉里画了几道线。",
+    re: "炉子今日有人守。霍岩让你去后头歇：守火的人不能连着守，火会认人；认错了人，就不肯好好烧。"
+  };
+
+  D.sceneScripts["temple_helan_受一场"] = {
+    title: "铁与火 · 受一场", god: "helan", hours: 2,
+    beats: [
+      {
+        text: "炉厅中央围了几个人。一个十九岁的男孩要受一场——赤手握住烧红的铁，数到三，中间不能松。铁已经夹出来了，放在砧上，边缘发亮。",
+        dialogs: [
+          { who: "霍岩", t: "「你想清楚。疤会跟你一辈子。你爹不会因为这块疤改一句话——他只会换一个说法：从『你不敢』，变成『你傻』。」" },
+          { who: "男孩", t: "「那也比什么都没留下强。我活了十九年，身上没有一样东西是我自己挣的。」" }
+        ],
+        choices: [
+          { t: "上去拦住他", r: "你在他伸手之前抓住他的手腕。他挣了一下，力气没有你想的大——他其实一直在等有人拦。\n霍岩没说话，把铁夹回炉里。火光照着他半张脸，另外半张在暗处，看不出神色。", fx: { faith: 3, flag: "he_stopped_by_player" } },
+          { t: "退开，让他自己选", r: "他深吸一口气，把手按上去。一。二。三。掌心抬起来时是白的，很快泛红，皮肉上留着一道铁的形状。他没有叫，只是抖，抖得整个人都在晃。\n霍岩递过一块湿布：「你受住了。」", fx: { faith: 2, stats: { 体力: -8 } } }
+        ]
+      },
+      {
+        text: "人散了。石台上留着一点焦味，还有一丝说不出的甜——像烧过的糖。霍岩蹲下去，把地上的铁屑一粒一粒捡进桶里。",
+        dialogs: [{ who: "霍岩", t: "「你方才做的，两种都对。」" }],
+        choices: [
+          { t: "「拦也是对的？」", r: "「拦是对的。」他没有抬头，「受也是对的。赫兰不救人，也不拦人。可一个人疼的时候，屋里不能只有他自己——总得有人站在那儿，看见他疼。看见，比替他疼更难。」", fx: { faith: 3 } },
+          { t: "「那你为什么不拦。」", r: "「我拦过。」他把铁屑倒进桶里，声音很轻，「拦下来的人，有一半后来恨我。他们说：你凭什么替我决定我能不能受。这话我答不上来。所以我如今只问一句，问完就站着。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "火坛里的炭塌了一角，火星飞起来，落在石地上，亮一下，就灭了。",
+    re: "今日没人来受。霍岩在磨一块旧铁，磨得很慢，铁屑在脚边堆成一小堆，像谁撒了一把灰。"
+  };
+
+  D.sceneScripts["temple_helan_看人锻打"] = {
+    title: "铁与火 · 看人锻打", god: "helan", hours: 1,
+    beats: [
+      {
+        text: "一个人在打铁。两个钟头，一块方铁在他手里变了三次形状：先像刀，再像钩，最后什么都不是。汗水落在他手背上，落到铁上，响一声就没了。",
+        dialogs: [
+          { who: "打铁的人", t: "「别急。铁自己知道要变成什么。人急，铁不急。」" },
+          { who: "霍岩", t: "「他在把火里的杂质一锤一锤打出来。杂质不出来，形打得再好看，一碰就断。」" }
+        ],
+        choices: [
+          { t: "问他怎么知道打够了", r: "「听声音。」他说，「实的是闷的，空心的是脆的。你听。」他把铁翻过来敲了一下，声音短、闷、往下沉。「这一块，还差两锤。」他又敲了两下，才把铁放回砧上，锤柄在手心里转了半圈。", fx: { faith: 3 } },
+          { t: "数他打了多少锤", r: "你数到一百多就乱了。他停下来喝水，说：「不用数。天数的人打不好铁——手跟着数走，就不跟着铁走。铁有铁的时辰，数不出来。」他把水瓢递给你，水是温的。", fx: { faith: 2 } }
+        ]
+      },
+      {
+        text: "成品被扔进水里，「嗤」的一声，白汽冲起来，冲到房梁那么高，又散了。",
+        dialogs: [{ who: "霍岩", t: "「你看他最后那一下。」" }],
+        choices: [
+          { t: "「他停手了。」", r: "「对。铁红了这么久，他知道到哪一下为止。多一锤，这块铁就废；少一锤，里头是空的。就那一下，一辈子练的就是那一下。」霍岩把手伸进水里，把成品捞出来，水顺着他的手腕往下淌，滴在石地上。", fx: { faith: 3 } },
+          { t: "「他把成品扔水里了。」", r: "「淬火。」他纠正你，「这一步比打更要紧。打是成形，淬是定命。水温差一点，出来的东西软硬就不一样——人的性子也是这样，急冷和慢冷，出来是两种人。」", fx: { faith: 2 } }
+        ]
+      }
+    ],
+    end: "车间里的热气把窗玻璃糊住一层白。你伸手擦开一块，外面天已经黑透了，码头的灯一盏一盏亮着。",
+    re: "今日炉子是冷的。霍岩说铁也有歇的时候：一直烧，出来的东西会脆；人一直绷着，也是。"
+  };
+
+  D.sceneScripts["temple_helan_问苦修的事"] = {
+    title: "铁与火 · 问苦修的事", god: "helan", hours: 1,
+    beats: [
+      {
+        text: "炉厅后头有一排矮房，冬天不生火。窗上糊着纸，纸被风吹得一鼓一鼓，像有人在里面呼吸。",
+        dialogs: [{ who: "霍岩", t: "「住那儿的人，冬天也不生火。你别学——先听我说完，再决定要不要看不起他们。」" }],
+        choices: [
+          { t: "「他们图什么。」", r: "「图一个知道。」他把手拢进袖子里，「冷到一定份上，人会知道自己能扛多少。知道了，往后遇到别的事，心里有底。这是称自己的斤两。」", fx: { faith: 3 } },
+          { t: "「会死人吗。」", r: "「会。」他答得很快，「去年冬天死了一个。我们把他抬出来，他脸上是松的。这事不好听，可我不骗你。赫兰的神不救人，祂只在你烧完以后，给你一块湿布。」", fx: { faith: 2 } }
+        ]
+      },
+      {
+        text: "矮房的门开了一条缝，里面有人咳了一声，又静下去，像把手按住了喉咙。",
+        dialogs: [{ who: "霍岩", t: "「你别学。」" }],
+        choices: [
+          { t: "「为什么。」", r: "「因为你没到那一步。」他看着那扇门，「他们来这儿，是把自己最软的那一处找出来。你现在的软处不在这儿。你去受，是白受；白受的疼不叫锻，叫浪费。」", fx: { faith: 3 } },
+          { t: "点头，不再问", r: "他把门替里面的人带严，动作很轻，像怕吵醒什么。转身时说了一句：「他们不欠谁，也不求谁。你别用可怜的眼睛看他们。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "回去的路上风很大，吹得脸上发疼。你把手插进兜里，摸到一把炉灰，还是温的。",
+    re: "矮房今日没动静。霍岩说人都出去干活了——苦修靠的是动，躺着那是等死。"
+  };
+
+  /* ---------- 门与法 · 维克 ---------- */
+  D.sceneScripts["temple_vik_登记"] = {
+    title: "门与法 · 登记", god: "vik", hours: 1,
+    beats: [
+      {
+        text: "窗口前排着队。轮到你，塞维尔的笔停在纸上，等你开口。纸是新的，格线画得很直，墨是新研的，有一股冷味。",
+        dialogs: [
+          { who: "塞维尔", t: "「姓名。住处。信谁。」" },
+          { who: "塞维尔", t: "「第三项可以空着。空着不算撒谎，只是还没到时候。等你想清楚了，回来补。这栋楼别的都不急，只这一栏，等得起。」" }
+        ],
+        choices: [
+          { t: "三项都报，最后一项空着", r: "他照实写下，一个字一个字念了一遍，念完抬头：「名字两个字，住处在旧港区，信谁，空着。」他把纸转过来给你看，指尖点在最后一栏，「这一格给你留着。定了就回来。楼里记住的是这一格，别的格子记住的是你这个人。」", fx: { faith: 3 } },
+          { t: "问他信谁该怎么填", r: "「填你信的。」他把笔搁下，笔帽朝外，「不必填我们。维克的门不问你信门，只问你知不知道从哪里进、从哪里出。进出的路认清了，人就不会在半路上把自己丢了。」", fx: { faith: 2 } }
+        ]
+      },
+      {
+        text: "他把纸压进册子。册子厚得压不住，要用手掌按一下才合得拢，纸页发出一声闷响。",
+        dialogs: [{ who: "塞维尔", t: "「你方才报住处，犹豫了一下。」" }],
+        choices: [
+          { t: "「那房子不是我的。」", r: "「住处记的是你夜里回哪儿睡，跟房契上的名字无关。」他把册子合上，「记这个，是为了有一天你不见了，知道去哪儿找。找得到找不到是另一回事，总得有个地方可找。」", fx: { faith: 3 } },
+          { t: "「没什么。」", r: "他不再问，把册子推回原位，笔帽扣上，扣得很轻。他说：「不愿说的事，我不追问。这一格会空着。空白也是记录。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "你走出门房，回头看见他把刚写的那页又核了一遍，手指一行一行往下走，走得很慢。",
+    re: "今日登记的人多。塞维尔把笔递给你，让你替他念名字。他说，念错名字比写错名字更失礼：名字是别人的，写错了还能改，念错了收不回。"
+  };
+
+  D.sceneScripts["temple_vik_申领通行"] = {
+    title: "门与法 · 申领通行", god: "vik", hours: 2,
+    beats: [
+      {
+        text: "通行窗口比登记口窄一半，只容一只手进出。里面的人先看你的脸，再看你的手，看得很久。",
+        dialogs: [{ who: "窗口里的人", t: "「去哪儿。几天。为什么。三项都要答，答不全，我不给。门要是随便开，城里的人就不必活了。」" }],
+        choices: [
+          { t: "照实答", r: "他三项都写了，写完把纸举起来对着光看了一眼，盖章。章压得有点歪，他用指腹把红印按平，按了两下，红泥在纸上洇开一点。", fx: { faith: 2 } },
+          { t: "说得含糊一点", r: "他停下笔，把笔搁在砚边：「说不清去处的，我一般不给。」他顿了顿，抽出一张窄纸，「我可以给你一张只到渡口的。到了那儿，你自己再说一遍。说不清楚，你就回来。」", fx: { faith: 1 } }
+        ]
+      },
+      {
+        text: "纸从窗口递出来，边角还带着印泥的湿，指尖一碰，红了一点。",
+        dialogs: [{ who: "塞维尔", t: "「一个月。」" }],
+        choices: [
+          { t: "「过期了怎么办。」", r: "「再来。」他说，「再来的时候，你还是你，纸不一样了。维克只看纸，不看人。这话听着冷，其实是护着你：纸会过期，人不会，所以人总有重来的机会。」", fx: { faith: 3 } },
+          { t: "把纸收好，道谢", r: "他点头，把窗口的木板往下推了一半，又停住：「路上别把纸折了。折过的纸，验的时候要多问三句；多问三句，你就要在风里多站半个时辰。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "出门时你回头看，窗口的木板已经放下，只留一道缝，缝里看得见他的笔尖在动。",
+    re: "今日通行窗口关着。塞维尔在里面抄名册，抄完才开。册子没抄完就开门，等于让门替人受过。"
+  };
+
+  D.sceneScripts["temple_vik_看名册"] = {
+    title: "门与法 · 看名册", god: "vik", hours: 1,
+    beats: [
+      {
+        text: "名册摊在长桌上，笔用绳子拴在旁边。纸很厚，翻页的时候有声音，像有人在很远的地方叹气。",
+        dialogs: [{ who: "塞维尔", t: "「可以看。不能改。看的时候手别压太重。纸记得住指印，一百年后翻出来，还认得是谁按的。」" }],
+        choices: [
+          { t: "从头往后翻", r: "一页一页都是名字、日期、去处。翻到中间，有一行被划掉了，划得很重，纸都破了。破口翘起来一点，像被指甲抠过。你停在那儿，手指没有再动。", fx: { faith: 2, flag: "saw_crossed_name" } },
+          { t: "直接翻到最后", r: "最后几页是空的，只有格线。塞维尔在旁边说：「空着的地方，是留给还没来的人。这册子不怕空，怕满。满了，就说明该来的都来过了。」", fx: { faith: 1 } }
+        ]
+      },
+      {
+        text: "你手指停在被划掉的那一行上。墨压在纸上，压出一个浅浅的坑。",
+        dialogs: [{ who: "塞维尔", t: "「那一行，别问。」" }],
+        choices: [
+          { t: "还是问", r: "他沉默了很久，久到窗口的光移了半寸。他把册子合上，手掌压在封面上：「有人从这里出去，再没有回来。名字留着，家里人就会一直等，等到老，等到死。划掉，是替他们做一个了断。这算不上一件慈悲的事，只是让人有个头。」", fx: { faith: 3 } },
+          { t: "收回手", r: "他把册子推正，笔摆回原来的角度，笔尖朝着自己。他没有再提，只在你走到门口时说了一句：「有些行，划掉的人比被划掉的人更难受。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "长桌的木纹里嵌着旧墨。你走出去，门在身后合上，声音很闷，像落土。",
+    re: "名册今日收了。塞维尔说晒墨，见光太多，字会淡。字一淡，人就像没来过。"
+  };
+
+  D.sceneScripts["temple_vik_旁听裁定"] = {
+    title: "门与法 · 旁听裁定", god: "vik", hours: 2,
+    beats: [
+      {
+        text: "两个人站在堂中。执事坐在高处念条文，念了半个钟头，一句没听懂。堂里的光从高窗斜下来，落在两个人中间，把地分成两半。",
+        dialogs: [
+          { who: "执事", t: "「按第七条，驳回。」" },
+          { who: "输的那位", t: "「我认。可我要知道为什么。不知道缘由就点头，那是怕，算不得服。」" }
+        ],
+        choices: [
+          { t: "替输的那位再问一句", r: "执事抬眼看了你一下，把条文翻到第七条，念了第二遍，这一次慢。念完他说：「时候没到。门关着，不等于门砌上了。」输的那位站着没动，过了很久才鞠躬，腰弯得很低。", fx: { faith: 3 } },
+          { t: "什么都不说", r: "两个人一起鞠躬，退出去。赢的那个脸上没有高兴，输的那个在门口停了一下，把帽子戴正才走。门轴响了一声，堂里又空了。", fx: { faith: 1 } }
+        ]
+      },
+      {
+        text: "堂里空了。执事在收拾桌上的卷宗，一摞一摞对齐，动作很慢。",
+        dialogs: [{ who: "塞维尔", t: "「你觉得方才判得对吗。」" }],
+        choices: [
+          { t: "「按条文是对的。」", r: "「条文是对的。」他重复了一遍，「可对的条文，落在错的时候，也会伤人。所以我们才要念两遍：头一遍判事，第二遍给人一个台阶。人下得来台，才不会记恨那扇门。」", fx: { faith: 3 } },
+          { t: "「我不知道。」", r: "「不知道就说不知道。」他把卷宗摞齐，边角拍平，「这里最怕的是装懂。装懂的人判得快，判错的也多。错判一回，一百个人就不肯再来敲门。」", fx: { faith: 2 } }
+        ]
+      }
+    ],
+    end: "门房外在下雨。台阶上的水汇成一条细流，往低处走，绕过一块石头，又合拢。",
+    re: "今日没有裁定。塞维尔在擦那块写条文的小黑板，擦得很干净。他说，板子干净，念出来的字才不歪。"
+  };
+
+  /* ---------- 灶与饭 · 玛拉 ---------- */
+  D.sceneScripts["temple_mara_领一份"] = {
+    title: "灶与饭 · 领一份", god: "mara", hours: 1,
+    beats: [
+      {
+        text: "灶台上搁着一排粗瓷碗，碗沿都有小缺口。温黛拿勺子敲了敲锅沿，声音不大，屋里的人都抬起头。",
+        dialogs: [{ who: "温黛", t: "「坐下吃。吃完把碗放回架上，别搁在桌上。搁在桌上，是等别人替你收；放回架上，是你自己收。这一放，人吃起来的样子就不一样了。」" }],
+        choices: [
+          { t: "坐下安静吃完", r: "面包有点硬，掰开里头是软的，热气从裂缝里出来。旁边一个老头吃得很快，吃完把碗舔干净，放回木架。没有人说话，只有咀嚼声和勺子碰碗的声音。吃完站起来，腿上那股酸劲退了些。", fx: { faith: 3, stats: { 饱食: 30, 体力: 10, 压力: -6 } } },
+          { t: "问她能不能多领一份", r: "「能。」她答得干脆，又补一句，「你要说出名字。这儿不问缘由，只问去处。说得出名字，我才给；说不出的，多半是给自己留着。」她把碗往你面前推，又添了半勺。", fx: { faith: 1, stats: { 饱食: 20, 体力: 6 } } }
+        ]
+      },
+      {
+        text: "碗放回架上，架上已经堆了一排，一个叠一个，叠得很稳。",
+        dialogs: [{ who: "温黛", t: "「你知道为什么碗要放回架上，不能放桌上。」" }],
+        choices: [
+          { t: "「方便下一个人。」", r: "「对。」她把一只歪了的碗正过来，「桌上的是等人伺候，架上的是自己动手。人在最难的时候，最要紧的是一件事还能自己做完。」", fx: { faith: 3 } },
+          { t: "「不知道。」", r: "她笑了一下，把碗接过去自己放好：「那就先记着。吃别人的饭，碗要自己还。这间屋子没有别的规矩，只这一条。记不住的人，下回来，我还是给他盛。」", fx: { faith: 2 } }
+        ]
+      }
+    ],
+    end: "出门时锅里还在冒气。温黛在往锅里加水，说下一拨人快到了，水要添在火还旺的时候。",
+    re: "今日锅里有豆子。温黛说有人送来一袋，煮了一夜，烂得正好。煮到烂，是因为吃的人牙口不好。"
+  };
+
+  D.sceneScripts["temple_mara_帮着做"] = {
+    title: "灶与饭 · 帮着做", god: "mara", hours: 2,
+    beats: [
+      {
+        text: "你被派去劈柴。斧头钝，劈了十几下才开一块，木屑崩在脸上，扎人。",
+        dialogs: [{ who: "温黛", t: "「劈细一点。粗的塞不进灶膛。灶膛不认力气，只认柴的形状。」" }],
+        choices: [
+          { t: "按她说的劈细", r: "手上起了泡，泡破了，握斧的地方火辣辣的。一个老太太过来看了看柴堆，点点头，走了。温黛没夸你，只把灶门开大了一点，让火吞得下这些细柴。", fx: { faith: 2, stats: { 体力: -8 } } },
+          { t: "先把斧头磨快", r: "你找了块磨石，磨了一刻钟，磨到刃口能刮下指甲上的一层白。再劈的时候，一块柴两下就开。温黛在旁边看着，说：「对。钝斧子劈柴，费的是人。人费完了补不回来。」", fx: { faith: 3, stats: { 体力: -4 } } }
+        ]
+      },
+      {
+        text: "柴堆到膝盖高。灶膛里的火稳了，锅边开始冒小泡。",
+        dialogs: [{ who: "温黛", t: "「你手上起泡了。」" }],
+        choices: [
+          { t: "「没事。」", r: "「有事。」她拉过你的手看了一眼，从围裙兜里摸出一小卷布条，「包上。明日还得劈。这儿的柴总要有人劈；你不劈，就有人要空着手回去。」", fx: { faith: 3 } },
+          { t: "「明天还能来吗。」", r: "「能。」她把布条塞给你，「来的人不多。多数人吃一顿就走，肯留下来的，我们都记得。记得是给你留个地方：往后你路过，能进来坐坐。」", fx: { faith: 3 } }
+        ]
+      }
+    ],
+    end: "你把手包好。布条是她围裙上撕下来的，边上还沾着面粉，白的一层。",
+    re: "今日柴够用。温黛让你去择菜，一筐青菜，黄叶要挑出来。她说黄叶老了，老了的东西不该硬塞给人。"
+  };
+
+  D.sceneScripts["temple_mara_送面包"] = {
+    title: "灶与饭 · 送面包", god: "mara", hours: 3,
+    alwaysFlags: ["sent_food"],
+    beats: [
+      {
+        text: "一篮面包，盖着一块蓝布。温黛走得很快，路线很熟，拐弯都不看路。巷子里晾着别人的衣服，水滴在石板上。",
+        dialogs: [{ who: "温黛", t: "「跟着我。别敲门。敲了有人不应，他心里要难受一整日。放在门口，压块石头，他知道是有人来过了。」" }],
+        choices: [
+          { t: "跟着她走完七家", r: "第三家没人应。她把面包放在门口，压了一块石头。「他会来拿的。」她说。「你怎么知道。」「他一直都来拿。三年了，日日都来。」她说完就往前走，没有回头。", fx: { faith: 3, flag: "sent_food", stats: { 体力: -6 } } },
+          { t: "问她为什么压石头", r: "「风大，会吹走。」她压好石头，站起来拍拍手，「也让人知道，是有人送来的。掉的东西没人捡，送的东西有人记。」", fx: { faith: 2, flag: "sent_food", stats: { 体力: -4 } } }
+        ]
+      },
+      {
+        text: "最后一家的门开了一条缝，一只手伸出来，把面包拿进去，门又合上。那只手很瘦，指节上全是茧。",
+        dialogs: [{ who: "温黛", t: "「别回头看。」" }],
+        choices: [
+          { t: "还是回头看了", r: "门已经关严了。窗上糊的纸动了一下，像有人在里面转身。温黛在前面说：「看了就看了。别让他知道你看见了。被人看见落魄，比落魄本身还难受。」", fx: { faith: 2 } },
+          { t: "一直往前走", r: "走出巷口她才说：「方才那家，男人去年没了。他儿子不肯来堂里吃，说不饿。」她顿了顿，「饿了两年了。人饿久了，就不肯说自己饿。」", fx: { faith: 3 } }
+        ]
+      }
+    ],
+    end: "篮子空了，蓝布叠成四方，夹在她腋下。回去的路上她一句话没说，脚步比来时慢。",
+    re: "今日面包少。温黛说面粉涨价，先紧着孩子。大人少吃一口，扛得住。"
+  };
+
+  D.sceneScripts["temple_mara_坐在堂里"] = {
+    title: "灶与饭 · 坐在堂里", god: "mara", hours: 1,
+    beats: [
+      {
+        text: "你在最后一排坐下。前面有人在低声说话，听不清。烛台上的蜡烛烧到一半，火苗很稳，把人的影子压在墙上。",
+        dialogs: [{ who: "温黛", t: "「坐多久都行。这儿不问你来干什么。你坐着，就已经算来过。」" }],
+        choices: [
+          { t: "闭眼坐一会儿", r: "压力像水一样往下降了一点。你听见有人在咳，有人在挪凳子，有人在很小声地哭。没有人过来问你。哭的人哭完，自己把脸擦了，起身走了。", fx: { faith: 2, stats: { 压力: -10 } } },
+          { t: "听前面的人在说什么", r: "两个女人在说一家的孩子病了，说得很细，细到药名和价钱。说到最后，一个说「我这儿还有两块」，另一个说「我明日带来」。她们没有看对方，都在看自己膝盖上的手。", fx: { faith: 3, stats: { 压力: -6 } } }
+        ]
+      },
+      {
+        text: "蜡烛短了一截。堂里安静下来，只剩火苗偶尔爆一下。",
+        dialogs: [{ who: "温黛", t: "「你知道这儿为什么不设神像。」" }],
+        choices: [
+          { t: "「因为神不在墙上。」", r: "她看了你一眼，笑了一下：「这话谁教你的。」她没等你答，接着说，「灶台就是神像。锅里有东西，今日就有人在。人在，神才在；锅空了，墙上挂什么都不管用。」", fx: { faith: 3 } },
+          { t: "「不知道。」", r: "「因为神像看着人，人就不敢坐下。」她把一盏灯往你这边挪了挪，「站着的人心里想的是怎么走，坐下的人才肯想点别的。这地方要的，是肯坐下的人。」", fx: { faith: 2 } }
+        ]
+      }
+    ],
+    end: "你起身时，膝盖响了一下。温黛在收拾烛台，没有回头，只说：「下回来，坐前头。后头风大。」",
+    re: "堂里今日有人办事。温黛让你坐后头，说前头要给人家留着。红白的事，外人坐得太近不好。"
+  };
+
+  /* ---------- 数与账 · 索恩 ---------- */
+  D.sceneScripts["temple_sorn_投一枚"] = {
+    title: "数与账 · 投一枚", god: "sorn", hours: 1,
+    beats: [
+      {
+        text: "盒子搁在柜台上，口很小，只能塞进一枚硬币。江铎把账本摊开，笔尖悬着，悬得很稳。",
+        dialogs: [
+          { who: "江铎", t: "「自己挣的。借的不算。」" },
+          { who: "江铎", t: "「投完说一句你要什么。说清楚，别绕。说清楚的，我才记得住；记不住的，神也记不住。」" }
+        ],
+        choices: [
+          { t: "投一枚自己挣的，说清楚要什么", r: "硬币落进去，响了一声。你说的时候声音不大，江铎没有抬头，只在账本上写了一行。写完他说：「记下了。这句记给日后的你：人许过的愿，总要有个地方放着，不然就赖掉了。」", fx: { faith: 3, money: -1 } },
+          { t: "投一枚，什么也不说", r: "硬币落进去，响了一声。江铎的笔停在纸上，等了一会儿，把笔放下了：「不说也行。可你要知道：没说出口的，不算许过。钱进了盒子，话没进账本，这笔账就还悬着，悬到你想说那天。」", fx: { faith: 1, money: -1 } }
+        ]
+      },
+      {
+        text: "盒子里的硬币不多，底下一层能看见木纹，木纹被磨得发亮。",
+        dialogs: [{ who: "江铎", t: "「你知道这盒子为什么不装满。」" }],
+        choices: [
+          { t: "「装满了，就不灵了。」", r: "「不。」他摇头，「装满了，人就不投了。这盒子要一直看着是空的，人才会一直往里放。」他顿了顿，指节在桌面上敲了两下，「希望也是这样。留一点空，人才肯往前走。」", fx: { faith: 3 } },
+          { t: "「因为投的人少。」", r: "「投的人不少。」他把账本往前翻给你看，一页一页都是日期和数目，最小的一笔是一块，「少的是肯说自己要什么的人。多数人投了钱，说一句『随便』，然后回去继续过原来的日子。」", fx: { faith: 2 } }
+        ]
+      }
+    ],
+    end: "你走出门，口袋里少了一枚硬币的重量，很轻。街上的灯一盏一盏亮起来。",
+    re: "盒子今日换了个新的，旧的那个底磨穿了。江铎说，磨穿是好事。说明有人真的往里投。"
+  };
+
+  D.sceneScripts["temple_sorn_押一把"] = {
+    title: "数与账 · 押一把", god: "sorn", hours: 1,
+    beats: [
+      {
+        text: "骰子在碗里转，停下来是三点。桌边几个人都不说话，只看着碗。灯芯烧得有点长，火苗一晃一晃。",
+        dialogs: [{ who: "江铎", t: "「押多少，押什么，说清楚。输了别赖，赢了别笑。这两样都做到了，你就比这屋里多数人强。」" }],
+        choices: [
+          { t: "押二十，押小", r: "骰子转了很久，停下来是四点。钱推过去，江铎把它归到另一边，动作很平，像在收一笔早就该收的账。他没有看你，只把骰子收回碗里。", fx: { faith: 2, money: -20 } },
+          { t: "押二十，押大", r: "骰子停下来是五点。四十五块推过来，你没有马上拿。江铎看了你一眼：「不拿？」「拿。」你把钱收起来，手很稳。他点头：「手稳的人，才拿得住赢来的钱。」", fx: { faith: 2, money: 25 } }
+        ]
+      },
+      {
+        text: "这一把完了，桌边有人起身走了，椅子在地上刮了一声，很长。",
+        dialogs: [{ who: "江铎", t: "「方才为什么不接着押。」" }],
+        choices: [
+          { t: "「赢了就该停。」", r: "「对。」他把骰子收进碗里，碗底磕在桌上，磕出一声，「知道什么时候停，比押中难。押中是运气，停手是本事。运气会用完，本事不会。」", fx: { faith: 3 } },
+          { t: "「没钱了。」", r: "「这也算个理由。」他笑了一下，「比『手气不好』实在。这屋里说手气的，多半还要回来；说没钱的，才是真走了。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "屋里的灯有点晃，是风从门缝钻进来。江铎把账本合上，说今日到这儿，剩下的账明日再算。",
+    re: "今日没开桌。江铎在算昨日的账，算盘珠子拨得很慢。他说慢一点，错得少一点。"
+  };
+
+  D.sceneScripts["temple_sorn_看人记数"] = {
+    title: "数与账 · 看人记数", god: "sorn", hours: 1,
+    beats: [
+      {
+        text: "记账的人坐在角落里，一本厚册子，一支秃笔。他写得很慢，每一个数都念一遍才落笔，念给自己听。",
+        dialogs: [{ who: "江铎", t: "「他不写猜的，只写看见的。看见的和猜的，隔着一笔还不上的账。」" }],
+        choices: [
+          { t: "看他怎么记一笔输赢", r: "有人输了三十，他不写「三十」，写「三十，未付，三日」。写完抬头对那人说：「三日内。」那人点头，走了。他把笔尖在砚边刮了刮，才写下一行。", fx: { faith: 3 } },
+          { t: "问他一天记多少笔", r: "「不一定。」他翻了一页，「多的时候四十几笔，少的时候三笔。少的日子记得更仔细。三笔里头，常有一笔是要出事的；出事的账，字要写得比平常正。」", fx: { faith: 2 } }
+        ]
+      },
+      {
+        text: "册子翻到某一页，上面有一行被划掉了两次，墨色一次比一次重，纸都快破了。",
+        dialogs: [{ who: "江铎", t: "「那一笔，收回来了。」" }],
+        choices: [
+          { t: "「收回来了为什么还划掉」", r: "「因为收回来之前，它坏过一次。」他指着那行字，「账上的数能改，人情上的改不了。划掉是提醒自己：这一笔差点没收回来。险些二字，比收回来更值得记。」", fx: { faith: 3 } },
+          { t: "不再问", r: "他把册子合上，笔搁在封面上，笔尖朝外。他说：「不问也好。有些账，知道了要替人操心；操心多了，自己那份就记不清了。」", fx: { faith: 1 } }
+        ]
+      }
+    ],
+    end: "角落里的灯芯烧得只剩一点。记账的人把册子锁进柜子，钥匙挂在腰上，走路时轻轻响。",
+    re: "今日没记账。江铎说月底封账，得把整本重核一遍。重核是不信日子，不信人。"
+  };
+
+  D.sceneScripts["temple_sorn_问账"] = {
+    title: "数与账 · 问账", god: "sorn", hours: 1,
+    beats: [
+      {
+        text: "江铎把账本翻到最后，指着一行。数字不大，日期是三个月前，墨已经干透。",
+        dialogs: [{ who: "江铎", t: "「你欠三笔，别人欠你一笔。欠你的那笔，你怕是早忘了。」" }],
+        choices: [
+          { t: "问那一笔是谁欠的", r: "他报了一个名字。你想了很久才想起来，是那个在码头替你垫过一次车钱的人。「他自己都忘了。」江铎说，「你也忘了。可账记得。这世上的事，人不记，账记；账不记，石头记。」", fx: { faith: 3 } },
+          { t: "先把三笔欠的还清", r: "你数出钱，一笔一笔推过去。他收一笔，划一笔，划得很慢，划完一笔停一下，像在等什么。划完最后一笔，他把账本转过来给你看：「清了。往后你进门，不必先看我的脸。」", fx: { faith: 3, money: -30 } }
+        ]
+      },
+      {
+        text: "账本上的墨迹已经干了，纸边有一点卷。",
+        dialogs: [{ who: "江铎", t: "「人为什么怕记账。」" }],
+        choices: [
+          { t: "「因为记下来就赖不掉。」", r: "「对。」他把账本合上，「可赖不掉才是好事。赖不掉的账，人才敢借；敢借，才有得还。人人赖得掉的地方，最后谁也不敢伸手。」", fx: { faith: 3 } },
+          { t: "「因为怕看见自己欠了多少。」", r: "他停了一下，把笔帽扣上：「这句比方才那句真。人不怕还，怕的是看见自己欠了这么多。看见了，就得认；认了，就再也装不成没事人。」", fx: { faith: 2 } }
+        ]
+      }
+    ],
+    end: "出门时天已经黑透，街上的灯一盏一盏亮起来。你摸了摸口袋，比进来时轻。",
+    re: "今日账房关着。江铎说月底不清账，下个月就没人来押。账不清，人心就散。"
+  };
+
+  /* 伏笔表里有一条只写了 plant，没有 plantText，埋下时日志会打「undefined」 */
+  (D.foreshadows || []).forEach(function (f) {
+    if (!f.plantText && f.plant) f.plantText = f.plant;
+    if (!f.clue && f.plant) f.clue = f.plant;
+  });
+
+  /* ============================================================
+     死神支线 · 六件摆开之后
+     ------------------------------------------------------------
+     原文在「我念了」之后直接跳到「那天晚上他走了」，
+     少了那一口气：你不是凑齐了材料，你是走到了一个早就留给你的位置上。
+     这里只补一段正文，接在既有 after 前面，不另开页面。
+     ============================================================ */
+  (function () {
+    var R = D.ritualLay;
+    if (!R || !R.after) return;
+    var fate = [
+      "他扶着石头站起来，走得比刚才稳。",
+      "「你站到那儿去。」他抬了抬下巴，指的是北边那块石头旁边空出来的一小块地。",
+      "你走过去，站下。",
+      "脚底下的土比周围实，也低一点，像被谁站了很多年。",
+      "「再往左半步。」",
+      "你挪了半步。脚跟正好落进一个浅坑，坑的形状和你的鞋底对得上。",
+      "老约瑟看着你的脚，看了很久，久到风把六件东西上的纸吹翻了两回。",
+      "「五十三年。」他说，「我每天扫这块地。扫到这儿就绕开。」",
+      "「为什么绕开。」",
+      "「我以为那是我自己站出来的。」他指了指空地边上另一块石头，那块石头被坐得发亮，「我坐那儿。这个坑不是我踩的。」",
+      "六件东西上的纸又响了一下，然后静下去。",
+      "「那谁踩的。」",
+      "他没有答。他抬起头看你，眼神变了，像第一次见到一个人。",
+      "「原来真的有人会来。」他说。",
+      "这句话他说得很轻，像怕说重了，这件事就不算数。",
+      "你站在那个坑里，忽然想起一件很小的事：你从小走路有点偏左。你母亲说过一次，说你这孩子走路像在找什么东西。",
+      "那时候你听不懂。现在你的脚正好落在它该落的地方。"
+    ];
+    R.after = fate.concat(R.after);
+  })();
+
+  /* 仪式那一段：原文「祂一直在那儿，只是你现在才看得见」已经很好，
+     但少了祂认出你的那一下。补四句在「祂伸出手」之后，接得上下面的问答。 */
+  (function () {
+    var R = D.ritual;
+    if (!R || !R.turn) return;
+    R.turn = R.turn.concat([
+      "你看着那只手。第七块石头在你脚边，正对着你的鞋尖。",
+      "祂看了你很久，久到你以为祂不打算说话。",
+      "「原来你在这儿。」祂说。这句话很轻，像在确认一件早就知道的事。",
+      "祂把手又往前送了一寸。"
+    ]);
+  })();
+
+  /* ============================================================
+     四、校园
+     ------------------------------------------------------------
+     社团只有周二下午两节（15:00-17:00），活动室放学到八点有人；
+     认识同学只在上课日的校园里。以前这两个按钮任何时间点下去，
+     都给一句「你认真做了一阵」，等于按了两次「跳过」。
+     ============================================================ */
+  D.sceneScripts["campus_meet_1"] = {
+    title: "教室", hours: 1,
+    beats: [
+      {
+        text: "教室里人不多。前排有人伏在桌上补觉，听见动静才回头，问你有没有带语文书。\n他桌上那本摊着，书脊用胶带缠了三道。",
+        dialogs: [{ who: "前排的人", t: "「我的书缺了四页。你看看你那本。」" }],
+        choices: [
+          { t: "把自己的递过去", r: "他接过去先看扉页，看见你的名字，念了一遍，才翻到缺页那几页。下课他把书还回来，夹了一张纸条：「第三页我划了线，那句你可能会考。」", fx: { skill: ["脑子", 0.15] } },
+          { t: "说自己也正要用", r: "他哦了一声，转回去，把书往自己那边挪了挪。过了一会儿，又把书摊开在两人中间，没说话。", fx: { skill: ["脑子", 0.05] } }
+        ]
+      },
+      {
+        text: "铃响之前，教室里陆续进来人，桌脚拖着地面，一片摩擦声。",
+        dialogs: [{ who: "前排的人", t: "「你转来多久了。」" }],
+        choices: [
+          { t: "「没多久。」", r: "他点头：「看得出来。你走路总先看门。」他把书合上，「我叫什么你大概还没记住。记住也没用，我下学期可能就转走了。」", fx: { skill: ["脑子", 0.1] } },
+          { t: "「你叫什么。」", r: "他说了名字，说得很快，说完自己又重复了一遍，怕你听不清。然后他指了指窗边那个空位：「那儿没人坐。你要是不想坐最后一排，可以搬过来。」", fx: { skill: ["脑子", 0.1] } }
+        ]
+      }
+    ],
+    end: "上课铃响了。他没有再回头，背书的时候声音比别人小半拍。"
+  };
+
+  D.sceneScripts["campus_meet_2"] = {
+    title: "走廊 · 课间", hours: 1,
+    beats: [
+      {
+        text: "课间走廊挤得走不动。有人抱着一摞作业本从你身边擦过去，本子掉了一地。",
+        dialogs: [{ who: "抱本子的人", t: "「帮我挡一下，后面有人催。」" }],
+        choices: [
+          { t: "蹲下去帮她捡", r: "本子散成扇形，你按班级分开摞。最后一本摊开在地上，是别人的周记，第一行写着「我不想念了」。她伸手把那一本合上，合得很急，声音有点抖。" },
+          { t: "先替她挡住人流", r: "你横过身挡在过道中间，后面的人抱怨了两句，绕开了。她蹲下去捡，捡得很快，起来的时候耳朵是红的：「谢谢。这帮人踩过去就当没看见。」" }
+        ]
+      },
+      {
+        text: "本子抱回办公室，她出来的时候手里多了一张纸，揉成一团。",
+        dialogs: [{ who: "抱本子的人", t: "「你别说出去。」" }],
+        choices: [
+          { t: "「说什么。」", r: "她愣了一下，随即笑了一下，那个笑有点勉强：「对，你什么也没看见。」她把纸团塞进兜里，走了两步，又回头，「刚才真的谢谢你。」" },
+          { t: "「我什么也没看见。」", r: "她点头，眼睛却红了。走廊尽头的窗开着，风把她的头发吹到脸上，她没有拨。" }
+        ]
+      }
+    ],
+    end: "上课铃又响了。走廊很快空了，只剩地上一点被踩碎的粉笔白。"
+  };
+
+  D.sceneScripts["campus_meet_3"] = {
+    title: "食堂", hours: 1,
+    beats: [
+      {
+        text: "食堂里人不多，窗口只开了两个。你端着餐盘找位子，只有一张桌子还空着半边。",
+        dialogs: [{ who: "桌边的人", t: "「坐吧。这张桌子没人占。」" }],
+        choices: [
+          { t: "坐下吃", r: "他把自己的盘子往回收了收，给你腾出地方。吃到一半他忽然说：「你是转来的那个吧。他们说你家在旧港区。」他抬头，「我不是打听。我奶奶也住那边。」" },
+          { t: "问他为什么一个人坐", r: "「人多吵。」他把筷子放下，「而且我吃饭慢。跟他们一起吃，总有人催。」他指了指盘子，「你看，我这还有一半。」" }
+        ]
+      },
+      {
+        text: "窗外有人在跑，跑道上的沙被踢起来一小片。",
+        dialogs: [{ who: "桌边的人", t: "「旧港区是不是真的晚上不能出门。」" }],
+        choices: [
+          { t: "「看哪条街。」", r: "他点头，像是听懂了一件很要紧的事：「我奶奶住的那条，晚上八点以后就没人了。她说不怕，其实怕。」他把最后一口饭吃完，「你要是哪天路过，帮我看一眼她门口的灯亮不亮。」" },
+          { t: "「没那么夸张。」", r: "「哦。」他应了一声，低头吃饭，吃得很慢。过了一会儿才说：「那就好。」" }
+        ]
+      }
+    ],
+    end: "餐盘收走的时候，他把筷子摆得很整齐，摆成一双。"
+  };
+
+  /* ---------- 社团：三个人和一张海报 ---------- */
+  D.sceneScripts["club_activity_1"] = {
+    title: "社团活动室", hours: 2,
+    beats: [
+      {
+        text: "活动室在旧楼三层，门轴响。屋里三个人，一张桌子，墙上贴着去年的海报，边角卷了。",
+        dialogs: [
+          { who: "社长", t: "「又来一个。先说清楚，我们不排练、不演出，就坐在这儿把这张海报做完。」" },
+          { who: "另一个人", t: "「做完也没人看。」" }
+        ],
+        choices: [
+          { t: "问为什么还要做", r: "社长把胶水盖拧开，说：「因为这是我们自己的东西。没人看不等于不用做。」他推给你一张纸，「你画得怎么样。」", fx: { skill: ["脑子", 0.1] } },
+          { t: "拿过海报看看", r: "海报上是三个人，画得很拙，右下角写着「三人社」。你指着那个数字问：「现在是几个。」社长说：「三个。你来了就四个——不过得先画完这个。」", fx: { skill: ["脑子", 0.1] } }
+        ]
+      },
+      {
+        text: "胶水干了以后纸会翘。社长拿书压住四角，压得整整齐齐。",
+        dialogs: [{ who: "社长", t: "「下周学校要清社团。少于五个人就撤。」" }],
+        choices: [
+          { t: "「那怎么办。」", r: "「招人。」他说得很快，像早就想好了，「但我不想去求人。你要是愿意，明天课间陪我去趟高一，站那儿就行，别说话。」", fx: { flag: "club_helped" } },
+          { t: "「撤了就撤了。」", r: "他手上的动作停了一下，然后把书摆正：「你说得对。撤了就撤了。」他没有再看你，把海报卷起来，塞进柜子最里面。" }
+        ]
+      }
+    ],
+    end: "出门的时候，活动室的灯还亮着。三个人都没走。"
+  };
+
+  D.sceneScripts["club_activity_2"] = {
+    title: "社团活动室 · 旧照片", hours: 2,
+    beats: [
+      {
+        text: "活动室的地上摊着一堆旧照片，是历届留下的。有人正一张一张往上贴。",
+        dialogs: [
+          { who: "社长", t: "「贴满这一面墙，学校就不好意思撤了。」" },
+          { who: "贴照片的人", t: "「他们撤不撤，跟墙有什么关系。」" }
+        ],
+        choices: [
+          { t: "帮着一起贴", r: "照片背后写着年份，最早的一张是十九年前。你贴到一半发现有一张背后写着两个名字，其中一个被划掉了。社长看了一眼，说：「毕业了。别管。」" },
+          { t: "问那个被划掉的名字", r: "社长的胶带停在半空：「他是我哥。这个社是他办的。」他把胶带按下去，「后来他走了，没毕业。学校说要撤，我就接了下来。」", fx: { flag: "club_brother" } }
+        ]
+      },
+      {
+        text: "墙上贴满了，从门框一直贴到窗台下。",
+        dialogs: [{ who: "社长", t: "「你说，这样有用吗。」" }],
+        choices: [
+          { t: "「有用。」", r: "他笑了一下，笑得有点勉强：「你也不知道有没有用。」他退后两步看那面墙，「不过贴完了，看着确实像那么回事。」" },
+          { t: "「不知道。」", r: "「我也不知道。」他把剩下的照片收进盒子，「但总得有人做点没用的事。不然这栋楼里全是算得清的东西。」" }
+        ]
+      }
+    ],
+    end: "锁门的时候他数了两遍钥匙。楼道里很暗，只有安全出口的绿灯亮着。"
+  };
+
+  D.sceneScripts["club_activity_3"] = {
+    title: "社团活动室 · 两个新生", hours: 2,
+    beats: [
+      {
+        text: "活动室来了两个高一的新生，站在门口不敢进来。社长在里面对着墙发呆。",
+        dialogs: [{ who: "社长", t: "「你去说。我说话他们更不敢进。」" }],
+        choices: [
+          { t: "过去招呼他们", r: "你走过去，没说什么欢迎的话，只问他们会不会画画。一个说会一点，一个摇头。你说不会也没事，里面正在贴照片。他们跟着你进来了。" },
+          { t: "让社长自己去", r: "社长走过去，还没开口，两个新生就往后退了半步。他站住，笑了一下，回头看你。你把椅子搬过去，说这儿有空位。" }
+        ]
+      },
+      {
+        text: "两个新生坐下了，一个看墙，一个看桌子。",
+        dialogs: [{ who: "社长", t: "「我们这儿不排练，也不比赛。」" }],
+        choices: [
+          { t: "补一句「也不点名」", r: "两个人都笑了。社长也笑，笑完说：「对，不点名，不来也行。」他停了一下，「不过来了就画完一张再走。」" },
+          { t: "什么也不补", r: "社长说完，屋里静了一阵。一个新生小声问：「那……能来吗。」社长说：「能。」他说这个字的时候声音有点哑。" }
+        ]
+      }
+    ],
+    end: "下课铃响的时候，墙上多了一张画，画的是这间屋子，画得歪歪的。"
+  };
+
+})();
+
+;
 /* ==== assets/art/manifest.js ==== */
 /* 配图清单 —— 由 _gen_art_manifest.js 自动生成，不要手改。
    ------------------------------------------------------------
@@ -68283,7 +69652,13 @@ window.ART_MANIFEST = {
     if (v === "npcprofile") return npcProfileHTML(E.ui.npc);
     if (v === "npcHome") return npcHomeHTML(E.ui.homeNpc);
     if (v === "safehouse") return safehouseHTML();
-    if (v === "event") return injectEventCG(eventHTML());
+    if (v === "event") {
+      /* 兜底：事件已经被清掉、视图还挂在 event 上时，不再渲染空白页，
+         直接落回当前地点。之前任何一条漏掉 returnFromEvent 的分支都会
+         让玩家对着一整页白屏，只能刷新读档。 */
+      if (!E.ui.event) { E.ui.view = "location"; return locationHTML(); }
+      return injectEventCG(eventHTML());
+    }
     if (v === "work") return workHTML();
     if (v === "map") return mapHTML();
     if (v === "quest") return questHTML();
@@ -70118,8 +71493,17 @@ window.ART_MANIFEST = {
     }
     h += '<div class="actions">';
     L.actions.forEach(function (a) {
-      var hrs = E.actionHours(a);
-      h += '<button class="act" data-act="' + esc(a) + '">' + esc(a) + ' <span class="act-cost">' + E.fmtSpan(hrs) + '</span></button>';
+      /* 动作表是死的，人是活的：找人只列在场的人，社团不在时段就写明原因。
+         以前这里一律照抄 D.locations[].actions，于是凌晨三点也能「找孙栀」。 */
+      var inf = E.actionInfo ? E.actionInfo(a) : { name: a, hours: E.actionHours(a) };
+      if (!inf) return;
+      if (inf.disabled) {
+        h += '<span class="act disabled">' + esc(inf.name) +
+          ' <span class="act-cost">' + esc(inf.why || "现在不行") + '</span></span>';
+        return;
+      }
+      h += '<button class="act" data-act="' + esc(a) + '">' + esc(inf.name) +
+        ' <span class="act-cost">' + E.fmtSpan(inf.hours) + '</span></button>';
     });
     /* 酒店房态进行中：大堂加「回房间」入口——否则离开房间视图后就回不去了，
        房态只能一直挂着，对方会永远「请了假，在酒店房间里」（殿下遇到的正是这个）。 */
@@ -70307,6 +71691,22 @@ window.ART_MANIFEST = {
       }
     }
 
+    /* —— 随身那本没有封面的书：一章一章读 ——
+       以前这本书只在数据里，玩家找不到地方读，仪式永远卡在「书还没读完」。 */
+    if (E.bookView) {
+      var bv = E.bookView();
+      if (bv && bv.found && !bv.discarded) {
+        h += '<div class="act-group"><div class="act-group-h">那本书</div><div class="actions">';
+        if (bv.readAll) {
+          h += '<span class="act disabled">已经读完 <span class="act-cost">最后一页是空的</span></span>';
+        } else {
+          h += '<button class="act" data-bookread="1">读下一章 <span class="act-cost">第 ' +
+            (bv.read + 1) + ' / ' + bv.total + ' 章 · 1 小时</span></button>';
+        }
+        h += '</div></div>';
+      }
+    }
+
     /* —— 死神支线：这里还有没被挖出来的东西 —— */
     if (E.relicHere) {
       var rh = E.relicHere();
@@ -70319,19 +71719,45 @@ window.ART_MANIFEST = {
     /* 第三幕：把六件东西摆开 */
     if (E.layNext && S.loc === "nameless_seat") {
       var nx = E.layNext();
-      if (nx && E.relicCount && E.relicCount() > (E.S.deathQ.laid || 0)) {
-        h += '<div class="act-group"><div class="act-group-h">六件东西还散着</div><div class="actions">' +
-          '<button class="act hl" data-lay="1">摆开下一件 <span class="act-cost">' +
-          ((E.S.deathQ.laid || 0) + 1) + ' / 6</span></button></div></div>';
+      if (nx) {
+        var _laid = (E.S.deathQ && E.S.deathQ.laid) || 0;
+        var _owned = E.hasRelic ? E.hasRelic(nx.relic) : false;
+        if (_owned) {
+          h += '<div class="act-group"><div class="act-group-h">六件东西还散着</div><div class="actions">' +
+            '<button class="act hl" data-lay="1">摆开下一件 <span class="act-cost">' +
+            (_laid + 1) + ' / 6</span></button></div></div>';
+        } else {
+          /* 缺的那件：把「去哪儿找」写出来，而不是让玩家对着一句
+             「这一件你还没找到」满城乱转。 */
+          var rh = E.relicHint ? E.relicHint(nx.relic) : null;
+          if (rh) {
+            h += '<div class="act-group"><div class="act-group-h">下一件还差着 · ' + esc(rh.name) + '</div>' +
+              '<div class="scene-text">' + nl(rh.where) + '</div>' +
+              '<div class="kv dim">' + (rh.chainDone
+                ? (rh.loc === S.loc ? '就在这儿，找一找' : '去「' + esc(rh.locName) + '」，在堂里找一找')
+                : (rh.loc === S.loc
+                  ? '先把' + esc(rh.keeper) + '的话问完——话没问完，他不会让你动那件东西'
+                  : '先去「' + esc(rh.locName) + '」跟' + esc(rh.keeper) + '把话说完——话没问完，他不会让你动那件东西')) +
+              '</div></div>';
+          }
+        }
       }
     }
 
-    /* 仪式：六件齐了、夜里、人在空位 */
+    /* 仪式：六件齐了、夜里、人在空位。
+       没到条件也得说清楚差什么——以前只在「完全能做」时才出现，
+       玩家摆完东西回到这儿，看到的是一片空白，以为支线断了。 */
     if (E.ritualCanStart) {
       var rc = E.ritualCanStart();
+      var _layAll = !!(S.flags && S.flags.lay_all);
+      var _done = !!(E.S.deathQ && E.S.deathQ.ritualDone);
       if (rc.ok) {
         h += '<div class="act-group"><div class="act-group-h">六件东西都在这儿</div><div class="actions">' +
           '<button class="act hl" data-ritual="1">开始仪式</button></div></div>';
+      } else if (S.loc === "nameless_seat" && (_layAll || _done)) {
+        h += '<div class="act-group"><div class="act-group-h">六件东西都摆开了</div>' +
+          '<div class="fc-why">' + esc(rc.why) + '</div>' +
+          '<div class="actions"><span class="act disabled">开始仪式 <span class="act-cost">时候未到</span></span></div></div>';
       }
     }
 
@@ -70583,8 +72009,9 @@ window.ART_MANIFEST = {
     h += '<div class="kv">好感：<b>' + f + '</b> ｜ 关系：<b>' + label + '</b>' + (npc.age ? ' ｜ 年龄：<b>' + npc.age + '</b>' : '') + '</div>';
     // 此刻的行踪（作息表）
     var where = E.npcLoc(id);
-    if (where && D.locations[where]) {
-      h += '<div class="kv dim">此刻：' + esc(D.locations[where].name) + (E.npcDoing(id) ? '（' + esc(E.npcDoing(id)) + '）' : '') +
+    var whereName = where ? ((E.placeName && E.placeName(where)) || (D.locations[where] || {}).name || "") : "";
+    if (where && whereName) {
+      h += '<div class="kv dim">此刻：' + esc(whereName) + (E.npcDoing(id) ? '（' + esc(E.npcDoing(id)) + '）' : '') +
         (where === S.loc ? ' <b class="here-tag">就在这里</b>' : '') + '</div>';
     } else {
       /* 作息表没排到这一段时间 —— 深夜、清晨、或者他自己也不知道去哪儿的时候。
@@ -70858,7 +72285,7 @@ window.ART_MANIFEST = {
     if (!ev) return "";
     if (ev.type === "random" || ev.type === "chance" || ev.type === "season" || ev.type === "econev" || ev.type === "kphone") {
       var e = ev.ev;
-      var title = ev.type === "chance" ? "奇遇" : ev.type === "season" ? "时令" : ev.type === "econev" ? "生活" : ev.type === "kphone" ? "电话" : "事件";
+      var title = e.title || (ev.type === "chance" ? "奇遇" : ev.type === "season" ? "时令" : ev.type === "econev" ? "生活" : ev.type === "kphone" ? "电话" : "事件");
       var bodyTxt = E.diffText ? E.diffText(e) : e.text;
       /* 先判断「以前看过没有」，再记一笔——顺序反了会永远显示已读 */
       var seenAlready = E.isRead ? E.isRead(bodyTxt) : false;
@@ -70945,7 +72372,8 @@ window.ART_MANIFEST = {
       var where0 = E.npcLoc(ev.npc);
       var he2 = "";
       he2 += '<div class="scene-title" style="color:' + (np.color || "var(--ink)") + '">偶遇 · ' + esc(np.name) + '</div>';
-      he2 += '<div class="kv dim">' + (where0 && D.locations[where0] ? esc(D.locations[where0].name) + ' ｜ ' : '') +
+      var where0Name = where0 ? ((E.placeName && E.placeName(where0)) || (D.locations[where0] || {}).name || "") : "";
+      he2 += '<div class="kv dim">' + (where0Name ? esc(where0Name) + ' ｜ ' : '') +
         E.fmtTime(E.S.minute) + ' ｜ ' + E.WK[E.weekdayOf(E.S.day)] + '</div>';
       he2 += '<div class="scene-text">' + nl(ev.text) + '</div>';
       if (ev.first) he2 += '<div class="kv dim" style="margin-top:4px">（这是你在这个地方第一次遇见' + he + '。）</div>';
@@ -71099,7 +72527,11 @@ window.ART_MANIFEST = {
     h += '<div class="map">';
     D.districts.forEach(function (d) {
       var n = 0;
-      for (var k in D.locations) { if (D.locations[k].district === d.id) n++; }
+      for (var k in D.locations) {
+        if (D.locations[k].district !== d.id) continue;
+        if (E.locOpen && !E.locOpen(k)) continue;   // 没解锁的不算，也不显示
+        n++;
+      }
       h += '<div class="district ' + (curDist === d.id ? "active" : "") + '" data-dist="' + d.id + '">' +
         '<div class="dist-name">' + esc(d.name) + '</div><div class="dist-tone">' + esc(d.tone) + '</div>' +
         '<div class="dist-count">' + n + ' 处地点</div></div>';
@@ -71111,6 +72543,8 @@ window.ART_MANIFEST = {
       if (D.locations[k2].district !== curDist) continue;
       /* 安全屋没到手之前，地图上不该有这个地方 */
       if (k2 === "safehouse" && !(E.safehouseHas && E.safehouseHas())) continue;
+      /* 别人的办公室、公寓、铺面：认识那个人之后才出现在地图上 */
+      if (E.locOpen && !E.locOpen(k2)) continue;
       locs.push(k2);
     }
     if (!locs.length) { h += '<div class="map-empty">这个街区暂时没什么可去的地方。</div>'; }
@@ -71427,6 +72861,10 @@ window.ART_MANIFEST = {
     /* ---- 事件页：跳过已读的那段 ---- */
     document.querySelectorAll('[data-evskip]').forEach(function (b) {
       b.onclick = function () { E.skipEvent(); render(); };
+    });
+    /* ---- 那本书：读下一章 ---- */
+    document.querySelectorAll('[data-bookread]').forEach(function (b) {
+      b.onclick = function () { if (E.bookRead) E.bookRead(); render(); };
     });
     /* ---- 家里的客人：共同活动 / 修罗场选择 ---- */
     document.querySelectorAll('[data-homeact]').forEach(function (b) {

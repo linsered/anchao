@@ -2109,7 +2109,7 @@
     "查看父母遗物": 1, "治伤": 1,
     "听社区八卦": 0.5, "听消息": 0.5, "打听消息": 0.5, "套情报": 0.5, "观察人": 0.5,
     "看人下棋": 0.5, "观察邻居": 0.5,
-    "和老板娘闲聊": 0.5, "找老板聊": 0.5, "找医生聊天": 0.5, "找老郑聊天": 0.5,
+    "和老板娘闲聊": 0.5, "和常叔闲聊": 0.5, "找老板聊": 0.5, "找医生聊天": 0.5, "找老郑聊天": 0.5,
 
     /* —— 顺手的事 —— */
     "买药": 0.25, "洗澡": 0.5, "整理仪容": 0.25, "洗把手": 0.25,
@@ -2137,6 +2137,122 @@
     if (hh && mm) return hh + " 小时 " + mm + " 分";
     if (hh) return hh + " 小时";
     return mm + " 分钟";
+  }
+
+  /* ============================================================
+     位置感：一个动作「此刻能不能做」
+     ------------------------------------------------------------
+     以前地点页的动作表是死的：凌晨三点也能「找孙栀」，周日上午也能「参加社团」，
+     点下去时间照走，人根本没来。「找孙栀/罗维尔」更糟——两个都不在时，
+     代码会落回第一个候选，于是永远只见到孙栀。
+     这里把判断集中到一处，ui.js 只管照着渲染：
+       · 找人类的动作：只看此刻真在场的人，谁都不在就不出现
+       · 有时段的活动（社团/认识同学）：不在时段就显灰，并写清楚为什么
+     ============================================================ */
+  var NPC_FIND = {
+    "找莫尔聊天": "moer", "找小蝶/白月夜": ["xiaodie", "baiyeyue"], "找周太太": "zhou",
+    "找孙栀/罗维尔": ["sunzhi", "luowei"], "找顾冬": "gudong", "找克瑞斯": "kerui",
+    "见老郑": "laozheng", "见守塔人": "shou_ta",
+    "找科伦/陆警官": ["kelun", "lu"], "找陆警官": "lu", "找科伦": "kelun",
+    "找白月夜": "baiyeyue", "找小蝶": "xiaodie",
+    "拜访周太太": "zhou", "找罗维尔": "luowei", "找孙栀": "sunzhi"
+  };
+
+  /* 店主/摊主这类没有作息表的人，默认守在自己的地方 */
+  function npcPresentAt(id, loc) {
+    if (!id) return false;
+    if (npcLoc(id) === loc) return true;
+    var tb = D.timetable && D.timetable[id];
+    if (!tb || !tb.length) return true;
+    return false;
+  }
+
+  var CHAT_BY_LOC = {
+    restaurant: "n_rest_boss", friedchicken: "n_friedchicken_boss", convenience: "n_conv_owner",
+    pawn: "fanglaoban", netbar: "n_netbar_boss", stalls: "n_stall_vendor",
+    snackstall: "n_snackstall_boss", repair: "n_repair_boss", dock: "laozheng", clinic: "xuyisheng"
+  };
+  function chatNpcFor(a) {
+    if (a === "找老郑聊天") return "laozheng";
+    if (S.loc && CHAT_BY_LOC[S.loc]) return CHAT_BY_LOC[S.loc];
+    return null;
+  }
+
+  function whereaboutsLine(ids) {
+    var names = [];
+    for (var i = 0; i < ids.length; i++) {
+      var n = (D.npcs || {})[ids[i]];
+      if (n && n.name) names.push(n.name);
+    }
+    var h = hourOf();
+    var when = (h >= 22 || h < 6) ? "这个点" : (h < 9 ? "这么早" : "这会儿");
+    return "（" + names.join("、") + when + "不在这儿。要找人，得按他的作息来——人不会为了等你，把自己的日子停在那儿。）";
+  }
+
+  /* 校园此刻有没有学生 */
+  function campusOpen() {
+    var wd = todayWeekday(), h = hourOf();
+    var t = (D.termOf ? D.termOf(S.day) : null);
+    if (t && t.holiday) return { ok: false, why: "放假，学校里没人" };
+    if (wd < 1 || wd > 5) return { ok: false, why: "周末，学校里没人" };
+    if (h < 7.5 || h >= 19) return { ok: false, why: "这个点学校里没人" };
+    return { ok: true };
+  }
+
+  /* 社团：周二下午两节（15:00-17:00）；活动室放学到晚上八点都有人 */
+  function clubWindow() {
+    var wd = todayWeekday(), h = hourOf();
+    var t = (D.termOf ? D.termOf(S.day) : null);
+    if (t && t.holiday) return { ok: false, why: "假期，社团不开" };
+    if (wd < 1 || wd > 5) return { ok: false, why: "周末没有社团活动" };
+    if (S.loc === "school") {
+      if (wd !== 2) return { ok: false, why: "社团在周二下午" };
+      if (h < 15 || h >= 17) return { ok: false, why: "社团 15:00 才开始" };
+      return { ok: true };
+    }
+    if (S.loc === "clubroom") {
+      if (h < 15 || h >= 20) return { ok: false, why: "活动室 15:00 后才有人" };
+      return { ok: true };
+    }
+    return { ok: false, why: "这儿没有社团" };
+  }
+
+  /* 给 UI：某个动作此刻该不该出现、叫什么名字、能不能点 */
+  function actionInfo(a) {
+    var hrs = actionHours(a);
+    if (NPC_FIND[a]) {
+      var cands = Array.isArray(NPC_FIND[a]) ? NPC_FIND[a] : [NPC_FIND[a]];
+      var here = [];
+      for (var i = 0; i < cands.length; i++) { if (npcPresentAt(cands[i], S.loc)) here.push(cands[i]); }
+      if (!here.length) return null;          // 人不在，就别摆这个按钮
+      var label = "找" + here.map(function (id) { return (D.npcs[id] || {}).name || id; }).join(" / ");
+      return { name: label, hours: hrs, disabled: false, why: "" };
+    }
+    if (a === "参加社团") {
+      var cw = clubWindow();
+      return { name: a, hours: hrs, disabled: !cw.ok, why: cw.why || "" };
+    }
+    if (a === "认识同学") {
+      if (!campusOpen().ok) return null;
+      return { name: a, hours: hrs, disabled: false, why: "" };
+    }
+    /* 找人闲聊类：人不在就别摆出来。
+       只有这四个动作要查在场——以前这里不分动作一律查，结果在炸鸡店
+       凌晨把「打工」「吃饭」也一起藏了（店主那个点不在店里）。 */
+    if (a === "和老板娘闲聊" || a === "和常叔闲聊" || a === "找老板聊" || a === "找医生聊天" || a === "找老郑聊天") {
+      var chatId = chatNpcFor(a);
+      if (chatId && !npcPresentAt(chatId, S.loc)) return null;
+    }
+    return { name: a, hours: hrs, disabled: false, why: "" };
+  }
+
+  /* 自学/写作业这一类，按地点给具体的一句，不再一律「你认真做了一阵」 */
+  function pickStudyFlavor(a, sk) {
+    var F = (D.studyFlavor || {});
+    var byLoc = F[S.loc] || {};
+    var pool = byLoc[a] || byLoc[sk] || F[a] || F[sk] || null;
+    if (pool && pool.length) return pick(pool) + "（" + sk + "经验+）";
+    return "你认真做了一阵。" + sk + "经验+。";
   }
 
 
@@ -2294,6 +2410,11 @@
     for (var i = 0; i < tb.length; i++) {
       var e = tb[i];
       if (e.days && e.days.indexOf(wk) < 0) continue;
+      /* 条件作息：有些行程不是「几点到几点」，而是「到哪一天才成立」。
+         小蝶的白天在校，是她还清债转学之后才有的事；
+         没有这一条，一个还没认识你的舞女会提前坐在你教室最后一排。 */
+      if (e.need && !timetableNeed(e.need)) continue;
+      if (e.notNeed && timetableNeed(e.notNeed)) continue;
       var from = e.from, to = e.to;
       // 支持跨午夜：from=21,to=24 表示 21:00-24:00；from=24,to=48 表示次日 00:00-24:00
       // 判定统一按"当日小时"做区间匹配，跨午夜时用 or。
@@ -2306,6 +2427,26 @@
   }
   // 兜底：极少数未写进 timetable 的 NPC 走旧逻辑（此处直接返回 null）
   function legacyWhere(id) { return null; }
+
+  /* 作息条目上的附加条件
+     need:    { quest: "小蝶的债", stage: 5 }  支线推进到第几段才算数
+              { questDone: "小蝶的债" }        支线走完才算数
+              { flag: "xxx" }                 有旗才算数
+     notNeed: 反过来，满足就不算（用来收掉旧行程） */
+  function timetableNeed(nd) {
+    if (!nd) return true;
+    if (nd.flag && !(S.flags && S.flags[nd.flag])) return false;
+    if (nd.quest || nd.questDone) {
+      var name = nd.quest || nd.questDone;
+      var q = (S.quests && S.quests[name]) || null;
+      var stage = q ? (q.stage || 0) : 0;
+      var done = !!(q && q.done);
+      if (nd.questDone && !done) return false;
+      if (nd.stage != null && stage < nd.stage) return false;
+      if (nd.notDone && done) return false;
+    }
+    return true;
+  }
 
   // 兼容旧调用：只取地点
   // 处置掉的人不再出现在任何地方
@@ -3432,8 +3573,8 @@
       advance(a === "吃顿好的" ? 1 : 0.5, { noDecay: true, noPressure: true });
       moneySafe(S.money - mealCost);
       if (a === "吃顿好的") { S.stats.饱食 = clamp(S.stats.饱食 + 60, 0, 100); S.stats.压力 = clamp(S.stats.压力 - 12, 0, 100); S.stats.体力 = clamp(S.stats.体力 + 10, 0, 100); log("你点了一桌硬菜，吃得心满意足。饱食+ 压力- 体力+。"); }
-      else if (a === "吃碗面") { S.stats.饱食 = clamp(S.stats.饱食 + 40, 0, 100); S.stats.压力 = clamp(S.stats.压力 - 4, 0, 100); log("一大碗热汤面下肚，胃里暖了。饱食+ 压力-。"); }
-      else { S.stats.饱食 = clamp(S.stats.饱食 + 25, 0, 100); log("你打包了两份炒饭带走，路上吃正好。饱食+。"); }
+      else if (a === "吃碗面") { S.stats.饱食 = clamp(S.stats.饱食 + 40, 0, 100); S.stats.压力 = clamp(S.stats.压力 - 4, 0, 100); S.stats.体力 = clamp(S.stats.体力 + 8, 0, 100); log("一大碗热汤面下肚，胃里暖了，腿也有劲了。饱食+ 压力- 体力+。"); }
+      else { S.stats.饱食 = clamp(S.stats.饱食 + 25, 0, 100); S.stats.体力 = clamp(S.stats.体力 + 5, 0, 100); log("你打包了两份炒饭带走，路上吃正好。饱食+ 体力+。"); }
       if (ui.view !== "event") maybeRandomEvent();
       save(); return;
     }
@@ -3463,8 +3604,11 @@
     if (a === "吃饭" || a === "吃夜宵" || a === "买吃的") {
       var _mp = (typeof mealPrice === "function") ? mealPrice() : 15;
       if (S.money < _mp) { log("你摸了摸口袋，钱不够。还差 ¥" + (_mp - Math.round(S.money)) + "。只能咽咽口水。"); save(); return; }
-      advance(0.5, { noDecay: true, noPressure: true }); moneySafe(S.money - _mp); S.stats.饱食 = clamp(S.stats.饱食 + 30, 0, 100);
-      log("你吃了点东西，胃里踏实了。饱食+。（这顿 ¥" + _mp + "）" +
+      advance(0.5, { noDecay: true, noPressure: true }); moneySafe(S.money - _mp);
+      S.stats.饱食 = clamp(S.stats.饱食 + 30, 0, 100);
+      /* 吃饱了身上就该有劲：以前只加饱食，吃了一顿照样半死不活 */
+      S.stats.体力 = clamp(S.stats.体力 + 8, 0, 100);
+      log("你吃了点东西，胃里踏实了。饱食+ 体力+。（这顿 ¥" + _mp + "）" +
         (_mp > 15 ? "\n比平时贵。老板娘说天冷，菜是从外头运进来的。" :
           (_mp < 15 ? "\n比平时便宜。这个季节东西多，卖不完。" : "")));
       if (ui.view !== "event") maybeRandomEvent();
@@ -3572,14 +3716,38 @@
       try { secularClue("street", 0.4); } catch (err) {}
       if (ui.view !== "event") maybeRandomEvent(); save(); return;
     }
-    if (a === "和老板娘闲聊" || a === "找老板聊" || a === "找医生聊天" || a === "找老郑聊天") {
-      advance(0.5); log("你跟对方闲聊了几句，听了几句旧港区的闲话。"); if (ui.view !== "event") maybeRandomEvent(); save(); return;
+    if (a === "和老板娘闲聊" || a === "和常叔闲聊" || a === "找老板聊" || a === "找医生聊天" || a === "找老郑聊天") {
+      /* 人不在，就没有这几句闲话。以前不论几点、人在不在，
+         点一下都给一句「你跟对方闲聊了几句」——时间照走，人根本没露面。 */
+      var chatId = chatNpcFor(a);
+      if (chatId && npcLoc(chatId) !== S.loc) {
+        log("（" + (D.npcs[chatId] || {}).name + "不在这儿。这个点，他大概在别处。）");
+        save(); return;
+      }
+      advance(0.5);
+      /* 人在，就把人请出来：只写一句「你跟对方闲聊了几句」，
+         等于把一整个 NPC 挡在一行字后面。 */
+      if (chatId) { tryMeet(chatId); return; }
+      log("你跟对方闲聊了几句，听了几句旧港区的闲话。");
+      if (ui.view !== "event") maybeRandomEvent(); save(); return;
+    }
+    if (a === "参加社团") {
+      /* 社团只在学校开着、且在社团时段才成立。误点也给一句解释，不白耗时间。 */
+      var cw0 = clubWindow();
+      if (!cw0.ok) { log("（" + cw0.why + "）"); save(); return; }
+      if (startScene(pickRotatingKey("club_activity_", "clubSceneN"))) return;
+    }
+    if (a === "认识同学") {
+      if (!campusOpen().ok) { log("（学校里这会儿没人。上课日再来。）"); save(); return; }
+      if (startScene(pickCampusMeetKey())) return;
     }
     if (a === "查资料" || a === "自学" || a === "写作业" || a === "补课" || a === "参加社团" || a === "练体格" || a === "跑步" || a === "体育课") {
       advance(2);
       var sk = (a === "练体格" || a === "跑步" || a === "体育课") ? "体格" : "脑子";
       growSkill(sk, 0.25);
-      log("你认真做了一阵。" + sk + "经验+。");
+      /* 以前所有地方、所有时段都是同一句「你认真做了一阵」。同一张桌子坐一下午，
+         总得有一两件具体的东西落进眼里。 */
+      log(pickStudyFlavor(a, sk));
       /* 旧报纸：在图书馆查资料时，偶尔从合订本里翻出一张 */
       if (a === "查资料" && D.newspaperOf && rnd() < 0.3) {
         var np = D.newspaperOf();
@@ -3589,18 +3757,17 @@
       save(); return;
     }
 
-    var findMap = {
-      "找莫尔聊天": "moer", "找小蝶/白月夜": ["xiaodie", "baiyeyue"], "找周太太": "zhou",
-      "找孙栀/罗维尔": ["sunzhi", "luowei"],
-      "找顾冬": "gudong", "找克瑞斯": "kerui", "见老郑": "laozheng", "见守塔人": "shou_ta",
-      "找科伦/陆警官": ["kelun", "lu"], "找陆警官": "lu", "找科伦": "kelun", "找白月夜": "baiyeyue", "找小蝶": "xiaodie",
-      "拜访周太太": "zhou", "找罗维尔": "luowei", "找孙栀": "sunzhi"
-    };
-    if (findMap[a]) {
-      // 多候选行动（如「找科伦/陆警官」）：优先见此刻真在场的那位，都不在场才落回第一候选
-      var cands = Array.isArray(findMap[a]) ? findMap[a] : [findMap[a]];
-      var who = cands[0];
+    if (NPC_FIND[a]) {
+      // 多候选行动（如「找科伦/陆警官」）：只见此刻真在场的那位。
+      // 谁都不在，就不该把人凭空叫出来——以前会落回第一候选，
+      // 于是「找孙栀/罗维尔」永远只见到孙栀，哪怕凌晨三点她在家睡觉。
+      var cands = Array.isArray(NPC_FIND[a]) ? NPC_FIND[a] : [NPC_FIND[a]];
+      var who = null;
       for (var ci = 0; ci < cands.length; ci++) { if (npcLoc(cands[ci]) === S.loc) { who = cands[ci]; break; } }
+      if (!who) {
+        log(whereaboutsLine(cands));
+        save(); return;
+      }
       tryMeet(who); return;
     }
 
@@ -5020,7 +5187,33 @@
      「状态 + 目标 + 下一步指引」的结构化条目，UI 直接渲染。
      原则：未认识的 NPC 的支线/奇遇不剧透（显示为？？？）。
      ============================================================ */
-  function locName(locId) { return (D.locations[locId] || {}).name || locId || "？"; }
+  /* 地点显示名：正式地点 → 私宅（她家/他家） → 原样回 id */
+  function placeName(id) {
+    if (!id) return "";
+    var L = D.locations && D.locations[id];
+    if (L && L.name) return L.name;
+    var P = D.privateLocs && D.privateLocs[id];
+    if (P && P.name) return P.name;
+    return "";
+  }
+  function locName(locId) { return placeName(locId) || locId || "？"; }
+
+  /* 有些地方不是「城市公共设施」，是别人的门。
+     没见过那个人，它就不该出现在你的地图上——更不该让你推门进去。 */
+  function locOpen(locId) {
+    var L = D.locations && D.locations[locId];
+    if (!L) return false;
+    var nd = L.need;
+    if (!nd) return true;
+    if (nd.flag && !(S.flags && S.flags[nd.flag])) return false;
+    if (nd.met && !S.met[nd.met]) return false;
+    if (nd.metAny) {
+      var any = false;
+      for (var i = 0; i < nd.metAny.length; i++) if (S.met[nd.metAny[i]]) { any = true; break; }
+      if (!any) return false;
+    }
+    return true;
+  }
   function questTracker() {
     var out = { main: [], sides: [], chances: [], chanceDone: 0, chanceTotal: 0 };
     // —— 主线 ——
@@ -5804,6 +5997,12 @@
       else if (_lk.kind === "deco") ui.view = "deco";
       save(); return;
     }
+    /* 没门路的地方：别让人站在门口才发现进不去 */
+    if (!locOpen(locId) && locId !== S.loc) {
+      log("（那扇门不是给你开的。你连里面是谁都不知道。）");
+      save();
+      return;
+    }
     S.loc = locId; ui.view = "location";
     try { decoFogAche(); } catch (e) {}
     /* 这些是「刚刚发生的一件事」的反馈，只属于当时那个地方。
@@ -6213,6 +6412,8 @@
     var ev = ui.event;
     if (!ev) return;
     if (ev.type === "patrol") { patrolChoose(idx); return; }
+    /* 场景脚本（教堂/校园）挂在普通事件页上，推进由 sceneChoose 负责 */
+    if (ev.sceneKey) { sceneChoose(idx); return; }
     if (ev.type === "random" || ev.type === "chance" || ev.type === "season" || ev.type === "econev" || ev.type === "kphone") {
       var c = ev.ev.choices[idx];
       if (c) {
@@ -6336,7 +6537,7 @@
       /* 「看完就关」的三种。以前它们没有分支，会落到末尾按默认逻辑处理，
          虽然也能关掉，但「从哪来的」这条信息丢了 —— 在人物页表白完被扔回地点页。 */
       ui.event = null;
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
+      if (hasFavStory() && popFavStoryToEvent()) return;
       returnFromEvent();
       return;
     } else if (ev.type === "schoolfinal") {
@@ -6347,21 +6548,19 @@
       returnFromEvent();
       return;
     } else if (ev.type === "favstory") {
-      // 好感剧情看完：若有排队中的下一段，继续；没有了就回到来的那一页
+      /* 好感剧情看完：能接着放下一段就接着放，放不出来就回到来的那一页。
+         ⚠️ 这里以前写的是 hasFavStory() 就 pop 然后 return，可 popFavStoryToEvent
+         会撞上「一天最多一段」的限流（takeFavStory 同日返回 null），
+         结果 ui.event 已经清空、ui.view 还停在 event —— 玩家看到的是一整页空白。
+         孙栀连跨两档时必现。现在 pop 不成功就落回 returnFromEvent。 */
       ui.event = null;
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
-      if (hasRelNode()) { popRelToEvent(); return; }
-      if (hasEcho()) { popEchoToEvent(); return; }
-      if (hasCrack()) { popCrackToEvent(); return; }
+      if (continueStoryQueue()) return;
       returnFromEvent();
       return;
     }
     if (ev.type === "relnode" || ev.type === "echo" || ev.type === "together") {
       ui.event = null;
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
-      if (hasRelNode()) { popRelToEvent(); return; }
-      if (hasEcho()) { popEchoToEvent(); return; }
-      if (hasCrack()) { popCrackToEvent(); return; }
+      if (continueStoryQueue()) return;
       returnFromEvent();
       return;
     }
@@ -6369,11 +6568,8 @@
       var crackNpc = ev.npc;
       ui.event = null;
       // 裂缝之后：这个 NPC 若有和解节点，紧接着出（吵完怎么重新站到一起）
-      try { if (crackNpc && maybeReconcileNode(crackNpc)) { popRelToEvent(); return; } } catch (err) {}
-      if (hasFavStory()) { popFavStoryToEvent(); return; }
-      if (hasRelNode()) { popRelToEvent(); return; }
-      if (hasEcho()) { popEchoToEvent(); return; }
-      if (hasCrack()) { popCrackToEvent(); return; }
+      try { if (crackNpc && maybeReconcileNode(crackNpc)) { if (popRelToEvent()) return; } } catch (err) {}
+      if (continueStoryQueue()) return;
       returnFromEvent();
       return;
     }
@@ -6453,6 +6649,156 @@
   }
 
   // 把下一段好感剧情推成事件
+  /* 一段剧情结束后，按优先级续播：好感 → 关系 → 呼应 → 裂缝。
+     每个 pop 只有真的抢到屏幕才返回 true。返回 false 说明队列空了、
+     或被「一天一段」的限流挡住——这时候不能就此收手，否则 ui.view 停在
+     event、ui.event 已清空，玩家看到的是一整页空白。 */
+  function continueStoryQueue() {
+    if (hasFavStory() && popFavStoryToEvent()) return true;
+    if (hasRelNode() && popRelToEvent()) return true;
+    if (hasEcho() && popEchoToEvent()) return true;
+    if (hasCrack() && popCrackToEvent()) return true;
+    return false;
+  }
+
+  /* ============================================================
+     场景脚本（D.sceneScripts）
+     ------------------------------------------------------------
+     教堂那几件事、校园里的社团和同学，原来都是一段静态文本：
+     点一次，读一段，时间走了，没有下一句。玩家能做的只有「再点一次」。
+     这里给它们一个小的分拍结构：
+        beat[0] 叙述+对话 → 两个选项 → 结果 → beat[1] → … → 收束
+     选项写在对话里，按下去才会往下走，而不是在外面点「多问一句」。
+     ============================================================ */
+  function sceneScript(key) {
+    return (D.sceneScripts || {})[key] || null;
+  }
+
+  function applySceneFx(fx, god) {
+    if (!fx) return;
+    if (fx.flag) S.flags[fx.flag] = true;
+    if (fx.faith && god) { try { faithGain(god, fx.faith); } catch (e) {} }
+    if (fx.money) S.money = clamp(S.money + fx.money, 0, 999999);
+    if (fx.rep) { try { addRep("street", fx.rep); } catch (e) {} }
+    if (fx.stats) for (var k in fx.stats) S.stats[k] = clamp((S.stats[k] || 0) + fx.stats[k], 0, 100);
+    if (fx.skill) { try { growSkill(fx.skill[0], fx.skill[1]); } catch (e) {} }
+    if (fx.fav) for (var id in fx.fav) { try { addFav(id, fx.fav[id]); } catch (e) {} }
+    if (fx.decency) { try { addDecency(fx.decency); } catch (e) {} }
+  }
+
+  /* 校园「认识同学」「社团」：轮着来，不连着同一段 */
+  function pickRotatingKey(prefix, flagName) {
+    var keys = [];
+    for (var k in (D.sceneScripts || {})) { if (k.indexOf(prefix) === 0) keys.push(k); }
+    if (!keys.length) return null;
+    keys.sort();
+    var n = S.flags[flagName] || 0;
+    S.flags[flagName] = n + 1;
+    return keys[n % keys.length];
+  }
+  /* 先从「这个点最可能发生的地方」开始，再往后轮：
+     中午先撞食堂，下午先撞走廊——但不会永远是同一段。 */
+  function pickCampusMeetKey() {
+    var keys = ["campus_meet_1", "campus_meet_2", "campus_meet_3"]; // 教室 / 走廊 / 食堂
+    var h = hourOf();
+    var start = h < 11 ? 0 : (h < 14 ? 2 : 1);
+    var n = S.flags.campusMeetN || 0;
+    S.flags.campusMeetN = n + 1;
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[(start + n + i) % keys.length];
+      if (sceneScript(k)) return k;
+    }
+    return null;
+  }
+
+  /* 场景脚本走的是现成的事件页（type:"random" 那一套），
+     不另做界面：标题、正文、选项、结算，全是玩家已经见过的那一页。
+     一拍一拍往下走的方式是——选完把结果接在下一拍前面，继续同一个事件。 */
+  function beatText(b) {
+    var t = b.text || "";
+    (b.dialogs || []).forEach(function (d) {
+      var line = d.t || "";
+      if (!line) return;
+      t += "\n" + (d.who ? d.who + "：" : "") + line;
+    });
+    return t;
+  }
+
+  function startScene(key) {
+    var sc = sceneScript(key);
+    if (!sc || !sc.beats || !sc.beats.length) return false;
+    if (ui.event) return false;
+    /* 同一天同一段看第二遍时，不再把整段重播一遍：
+       教堂那几件事写的是「某一天来的某个人」，重播会显得人不长记性。
+       给一句重访的短句 + 一点信仰，就够了。 */
+    var seen = S.flags["sc_" + key] || 0;
+    S.flags["sc_" + key] = seen + 1;
+    /* 有些场景本身就给一个事实（比如「跟他送过一次饭」）。
+       第二遍走短句时也要给——否则第一遍没记上的存档永远卡在「还差一步」。 */
+    if (sc.alwaysFlags) sc.alwaysFlags.forEach(function (f) { S.flags[f] = true; });
+    if (seen > 0 && sc.re) {
+      advance(sc.hours == null ? 1 : sc.hours);
+      log(sc.re, "scene");
+      if (sc.god) { try { faithGain(sc.god, 1); } catch (e) {} }
+      save();
+      return true;
+    }
+    advance(sc.hours == null ? 1 : sc.hours);
+    /* 到场本身算一份诚意：旧版单段文本里也是 act 一按就涨。
+       选项里的 faith 是在此之上再加的。 */
+    if (sc.god) { try { faithGain(sc.god, 2); } catch (e) {} }
+    var b0 = sc.beats[0];
+    enterEvent({
+      type: "random", sceneKey: key, beat: 0,
+      ev: { id: "scene_" + key, title: sc.title || "", text: beatText(b0), choices: b0.choices || [] }
+    });
+    save();
+    return true;
+  }
+
+  function sceneChoose(idx) {
+    var ev = ui.event;
+    if (!ev || !ev.sceneKey) return false;
+    /* 收束页上那一下「好」：关掉，回到来的那一页 */
+    if (ev.sceneDone) {
+      ui.event = null;
+      if (continueStoryQueue()) return true;
+      returnFromEvent();
+      return true;
+    }
+    var sc = sceneScript(ev.sceneKey);
+    if (!sc) { ui.event = null; returnFromEvent(); return false; }
+    var b = (sc.beats || [])[ev.beat];
+    var c = b && (b.choices || [])[idx];
+    if (!c) return false;
+
+    /* 要花钱的选项：钱不够就停在原处，不硬扣成 0 还把话说满 */
+    if (c.fx && c.fx.money < 0 && (S.money || 0) < -c.fx.money) {
+      log("（你身上的钱不够。先想办法凑一凑。）", "warn");
+      save();
+      return true;
+    }
+
+    applySceneFx(c.fx, sc.god);
+    if (c.t || c.r) log("（" + c.t + "）" + (c.r || ""), "npc");
+
+    var nb = (sc.beats || [])[ev.beat + 1];
+    if (nb) {
+      ev.beat++;
+      ev.ev.text = (c.r || "") + "\n\n" + beatText(nb);
+      ev.ev.choices = nb.choices || [];
+    } else {
+      var tail = c.r || "";
+      if (sc.end) { tail += (tail ? "\n\n" : "") + sc.end; log(sc.end, "scene"); }
+      ev.sceneDone = true;
+      ev.ev.text = tail;
+      ev.ev.choices = [{ t: "好", r: "" }];
+    }
+    ui.event = ev;
+    save();
+    return true;
+  }
+
   function popFavStoryToEvent() {
     var fs = takeFavStory();
     if (!fs) return false;
@@ -8280,6 +8626,23 @@
           }
         }
         break;
+      case "metAny":
+        /* 认识其中一个就算数（会所这种「有人带你进去」的地方） */
+        var anyMet = false;
+        for (var mi = 0; mi < (v || []).length; mi++) if (S.met[v[mi]]) { anyMet = true; break; }
+        if (!anyMet) return { ok: false, why: "你还没有能带你进去的人" };
+        break;
+      case "questDone":
+        var qD = (S.quests || {})[v];
+        if (!(qD && qD.done)) return { ok: false, why: "「" + v + "」还没走完" };
+        break;
+      case "questStage":
+        /* { 支线名: 段数 } —— 推进到第几段才算数 */
+        for (kk in v) {
+          var qS = (S.quests || {})[kk];
+          if (!qS || (qS.stage || 0) < v[kk]) return { ok: false, why: "「" + kk + "」还没到那一步" };
+        }
+        break;
       default:
         // 未知键不拦，避免旧数据被误锁
         break;
@@ -9024,6 +9387,8 @@
     var hunger = item === "goodDish" ? (rule.goodEatHunger || 50) : (rule.cookEatHunger || 30);
     S.stats.饱食 = clamp(S.stats.饱食 + hunger, 0, 100);
     S.stats.压力 = clamp(S.stats.压力 - (item === "goodDish" ? 10 : 5), 0, 100);
+    /* 自己做的热菜下肚，体力要回来一点，不然「吃饭」只是填数字 */
+    S.stats.体力 = clamp(S.stats.体力 + (item === "goodDish" ? 15 : 8), 0, 100);
     var line = (D.life.cook.eatLines || {})[item] || "你吃完了。";
     log("（吃）" + line, "scene");
     save();
@@ -9476,7 +9841,7 @@
       var isEvening = (hh >= 18 || hh < 5);   /* 「他一个人的时候」：天黑了就算 */
       if (need.time === "傍晚" && !isEvening) return { ok: false, why: "得等到天黑——他一个人的时候" };
     }
-    if (need.flag && !S.flags[need.flag]) return { ok: false, why: "还差一步" };
+    if (need.flag && !S.flags[need.flag]) return { ok: false, why: st.hint || "还差一步" };
     return { ok: true };
   }
 
@@ -9738,6 +10103,22 @@
      ------------------------------------------------------------
      摆到第六件，玩家会自己发现：这不是材料，是六句话。
      ============================================================ */
+  function hasRelic(id) { return !!(ensureDeathQ().relics[id]); }
+
+  /* 给 UI：下一件缺的那件，去哪儿找、找谁问
+     —— 以前只回一句「这一件你还没找到」，玩家只能满城乱转。 */
+  function relicHint(id) {
+    var it = null;
+    (D.lostThings || []).forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return null;
+    var c = (D.templeChain || {})[it.god] || {};
+    var keeper = (c.keeper && c.keeper.name) || "执事";
+    return {
+      id: it.id, name: it.name, where: it.where || "", loc: it.loc,
+      locName: locName(it.loc), keeper: keeper, chainDone: chainReady(it.god)
+    };
+  }
+
   function layNext() {
     var d = ensureDeathQ();
     var L = D.ritualLay || {};
@@ -9754,7 +10135,12 @@
     if (S.loc !== "nameless_seat") { log("（得在教堂遗址那儿摆。）"); save(); return false; }
     var st = layNext();
     if (!st) { log("（已经摆完了。）"); save(); return false; }
-    if (!d.relics[st.relic]) { log("（这一件你还没找到。）"); save(); return false; }
+    if (!d.relics[st.relic]) {
+      var _rh = relicHint(st.relic);
+      log("（这一件你还没找到。线索：" + (_rh ? _rh.where : "") + ("" + (_rh ? "\n去「" + _rh.locName + "」找一找。" : "")) + "）");
+      save();
+      return false;
+    }
 
     /* 摆放不耗时：这是同一口气里做完的事，不该摆完天就亮了 */
     log("（摆开 · " + (D.lostThings.filter(function (x) { return x.id === st.relic; })[0] || {}).name + "）" + st.text, "npc");
@@ -9777,6 +10163,8 @@
       S.stats.压力 = clamp(S.stats.压力 - 10, 0, 100);
       try { addMainClue("【真相】六位神各自留了一个位置"); } catch (err) {}
       try { faithGain("nameless", 12); } catch (err) {}
+      /* 摆完不等于做完。以前到这儿就断了，玩家不知道还要等天黑再回来。 */
+      log("（六件都摆开了。剩下的一步不在白天做——等天黑，回到这块空地，把仪式做完。）", "hint");
     }
     save();
     return true;
@@ -9787,12 +10175,19 @@
     var b = bookEnsure();
     if (d.ritualDone) return { ok: false, why: "已经做过了" };
     if (!b.found || b.discarded) return { ok: false, why: "你手里没有那本书" };
-    if (!S.flags.book_read_all) return { ok: false, why: "书还没读完" };
+    if (!S.flags.book_read_all) {
+      var bv = bookView();
+      var left = Math.max(0, bv.total - bv.read);
+      return { ok: false, why: "书还没读完。随身那本书还剩 " + left + " 章——在地点页「那本书」里一章一章读下去" };
+    }
     if (relicCount() < 6) return { ok: false, why: "还差 " + (6 - relicCount()) + " 件东西（" + relicCount() + " / 6）" };
     if (!S.flags.lay_all) return { ok: false, why: "六件齐了，但它们还散着——先在空位摆开" };
     var hh = Math.floor(S.minute / 60) % 24;
     if (S.loc !== "nameless_seat") return { ok: false, why: "得在空位那儿做" };
-    if (hh >= 5 && hh < 20) return { ok: false, why: "得等天黑——白天每一段都有人管" };
+    if (hh >= 5 && hh < 20) {
+      var wait = 20 - hh;
+      return { ok: false, why: "得等天黑。还有 " + wait + " 个钟头——去别处走走，天黑了再回来" };
+    }
     return { ok: true };
   }
 
@@ -9854,6 +10249,8 @@
     } catch (err) {}
     d.ritualDone = true;
     var R = D.ritual || {};
+    /* 复活不是终点，是这条线换了个玩法：祂有自己的作息，会在城里出现。 */
+    log("（祂现在有去的地方了。城里某些地方，你会遇见祂——不是每次都在海边等。）", "hint");
     log("（" + nm + "）\n" + (R.ask2 || ""), "npc");
     log((R.done || "").split("{name}").join(S.name || "你"), "npc");
     /* 好感：直接 100（殿下定的） */
@@ -10155,7 +10552,7 @@
       found: b.found,
       read: b.read,
       total: (bk.chapters || []).length,
-      discarded: b.discarded,
+      discarded: !!b.discarded,
       readAll: !!S.flags.book_read_all
     };
   }
@@ -10164,8 +10561,10 @@
     ensureFaith();
     var god = TEMPLE_MAP[S.loc];
     if (!god) return false;
+    /* 有场景脚本的，走「叙述 → 对话 → 选项 → 后续」那一套；
+       没有的再落到下面这些单段文本。 */
+    if (startScene("temple_" + god + "_" + actName)) return true;
     var def = (D.pantheon || {})[god] || {};
-    var dg = def.dogma || {};
     var gain = 2;
     var clue = false;
     var txt = "";
@@ -12632,6 +13031,17 @@ window.Engine = {
     npcLoc: npcLoc,
     npcDoing: npcDoing,
     npcWhere: npcWhere,
+    placeName: placeName,
+    locName: locName,
+    locOpen: locOpen,
+    // 动作此刻是否成立（地点页按它渲染：找不到人的不出现，时段外的显灰）
+    actionInfo: actionInfo,
+    clubWindow: clubWindow,
+    campusOpen: campusOpen,
+    // 场景脚本（教堂／校园）
+    startScene: startScene,
+    sceneChoose: sceneChoose,
+    sceneScript: sceneScript,
     // 属性联动（供 UI 说明与测试）
     skillLv: skillLv,
     skillFactor: skillFactor,
@@ -12641,8 +13051,7 @@ window.Engine = {
     // 该 NPC 此刻的即时位置描述（供地图/侧栏提示）
     positionOf: function (id) {
       var w = npcWhere(id); if (!w) return "";
-      var loc = D.locations[w.loc]; var locName = loc ? loc.name : w.loc;
-      return locName + (w.act ? "（" + w.act + "）" : "");
+      return (placeName(w.loc) || w.loc) + (w.act ? "（" + w.act + "）" : "");
     },
     // 作息表一览（供 UI 展示某 NPC 今天/全局作息）
     timetableOf: function (id) { return (D.timetable && D.timetable[id]) || null; },
@@ -12754,6 +13163,7 @@ window.Engine = {
     relicHere: relicHere, relicTake: relicTake, watchHint: watchHint,
     ritualCanStart: ritualCanStart,
     ritualLay: ritualLay, layNext: layNext, ritualStart: ritualStart,
+    hasRelic: hasRelic, relicHint: relicHint,
     ritualSetGender: ritualSetGender, ritualSetName: ritualSetName, ensureDeathQ: ensureDeathQ, bookFind: bookFind, bookRead: bookRead,
     bookDiscard: bookDiscard, bookView: bookView, bookEnsure: bookEnsure, faithGain: faithGain, faithOf: faithOf,
     faithTier: faithTier, mainFaith: mainFaith, isFaithless: isFaithless, ensureFaith: ensureFaith,
